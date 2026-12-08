@@ -93,3 +93,39 @@ test('Operation board: shipyard, the next operation, hiring at Meridian Anchorag
   assert.equal(holt.canHire, true);
   o.leaveDock(); assert.equal(o.progress(o.state.sv).st.b3, 'open'); assert.equal(o.state.mission, 'b3');
 });
+
+test('every Hollow Crown mission starts, ends and writes back; the finale ends the campaign', () => {
+  const c = engine();
+  for (const code of ['c1', 'c2a', 'c2b', 'c3']) {
+    for (let k = 0; k < 5; k++) {
+      c.save = Object.assign(freshSave(), { op: 'hollow_crown' }); c.startMission(code);
+      assert.equal(c.mission.code, code.toUpperCase());
+      playOut(c, 40);
+      assert.equal(c.g.phase, 'over', code + ' ended');
+      assert.ok(['won', 'failed'].includes(c.save.done[code]));
+      if (code === 'c2b' && c.save.done.c2b === 'won') assert.equal(c.save.tal, true);
+      if (code === 'c3') assert.ok(c.save.campaignDone);
+    }
+  }
+  c.save = Object.assign(freshSave(), { op: 'hollow_crown', mods: { crownGuns: true, threat: 2 } }); c.startMission('c3');
+  assert.equal(c.D.SHIPS.e_crown.weapons[0].dice, 7);
+  assert.ok(c.ids().includes('e_t0') && c.ids().includes('e_t1'), 'late arrivals from a slow crossing');
+});
+
+test('sector battles: built from the encounter, bounty paid, beaten fleet removed', () => {
+  const c = engine();
+  let removed = 0, fellBack = 0;
+  for (let k = 0; k < 12; k++) {
+    const sv = c.sectorInit(freshSave(), 'varn'), S = sv.sector;
+    S.fleets = [{ id: 'h', name: 'Bone Kite pack', at: 'varn', comp: ['carrion', 'carrion'], hunt: true }];
+    S.prev = 'aurel'; S.at = 'varn'; c.sectorMeet(sv); c.sectorBattle(sv, 'fleet');
+    c.save = sv; c.startMission('sx');
+    assert.equal(c.mission.code, 'SX'); assert.deepEqual(c.ids().filter((id) => id.startsWith('e_')).map((id) => c.D.SHIPS[id].cls), ['carrion', 'carrion']);
+    playOut(c, 40);
+    const s2 = c.save;
+    assert.equal(s2.encounter, null); assert.equal(s2.current, null); assert.equal(s2.sector.pending, null);
+    assert.equal(s2.done.sx, undefined, 'sector battles are not operation missions');
+    if (s2.sector.fleets.length === 0) { removed++; assert.ok(s2.debrief.credits >= 300); } else { fellBack++; assert.equal(s2.sector.at, 'aurel'); }
+  }
+  assert.ok(removed > 0, 'some battles won');
+});

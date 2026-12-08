@@ -1,5 +1,8 @@
 // Gunline · Campaign missions for the battle board: set-ups, objectives and writing the result back to the save.
 // Methods are copied onto each board's Component (see src/shared/install.js); `this` is the game.
+// The save the current battle came from (sector battles read their encounter from it).
+function sv0(c) { return c.save || {}; }
+
 class GLMissions {
   onSave(sv) {
     this.save = sv;
@@ -25,11 +28,12 @@ class GLMissions {
     const raider = (id, name, x, y, h, extra) => Object.assign({ id: id, cls: 'carrion', name: name, x: x, y: y, h: h, lanceBonus: lb }, extra || {});
     const lancer = (id, name, x, y, h, extra) => Object.assign({ id: id, cls: 'lancer', name: name, x: x, y: y, h: h, lanceBonus: lb }, extra || {});
     const PI = Math.PI;
+    const scourge = (id, name, x, y, h, extra) => Object.assign({ id: id, cls: 'scourge', name: name, x: x, y: y, h: h, lanceBonus: lb }, extra || {});
     const maw = (x, y, h, extra) => Object.assign({ id: 'e_maw', cls: 'maw', name: 'Maw of Ruin', x: x, y: y, h: h, lanceBonus: lb, cap: 'garrak' }, extra || {});
     const M = {
       m1: { name: 'Picket Line', type: 'Fleet engagement', turns: 0,
         roster: deploy([{ x: -44, y: -14, h: 0 }, { x: -48, y: 8, h: 0 }]).concat([maw(44, 14, Math.PI), raider('e_carrion', 'Carrion Wing', 48, -8, Math.PI, { cap: 'vex' })]) },
-      m2a: { name: 'Convoy Run', type: 'Escort', turns: 9, exit: { edge: 'west', who: 'freighter' },
+      m2a: { name: 'Convoy Run', type: 'Escort', turns: 9, exit: { edge: 'west', who: 'freighter' }, ai: { focus: ['freighter'] },
         roster: deploy([{ x: 4, y: -24, h: Math.PI }, { x: 14, y: 22, h: Math.PI }]).concat([
           { id: 'f1', cls: 'freighter', name: 'Freighter Ostra', x: 14, y: -8, h: Math.PI }, { id: 'f2', cls: 'freighter', name: 'Freighter Bell', x: 22, y: 0, h: Math.PI }, { id: 'f3', cls: 'freighter', name: 'Freighter Kaye', x: 14, y: 8, h: Math.PI },
           raider('e_r1', 'Bone Kite', -20, H - 4, -Math.PI / 2, { spawn: 3 }), raider('e_r2', 'Grief Hook', -44, H - 4, -Math.PI / 2, { spawn: 3 }),
@@ -38,15 +42,15 @@ class GLMissions {
         features: { beacons: [{ x: -14, y: 22 }, { x: 12, y: -18 }, { x: 34, y: 20 }], mines: [{ x: -9, y: 26 }, { x: 16, y: -22 }, { x: 30, y: 15 }, { x: 38, y: 25 }],
           rocks: [{ x: -30, y: 6, r: 4 }, { x: -6, y: 0, r: 5 }, { x: 0, y: 30, r: 3.5 }, { x: 22, y: 2, r: 4.5 }, { x: 42, y: -8, r: 3.5 }, { x: -18, y: -24, r: 4 }, { x: 8, y: -40, r: 3 }, { x: 52, y: 32, r: 4 }, { x: -40, y: 32, r: 3 }] },
         roster: deploy([{ x: -56, y: -6, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([raider('e_r1', 'Sawtooth', 56, 10, Math.PI), raider('e_r2', 'Gutter Saint', 60, -20, Math.PI)]) },
-      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 10,
+      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_hydra', r: 24 } },
         features: { rocks: [{ x: 26, y: -30, r: 4 }, { x: 58, y: 34, r: 4 }, { x: 10, y: 36, r: 3.5 }] },
         roster: deploy([{ x: -62, y: -10, h: 0 }, { x: -64, y: 12, h: 0 }]).concat([
           { id: 'e_hydra', cls: 'hydra', name: 'Mother Hydra', x: 48, y: 16, h: Math.PI }, { id: 'e_lair', cls: 'lair', name: 'Lair Station', x: 52, y: -14, h: Math.PI },
           maw(40, -34, Math.PI)]) },
-      m4: { name: 'Kessel Gate', type: 'Breakthrough', turns: 10, exit: { edge: 'east', who: 'player' },
+      m4: { name: 'Kessel Gate', type: 'Breakthrough', turns: 10, exit: { edge: 'east', who: 'player' }, ai: { guard: { start: true, r: 18 } },
         features: { well: { x: 6, y: 0, r: 34, pull: 4 } },
         roster: deploy([{ x: -44, y: -14, h: 0 }, { x: -46, y: 14, h: 0 }]).concat([maw(18, 0, Math.PI), raider('e_r1', 'Sawtooth', 14, -30, Math.PI), raider('e_r2', 'Bone Kite', 14, 30, Math.PI)].concat(mods.extraRaider ? [raider('e_r3', 'Grief Hook', 34, 10, Math.PI)] : [])) },
-      m5: { name: 'Iron Tide', type: 'Hold the station', turns: 8,
+      m5: { name: 'Iron Tide', type: 'Hold the station', turns: 8, ai: { focus: ['aurel'], focusBy: ['carrion'] },
         roster: deploy([{ x: -14, y: -14, h: 0 }, { x: -14, y: 14, h: 0 }]).concat([
           { id: 'aurel', cls: 'aurel', name: 'Station Aurel', x: 0, y: 0, h: 0 },
           maw(58, 6, Math.PI, { hullMax: 16 }), raider('e_r1', 'Sawtooth', 62, -24, Math.PI),
@@ -56,20 +60,52 @@ class GLMissions {
     Object.assign(M, {
       b1: { name: 'Into the Rift', type: 'Fleet engagement', turns: 0, features: { nebula: [{ x: -6, y: 14, r: 16 }, { x: 28, y: -22, r: 14 }, { x: 40, y: 28, r: 12 }] },
         roster: deploy([{ x: -50, y: -12, h: 0 }, { x: -52, y: 12, h: 0 }]).concat([lancer('e_l1', 'Needle', 46, -14, PI), lancer('e_l2', 'Whisper', 50, 6, PI), lancer('e_l3', 'Shiv', 44, 24, PI), lancer('e_l4', 'Hook', 70, -4, PI, { spawn: 3 })]) },
-      b2a: { name: 'Ghost Signal', type: 'Rescue', turns: 7, features: { nebula: [{ x: 40, y: -30, r: 14 }, { x: -40, y: 30, r: 12 }] },
+      b2a: { name: 'Ghost Signal', type: 'Rescue', turns: 7, ai: { focus: ['halcyon'] }, features: { nebula: [{ x: 40, y: -30, r: 14 }, { x: -40, y: 30, r: 12 }] },
         roster: deploy([{ x: -34, y: -6, h: 0 }, { x: -36, y: 12, h: 0 }]).concat([
-          { id: 'halcyon', cls: 'vigilant', side: 'concord', name: 'CNS Halcyon', x: -6, y: 0, h: PI / 2, hull: 6, crew: 4, static: true, fit: { defence: 'pd' } },
+          { id: 'halcyon', cls: 'vigilant', side: 'concord', name: 'CNS Halcyon', x: -6, y: 0, h: PI / 2, hull: 8, crew: 4, static: true, fit: { defence: 'pd' } },
           lancer('e_l1', 'Needle', 72, -12, PI), lancer('e_l2', 'Whisper', 74, 14, PI), raider('e_r1', 'Sawtooth', 70, 36, PI, { spawn: 3 }), lancer('e_l3', 'Shiv', 0, H - 4, -PI / 2, { spawn: 4 })]) },
-      b2b: { name: 'Burn the Depots', type: 'Strike', turns: 10, features: { mines: [{ x: 22, y: -12 }, { x: 30, y: 8 }, { x: 40, y: -32 }, { x: 46, y: 18 }] },
+      b2b: { name: 'Burn the Depots', type: 'Strike', turns: 10, ai: { guard: { at: 'e_d2', r: 24 } }, features: { mines: [{ x: 22, y: -12 }, { x: 30, y: 8 }, { x: 40, y: -32 }, { x: 46, y: 18 }] },
         roster: deploy([{ x: -56, y: -8, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([
           { id: 'e_d1', cls: 'depot', name: 'Depot Ashfall', x: 34, y: -22, h: PI }, { id: 'e_d2', cls: 'depot', name: 'Depot Cinder', x: 44, y: 0, h: PI }, { id: 'e_d3', cls: 'depot', name: 'Depot Slag', x: 36, y: 24, h: PI },
-          lancer('e_l1', 'Needle', 22, -34, PI), lancer('e_l2', 'Whisper', 24, 34, PI)]) },
+          lancer('e_l1', 'Needle', 22, -34, PI), lancer('e_l2', 'Whisper', 24, 34, PI), scourge('e_s1', 'Thornback', 54, 0, PI)]) },
       b3: { name: 'The Gravemind', type: 'Flagship', turns: 12, features: { nebula: [{ x: -10, y: -26, r: 14 }, { x: 6, y: 26, r: 15 }, { x: 52, y: -4, r: 10 }] },
         roster: deploy([{ x: -56, y: -10, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([
           Object.assign({ id: 'e_grave', cls: 'dreadnought', name: 'Gravemind', x: 46, y: 4, h: PI, cap: 'sorn', lanceBonus: lb }, mods.gravemindFuel ? { hullMax: 26, hull: 26, shieldBonus: 1 } : {}),
           lancer('e_l1', 'Needle', 40, -24, PI), lancer('e_l2', 'Whisper', 42, 30, PI)]) }
     });
+    // Operation Hollow Crown.
+    const crownGuns = mods.crownGuns ? 2 : 0;
+    Object.assign(M, {
+      c1: { name: 'Breach the Crown', type: 'Fleet engagement', turns: 0, features: { nebula: [{ x: 10, y: -30, r: 13 }, { x: 30, y: 30, r: 12 }] },
+        roster: deploy([{ x: -54, y: -12, h: 0 }, { x: -56, y: 12, h: 0 }]).concat([scourge('e_s1', 'Pale Scourge', 44, -10, PI), scourge('e_s2', 'Red Scourge', 46, 14, PI), lancer('e_l1', 'Needle', 56, -32, PI), lancer('e_l2', 'Whisper', 58, 34, PI)]) },
+      c2a: { name: 'Silence the Guns', type: 'Strike', turns: 10, ai: { guard: { x: 38, y: 1, r: 22 } },
+        roster: deploy([{ x: -60, y: -10, h: 0 }, { x: -62, y: 12, h: 0 }]).concat([
+          { id: 'e_p1', cls: 'platform', name: 'Platform Kestrel', x: 36, y: -20, h: PI }, { id: 'e_p2', cls: 'platform', name: 'Platform Harrow', x: 40, y: 22, h: PI }, scourge('e_s1', 'Pale Scourge', 52, 0, PI)]) },
+      c2b: { name: 'The Chainhold', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_chain', r: 22 } }, features: { nebula: [{ x: 20, y: -28, r: 12 }, { x: 22, y: 30, r: 12 }] },
+        roster: deploy([{ x: -58, y: -10, h: 0 }, { x: -60, y: 12, h: 0 }]).concat([
+          { id: 'e_chain', cls: 'hydra', name: 'The Chainhold', x: 44, y: 2, h: PI }, lancer('e_l1', 'Needle', 30, -22, PI), lancer('e_l2', 'Whisper', 30, 26, PI), scourge('e_s1', 'Pale Scourge', 58, -12, PI)]) },
+      c3: { name: 'The Hollow Crown', type: 'Final battle', turns: 12, ai: { guard: { at: 'e_crown', r: 30 } }, features: { nebula: [{ x: -14, y: -32, r: 12 }, { x: -10, y: 34, r: 12 }, { x: 58, y: 34, r: 10 }] },
+        roster: deploy([{ x: -60, y: -12, h: 0 }, { x: -62, y: 12, h: 0 }]).concat([
+          { id: 'e_crown', cls: 'crown', name: 'The Hollow Crown', x: 52, y: 0, h: PI, gunBonus: crownGuns, hullMax: 24, hull: 24 },
+          { id: 'e_sun', cls: 'dreadnought', name: 'Black Sun', x: 30, y: -16, h: PI, cap: 'vashti', lanceBonus: lb, hullMax: 18, hull: 18 },
+          lancer('e_l1', 'Needle', 70, -40, PI, { spawn: 6 }), lancer('e_l2', 'Whisper', 70, 40, PI, { spawn: 6 })]) }
+    });
+    // A battle generated from a sector encounter: your deployed fleet against what you ran into.
+    if (code === 'sx' && sv.encounter) {
+      const E = sv.encounter, n = E.comp.length, foes = E.comp.map((cls, i) => {
+        const y = n === 1 ? 0 : -24 + 48 * i / (n - 1), names = { carrion: 'Raider', lancer: 'Lancer', maw: 'Ravager', scourge: 'Scourge', lair: 'Roost', dreadnought: 'Dreadnought' };
+        return { id: 'e_x' + i, cls: cls, name: (names[cls] || cls) + ' ' + String.fromCharCode(65 + i), x: cls === 'lair' ? 54 : 46 + (i % 2) * 6, y: cls === 'lair' ? 0 : y, h: PI, lanceBonus: lb };
+      });
+      const feats = E.terrain === 'rocks' ? { rocks: [{ x: -8, y: 10, r: 4 }, { x: 14, y: -16, r: 5 }, { x: 24, y: 22, r: 3.5 }, { x: -24, y: -26, r: 4 }] }
+        : E.terrain === 'nebula' ? { nebula: [{ x: 0, y: -22, r: 13 }, { x: 18, y: 24, r: 11 }] } : {};
+      M.sx = { name: E.title, type: E.kind === 'base' ? 'Base assault' : 'Sector battle', turns: 0, ai: E.kind === 'base' ? { guard: { at: 'e_x0', r: 26 } } : null, exit: { edge: 'any', who: 'player' }, features: feats,
+        roster: deploy([{ x: -50, y: -12, h: 0 }, { x: -52, y: 12, h: 0 }]).concat(foes) };
+    }
     const m = M[code]; if (!m) return null;
+    // Threat clock: a slow sector crossing sends more Reavers into the next operation's battles.
+    if (code !== 'sx' && mods.threat && (sv.op === 'black_meridian' || sv.op === 'hollow_crown')) {
+      for (let i = 0; i < Math.min(2, mods.threat); i++) m.roster.push((sv.op === 'hollow_crown' ? scourge : lancer)('e_t' + i, 'Late arrival ' + (i + 1), 70, i ? 30 : -30, PI, { spawn: 3 }));
+    }
     m.code = code.toUpperCase(); m.features = m.features || {};
     return m;
   }
@@ -142,6 +178,35 @@ class GLMissions {
       res.secondary = gone && lostN === 0; L(lostN === 0, 'Secondary: lose no ships');
       res.over = gone || myLive === 0 || limit; res.won = gone;
       res.credits = res.won ? 1200 : 0; res.renown = res.won ? 3 + (res.secondary ? 1 : 0) : 0;
+    } else if (m.code === 'C1') {
+      L(foesLeft === 0, 'Destroy, capture or drive off the screen');
+      res.over = foesLeft === 0 || myLive === 0; res.won = foesLeft === 0 && myLive > 0;
+      if (res.won) { res.credits = 700; res.renown = 1; }
+    } else if (m.code === 'C2A') {
+      const pl = ids.filter((id) => sh(id).def.cls === 'platform'), down = pl.filter((id) => sh(id).dead || sh(id).captured).length;
+      L(down === pl.length, 'Destroy both defence platforms by turn 10 (' + down + ' down)');
+      res.secondary = down === pl.length && lostN === 0; L(lostN === 0, 'Secondary: lose no ships');
+      res.over = down === pl.length || myLive === 0 || limit; res.won = down === pl.length;
+      res.credits = res.won ? 800 : 0; res.renown = res.won ? 1 + (res.secondary ? 1 : 0) : 0;
+    } else if (m.code === 'C2B') {
+      const ch = sh('e_chain'), took = ch && ch.captured && ch.capturedBy === 'concord', gone = ch && (ch.dead || (ch.captured && ch.capturedBy !== 'concord'));
+      L(!!took, 'Capture the Chainhold by boarding (destroying it fails the mission)');
+      res.secondary = !!took && lostN === 0; L(lostN === 0, 'Secondary: lose no ships');
+      res.over = took || gone || myLive === 0 || limit; res.won = !!took;
+      res.credits = res.won ? 400 : 0; res.renown = res.won ? 2 : 0;
+    } else if (m.code === 'C3') {
+      const cr = sh('e_crown'), sun = sh('e_sun'), fell = !!cr && (cr.dead || cr.captured);
+      L(fell, 'Destroy or capture the Hollow Crown by turn 12');
+      res.secondary = !!sun && (sun.dead || sun.captured); L(res.secondary, 'Secondary: destroy or capture the Black Sun');
+      res.over = fell || myLive === 0 || limit; res.won = fell;
+      res.credits = res.won ? 1500 : 0; res.renown = res.won ? 5 + (res.secondary ? 2 : 0) : 0;
+    } else if (m.code === 'SX') {
+      const I = this.sectorShipInfo ? this.sectorShipInfo().value : {}, beaten = foes.filter((id) => sh(id).dead || sh(id).captured || sh(id).fled);
+      const out = mine.filter((id) => sh(id).escaped).length;
+      L(foesLeft === 0, 'Destroy, capture or drive off ' + (sv0(this).encounter ? sv0(this).encounter.title : 'the Reavers') + ' (or leave by any edge to break off)');
+      res.over = foesLeft === 0 || myLive === 0; res.won = foesLeft === 0 && (myLive > 0 || out > 0);
+      res.credits = beaten.reduce((a, id) => a + (I[sh(id).def.cls] || 100), 0);
+      res.renown = res.won && (sv0(this).encounter || {}).kind === 'base' ? 1 : 0;
     } else if (m.code === 'M5') {
       const st = sh('aurel'), mw = sh('e_maw'), stOk = st && !st.dead && !st.captured;
       L(stOk && (T >= 8 || foesLeft === 0), 'Station Aurel survives 8 turns (turn ' + T + ')');
@@ -181,8 +246,12 @@ class GLMissions {
     });
     sv.fleet = fleet;
     sv.credits = (sv.credits || 0) + res.credits; sv.renown = (sv.renown || 0) + res.renown;
-    sv.done = sv.done || {}; sv.done[key] = res.won ? 'won' : 'failed';
-    this.forkSkips(sv, key).forEach((k) => { if (!sv.done[k]) sv.done[k] = 'skipped'; });
+    sv.done = sv.done || {};
+    if (key === 'sx') this.sectorAfterBattle(sv, res.won, res);
+    else { sv.done[key] = res.won ? 'won' : 'failed'; this.forkSkips(sv, key).forEach((k) => { if (!sv.done[k]) sv.done[k] = 'skipped'; }); }
+    if (key === 'c2b' && res.won) { sv.tal = true; fleet.forEach((f) => { const C = this.D.CLASSES[f.cls]; if (C) f.crew = Math.max(f.crew, C.crew + ((f.fit || {}).crew === 'marines' ? 2 : 0)); }); prizes.push('Cmdr. Isa Tal and the Chainhold prisoners'); }
+    if (!res.won && key === 'c2a') { sv.mods = sv.mods || {}; sv.mods.crownGuns = true; }
+    if (key === 'c3') { sv.campaignDone = { won: res.won, at: Date.now() }; }
     if (key === 'b2a' && res.won) { const h = g.ships.halcyon; fleet.push({ id: 'halcyon', cls: 'vigilant', name: 'CNS Halcyon', hull: Math.max(1, h.hull), crew: Math.max(1, h.crew), crits: h.crits.map((c) => ({ k: c.k, roll: c.roll, side: c.side || null })), fit: {}, battles: 0, cap: null }); prizes.push('CNS Halcyon (rescued)'); }
     if (!res.won && key === 'b2b') { sv.mods = sv.mods || {}; sv.mods.gravemindFuel = true; }
     sv.mods = sv.mods || {};

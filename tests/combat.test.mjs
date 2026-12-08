@@ -74,3 +74,16 @@ test('threat display predicts torpedo strikes exactly', () => {
   }
   assert.ok(Math.abs(c.tractorOdds(g.ships.maw, me) - 26 / 36) < 1e-9);
 });
+
+test('mission AI: raiders go for the convoy, guards stay near what they guard', () => {
+  const c = engine();
+  c.save = { credits: 0, done: {}, mods: {}, fleet: [{ id: 'resolute', cls: 'resolute', name: 'CNS Resolute', hull: 14, crew: 8, crits: [], fit: {}, cap: 'varga' }] };
+  c.startMission('m2a');
+  for (let t = 0; t < 3; t++) { c.aiOrders('concord'); c.aiOrders('reaver'); c.beginMovement(); c.afterMove(); }
+  const r = c.g.ships.e_r1; c.aiOrders('reaver');
+  assert.equal(c.g.orders.e_r1.target.startsWith('f'), true, 'raider targets a freighter');
+  c.startMission('m3');
+  for (let t = 0; t < 4; t++) { c.aiOrders('concord'); c.aiOrders('reaver'); c.beginMovement(); c.afterMove(); if (c.g.phase === 'over') break; }
+  const maw = c.g.ships.e_maw, hy = c.g.ships.e_hydra;
+  if (c.active(maw)) assert.ok(Math.hypot(maw.x - hy.x, maw.y - hy.y) < 24 + 30, 'the Maw stays near the Hydra');
+});

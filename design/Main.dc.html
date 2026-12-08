@@ -373,7 +373,8 @@ class GLCore {
       CAPTAINS: {
         varga: { name: 'Capt. Ilse Varga', trait: 'gunnery' }, rheel: { name: 'Capt. Tomas Rheel', trait: 'daredevil' },
         okafor: { name: 'Cmdr. Ama Okafor', trait: 'boarding' }, holt: { name: 'Capt. Davin Holt', trait: 'steady' },
-        garrak: { name: 'Warlord Garrak', trait: 'boarding' }, vex: { name: 'Vex the Quick', trait: 'daredevil' }, sorn: { name: 'Matriarch Sorn', trait: 'steady' }
+        garrak: { name: 'Warlord Garrak', trait: 'boarding' }, vex: { name: 'Vex the Quick', trait: 'daredevil' }, sorn: { name: 'Matriarch Sorn', trait: 'steady' },
+        tal: { name: 'Cmdr. Isa Tal', trait: 'gunnery' }, vashti: { name: 'Warlord Vashti', trait: 'boarding' }
       },
       // Torpedoes: run 20u a move toward where the target was, turning up to 60°; burn out after 3 moves; launch within 40u.
       TORP: { speed: 20, turn: 60, life: 3, range: 40, reach: 1.5, reachK: 0.35, dice: 2, plus: 0 },
@@ -452,8 +453,8 @@ class GLCore {
           assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
         },
         freighter: {
-          id: 'freighter', side: 'concord', len: 7, beam: 1.4, rotY: Math.PI / 2, npc: true, name: 'Ore Freighter', cls: 'Ore freighter · Varn Combine', color: '#8fb8e0', hex: 0x8fb8e0,
-          speed: 12, turn: 20, hull: 4, shields: { fore: 1, port: 1, stbd: 1, aft: 1 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
+          id: 'freighter', side: 'concord', len: 7, beam: 1.4, rotY: Math.PI / 2, npc: true, pd: true, name: 'Ore Freighter', cls: 'Ore freighter · Varn Combine', color: '#8fb8e0', hex: 0x8fb8e0,
+          speed: 12, turn: 20, hull: 6, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
           assets: { mesh: '/_blob/1fa5df8ce84bed95fe23325f44b2e362', base: '/_blob/8a75273136ecf5340fa3ecc45893fee2', normal: '/_blob/ea0895e5f8c135c123ef5f566b01aee0', rm: '/_blob/073ae7a48cbe57b4123eef44d69b73fb' }
         },
         hydra: {
@@ -468,8 +469,8 @@ class GLCore {
           assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
         },
         aurel: {
-          id: 'aurel', side: 'concord', len: 13, beam: 1, static: true, name: 'Station Aurel', cls: 'Concord orbital station', color: '#5aa9ff', hex: 0x5aa9ff,
-          speed: 0, turn: 0, hull: 20, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 4, crew: 12, ram: false, start: { x: 0, y: 0, h: 0 },
+          id: 'aurel', side: 'concord', len: 13, beam: 1, static: true, pd: true, name: 'Station Aurel', cls: 'Concord orbital station', color: '#5aa9ff', hex: 0x5aa9ff,
+          speed: 0, turn: 0, hull: 24, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 3, crew: 12, ram: false, start: { x: 0, y: 0, h: 0 },
           weapons: [{ id: 'turret', name: 'Station batteries', dice: 6, range: 24, arcs: ['fore', 'port', 'stbd', 'aft'] }],
           assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
         },
@@ -497,6 +498,30 @@ class GLCore {
         depot: {
           id: 'depot', side: 'reaver', len: 7, beam: 1, static: true, tint: 0xffa77a, name: 'Fuel depot', cls: 'Reaver fuel depot', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 6, shields: { fore: 1, port: 1, stbd: 1, aft: 1 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
+          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+        },
+        // Operation Hollow Crown and the Meridian Reach.
+        scourge: {
+          id: 'scourge', side: 'reaver', len: 7.5, beam: 1.3, tint: 0xff9c8a, name: 'Scourge', cls: 'Scourge-class heavy raider · Reaver Clans', color: '#ff6a3d', hex: 0xff6a3d,
+          speed: 16, turn: 55, hull: 12, shields: { fore: 3, port: 2, stbd: 2, aft: 1 }, armour: 5, crew: 5, ram: false, torps: 1, start: { x: 0, y: 0, h: Math.PI },
+          weapons: [
+            { id: 'port', name: 'Port broadside', dice: 6, range: 24, arcs: ['port'], broadside: true, side: 'port' },
+            { id: 'stbd', name: 'Starboard broadside', dice: 6, range: 24, arcs: ['stbd'], broadside: true, side: 'stbd' },
+            { id: 'maw', name: 'Talon lances', dice: 2, range: 18, arcs: ['fore'], lance: true },
+            { id: 'turret', name: 'Spinal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
+          ],
+          assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
+        },
+        platform: {
+          id: 'platform', side: 'reaver', len: 8, beam: 1, static: true, tint: 0xffb39a, name: 'Defence platform', cls: 'Reaver defence platform', color: '#ff6a3d', hex: 0xff6a3d,
+          speed: 0, turn: 0, hull: 10, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 4, crew: 4, ram: false, start: { x: 0, y: 0, h: Math.PI },
+          weapons: [{ id: 'turret', name: 'Platform batteries', dice: 5, range: 24, arcs: ['fore', 'port', 'stbd', 'aft'] }],
+          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+        },
+        crown: {
+          id: 'crown', side: 'reaver', len: 16, beam: 1, static: true, tint: 0xff8f70, name: 'The Hollow Crown', cls: 'Reaver fortress', color: '#ff6a3d', hex: 0xff6a3d,
+          speed: 0, turn: 0, hull: 30, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 4, crew: 14, ram: false, tractor: 10, start: { x: 0, y: 0, h: Math.PI },
+          weapons: [{ id: 'turret', name: 'Crown batteries', dice: 5, range: 26, arcs: ['fore', 'port', 'stbd', 'aft'] }],
           assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
         }
       }
@@ -566,6 +591,7 @@ class GLCore {
       const cp = it.cap && this.D.CAPTAINS[it.cap]; d.cap = cp ? it.cap : null; d.captain = cp ? cp.name : ''; d.capTrait = cp ? cp.trait : null; d.prize = !!it.prize; d.battles = it.battles || 0; d.campaignId = it.campaignId || null;
       if (it.hullMax) d.hull = it.hullMax;
       if (it.shieldBonus) Object.keys(d.shields).forEach((f) => { d.shields[f] += it.shieldBonus; });
+      if (it.gunBonus) d.weapons.forEach((w) => { if (!w.lance) w.dice += it.gunBonus; });
       if (it.static) d.static = true;
       if (it.npc) d.npc = true;
       // Veterancy from battles fought: Trained 1+, Veteran 3+ (re-roll one 1 per volley), Elite 6+ (boarders win ties).
@@ -589,7 +615,7 @@ class GLCore {
     if (has('ram')) d.ram = true;
     if (has('torpedoes')) d.torps = (d.torps || 0) + 2;
     if (has('tractor')) d.tractor = 8;
-    d.gunners = has('gunners'); d.dcTeams = has('dc_teams'); d.plating = has('plating'); d.ecm = has('ecm'); d.pd = has('pd');
+    d.gunners = has('gunners'); d.dcTeams = has('dc_teams'); d.plating = has('plating'); d.ecm = has('ecm'); d.pd = has('pd') || !!Object.getPrototypeOf(d).pd;
   }
 
   // Ships a player (or the AI) gives orders to: not scripted freighters or fixed stations.
@@ -609,7 +635,7 @@ class GLCore {
 
   exitOk(s) {
     const ex = this.mission && this.mission.exit; if (!ex) return false;
-    const edge = ex.edge === 'west' ? s.x < -this.D.W / 2 : ex.edge === 'east' ? s.x > this.D.W / 2 : false;
+    const edge = ex.edge === 'west' ? s.x < -this.D.W / 2 : ex.edge === 'east' ? s.x > this.D.W / 2 : ex.edge === 'any';
     const who = ex.who === 'freighter' ? s.def.cls === 'freighter' : (s.def.side === 'concord' && !s.def.npc && !s.def.static);
     return edge && who;
   }
@@ -884,7 +910,9 @@ class GLThreats {
 // Gunline · The one-turn look-ahead AI used for the Reaver side (and both sides in simulations).
 // Methods are copied onto each board's Component (see src/shared/install.js); `this` is the game.
 class GLAI {
-  aiPlan(me, foe) {
+  // guard: { x, y, r } keeps the ship near a point it is defending (an objective, its blockade post).
+  aiPlan(me, foe, guard) {
+    const torps = (this.g.torps || []).filter((t) => !t.gone && t.target === me.id), F = this.g.feat || {};
     const fe = this.env(foe, 'steady');
     const pf = { x: foe.x + Math.cos(foe.h) * fe.speed * 0.75, y: foe.y + Math.sin(foe.h) * fe.speed * 0.75, h: foe.h };
     const opts = this.count(me, 'bridge') > 0 ? ['steady'] : ['steady', 'aaf', 'about', 'lock', 'brace', 'ram'];
@@ -911,6 +939,13 @@ class GLAI {
           this.ids().forEach((fid) => { const f = this.g.ships[fid]; if (fid !== me.id && f.def.side === me.def.side && this.active(f) && Math.hypot(f.x - end.x, f.y - end.y) < 7) score -= 3; });
           if (Math.abs(end.x) > this.D.W / 2 - 6 || Math.abs(end.y) > this.D.H / 2 - 6) score -= 6;
           if (Math.abs(end.x) > this.D.W / 2 || Math.abs(end.y) > this.D.H / 2) score -= 100;
+          // Keep station on what it is guarding.
+          if (guard) { const gd = Math.hypot(end.x - guard.x, end.y - guard.y); if (gd > guard.r) score -= (gd - guard.r) * 0.6; }
+          // Step out of the path of torpedoes already running at it (their run is predictable).
+          torps.forEach((t) => { if (this.torpRun(t, me, end, me.def).hit) score -= 6; });
+          // Do not park on asteroids or live mines.
+          (F.rocks || []).forEach((k) => { if (Math.hypot(end.x - k.x, end.y - k.y) < k.r + 1.6) score -= 3; });
+          (F.mines || []).forEach((k) => { if (k.live !== false && Math.hypot(end.x - k.x, end.y - k.y) < 3) score -= 7; });
           score += Math.random() * 0.8;
           if (!best || score > best.score) best = { score: score, order: o, dest: dest };
         }
@@ -919,15 +954,29 @@ class GLAI {
     return best;
   }
 
+  // A mission can give the enemy a plan: focus on objectives (freighters, a station, a rescue) or guard a point.
+  aiProfile(side) { return side === 'reaver' && this.mission && this.mission.ai ? this.mission.ai : null; }
+
   aiOrders(side) {
-    const g = this.g;
+    const g = this.g, P = this.aiProfile(side);
     this.ctrl(side).forEach((id) => {
-      const me = g.ships[id], foe = this.nearestEnemy(me);
+      const me = g.ships[id];
+      const foes = this.sideShips(this.enemySide(me.def.side)).map((k) => g.ships[k]);
+      const dist = (t) => Math.hypot(t.x - me.x, t.y - me.y);
+      let foe = this.nearestEnemy(me), focus = null;
+      if (P && P.focus && (!P.focusBy || P.focusBy.indexOf(me.def.cls) >= 0)) { focus = foes.filter((t) => P.focus.indexOf(t.def.cls) >= 0 || P.focus.indexOf(t.id) >= 0).sort((a, b) => dist(a) - dist(b))[0] || null; if (focus && dist(focus) < 80) foe = focus; else focus = null; }
       if (!foe) { const e = this.env(me, 'steady'); g.orders[id] = { order: 'steady', dest: { x: me.x + Math.cos(me.h) * e.speed, y: me.y + Math.sin(me.h) * e.speed } }; return; }
-      const plan = this.aiPlan(me, foe);
-      // AI focus fire: the most damaged enemy within reach, otherwise closest-target.
-      const near = this.sideShips(this.enemySide(me.def.side)).map((k) => g.ships[k]).filter((t) => Math.hypot(t.x - me.x, t.y - me.y) < 38).sort((a, b) => a.hull / a.def.hull - b.hull / b.def.hull);
-      const tgt = near.length ? near[0].id : 'auto', tt = me.torps > 0 ? this.torpTarget(me, tgt) : null;
+      let guard = null;
+      if (P && P.guard) {
+        const at = P.guard.at && g.ships[P.guard.at];
+        if (at && !at.dead) guard = { x: at.x, y: at.y, r: P.guard.r };
+        else if (P.guard.start) guard = { x: me.def.start.x, y: me.def.start.y, r: P.guard.r };
+        else if (P.guard.x != null) guard = { x: P.guard.x, y: P.guard.y, r: P.guard.r };
+      }
+      const plan = this.aiPlan(me, foe, guard);
+      // Focus fire: the mission's objective, else the most damaged enemy within reach, else the closest.
+      const near = foes.filter((t) => dist(t) < 38).sort((a, b) => a.hull / a.def.hull - b.hull / b.def.hull);
+      const tgt = focus ? focus.id : near.length ? near[0].id : 'auto', tt = me.torps > 0 ? this.torpTarget(me, tgt) : null;
       const torp = !!tt && Math.hypot(tt.x - me.x, tt.y - me.y) <= (tt.def.speed < this.D.TORP.speed ? 40 : 30);
       g.orders[id] = { order: plan.order, dest: plan.dest, target: tgt, torp: torp };
     });
@@ -1721,7 +1770,7 @@ class GLOps {
       m2a: { code: 'M2A', name: 'Convoy Run', type: 'ESCORT', x: 43, y: 23, req: ['m1'], fork: 'm2', brief: 'Three ore freighters must cross the Varn shallows to the yards. Reaver raiders will come in from the north edge from turn 3.', terrain: 'Open space; freighters steam west at 12u a turn',
         blocks: [['ENEMY', '#ff8a8a', ['Two Harrow-class raiders arrive on turn 3', 'Maw of Ruin arrives on turn 5 if any freighter is still on the map']],
                  ['OBJECTIVES', '#ffc94d', ['Primary: at least 2 freighters exit the west edge by turn 9', 'Secondary: all 3 get through']],
-                 ['SPECIAL RULES', '#8cc4ff', ['Freighters have Hull 4, Shields 1 all round, no weapons, and hold their course']],
+                 ['SPECIAL RULES', '#8cc4ff', ['Freighters have Hull 6, Shields 2 all round, point defence (shoots torpedoes down on 4+), no weapons, and hold their course']],
                  ['REWARDS', '#7be3a4', ['+250 credits per freighter saved', 'Secondary: +1 renown and Cmdr. Ama Okafor joins as a captain']],
                  ['IF YOU FAIL', '#ff8a8a', ['The yards cannot supply you: drydock prices +25% for the rest of the operation']]] },
       m2b: { code: 'M2B', name: 'Salvage Field', type: 'RAID', x: 43, y: 67, req: ['m1'], fork: 'm2', brief: 'A wrecked Concord cruiser lies in the Tessaly asteroid belt with its lance foci intact. Recover the salvage before the Reavers strip it.', terrain: 'Asteroid field: rocks block fire and hole hulls',
@@ -1744,7 +1793,7 @@ class GLOps {
                  ['IF YOU FAIL', '#ff8a8a', ['Ships still in the zone after turn 10 are captured']]] },
       d2: { code: 'D2', name: 'Forward Base Sela', type: 'DRYDOCK', x: 136, y: 24, dock: true, repairsOnly: true, tavern: true, req: ['m4'], brief: 'Last chance to repair before the final battle. Leave dock to unlock M5.', terrain: 'Safe harbour',
         blocks: [['SERVICES', '#8cc4ff', ['Repairs only; no new upgrades (no shipyard)']]] },
-      m5: { code: 'M5', name: 'Iron Tide', type: 'HOLD THE STATION', x: 150, y: 49, req: ['d2'], brief: 'The Maw of Ruin leads the Reaver tide against Station Aurel. Hold the station until the home fleet arrives.', terrain: 'Station Aurel in the centre (Hull 20, shields 3, 6d6 at 24u)',
+      m5: { code: 'M5', name: 'Iron Tide', type: 'HOLD THE STATION', x: 150, y: 49, req: ['d2'], brief: 'The Maw of Ruin leads the Reaver tide against Station Aurel. Hold the station until the home fleet arrives.', terrain: 'Station Aurel in the centre (Hull 24, shields 3, armour 3+, 6d6 at 24u, point defence)',
         blocks: [['ENEMY', '#ff8a8a', ['Maw of Ruin as flagship (refitted, Hull 16) with a raider', 'Reinforcements on turns 4 and 7']],
                  ['OBJECTIVES', '#ffc94d', ['Primary: Station Aurel survives 8 turns', 'Secondary: destroy or capture the Maw of Ruin']],
                  ['REWARDS', '#7be3a4', ['+800 credits, +3 renown (+1 for the secondary). Operation complete']]] }
@@ -1754,13 +1803,13 @@ class GLOps {
         blocks: [['ENEMY', '#ff8a8a', ['Three Lancer-class strike craft (fast, one torpedo each); a fourth arrives on turn 3']],
                  ['OBJECTIVES', '#ffc94d', ['Destroy, capture or drive off the Lancer pack']],
                  ['REWARDS', '#7be3a4', ['+500 credits, +1 renown']]] },
-      b2a: { code: 'B2A', name: 'Ghost Signal', type: 'RESCUE', x: 48, y: 22, req: ['b1'], fork: 'b2', brief: 'A Concord distress beacon: the cruiser CNS Halcyon, adrift and crippled, with Lancers closing to strip her.', terrain: 'Nebula edge; CNS Halcyon (Hull 6 of 8, cannot move, point defence still working) near the centre',
+      b2a: { code: 'B2A', name: 'Ghost Signal', type: 'RESCUE', x: 48, y: 22, req: ['b1'], fork: 'b2', brief: 'A Concord distress beacon: the cruiser CNS Halcyon, adrift and crippled, with Lancers closing to strip her.', terrain: 'Nebula edge; CNS Halcyon (Hull 8, cannot move, point defence still working) near the centre',
         blocks: [['ENEMY', '#ff8a8a', ['Two Lancers from the east; a Harrow raider on turn 3 and another Lancer from the north on turn 4']],
                  ['OBJECTIVES', '#ffc94d', ['Primary: CNS Halcyon survives, uncaptured, to the end of turn 7', 'Secondary: lose no ships']],
                  ['REWARDS', '#7be3a4', ['CNS Halcyon joins your fleet (Valiant-class cruiser, needs repairs)', '+300 credits, +1 renown']],
                  ['IF YOU FAIL', '#ff8a8a', ['The Halcyon is lost with all hands']]] },
       b2b: { code: 'B2B', name: 'Burn the Depots', type: 'STRIKE', x: 48, y: 70, req: ['b1'], fork: 'b2', brief: 'Three fuel depots keep the Reaver dreadnought Gravemind fed. Burn them before it can sortie.', terrain: 'Open space; proximity mines around the depots',
-        blocks: [['ENEMY', '#ff8a8a', ['Three fuel depots (Hull 6, no guns)', 'Two Lancers on guard', 'Proximity mines']],
+        blocks: [['ENEMY', '#ff8a8a', ['Three fuel depots (Hull 6, no guns)', 'Two Lancers and the Scourge Thornback on guard', 'Proximity mines']],
                  ['OBJECTIVES', '#ffc94d', ['Primary: destroy all three depots by turn 10', 'Secondary: lose no ships']],
                  ['REWARDS', '#7be3a4', ['+700 credits, +1 renown (+1 for the secondary)']],
                  ['IF YOU FAIL', '#ff8a8a', ['The Gravemind sails fully fuelled: +4 Hull and +1 shield on every facing in B3']]] },
@@ -1771,15 +1820,41 @@ class GLOps {
                  ['OBJECTIVES', '#ffc94d', ['Primary: destroy or capture the Gravemind by turn 12', 'Secondary: lose no ships']],
                  ['REWARDS', '#7be3a4', ['+1,200 credits, +3 renown (+1 for the secondary). Operation complete']]] }
     };
+    const hollowCrown = {
+      c1: { code: 'C1', name: 'Breach the Crown', type: 'FLEET ENGAGEMENT', x: 16, y: 48, brief: 'The Hollow Crown sits behind a screen of Scourge-class heavy raiders and Lancer packs. Break the screen.', terrain: 'Open space with nebula banks',
+        blocks: [['ENEMY', '#ff8a8a', ['Two Scourge-class heavy raiders', 'Two Lancers']],
+                 ['OBJECTIVES', '#ffc94d', ['Destroy, capture or drive off the screen']],
+                 ['REWARDS', '#7be3a4', ['+700 credits, +1 renown']]] },
+      c2a: { code: 'C2A', name: 'Silence the Guns', type: 'STRIKE', x: 48, y: 22, req: ['c1'], fork: 'c2', brief: 'Two defence platforms cover the Crown’s approach. Every gun you silence now is one less in the final battle.', terrain: 'Open space; the platforms fire 5d6 at 24u in every direction',
+        blocks: [['ENEMY', '#ff8a8a', ['Two defence platforms (Hull 10, 5d6 at 24u, all arcs)', 'A Scourge on guard']],
+                 ['OBJECTIVES', '#ffc94d', ['Primary: destroy both platforms by turn 10', 'Secondary: lose no ships']],
+                 ['REWARDS', '#7be3a4', ['+800 credits, +1 renown (+1 for the secondary)']],
+                 ['IF YOU FAIL', '#ff8a8a', ['The Crown’s batteries roll 2 more dice in C3']]] },
+      c2b: { code: 'C2B', name: 'The Chainhold', type: 'PRIZE HUNT', x: 48, y: 70, req: ['c1'], fork: 'c2', brief: 'The prison hulk Chainhold holds Concord crews taken in every raid since Varn, among them Commander Isa Tal. Board it and bring them home.', terrain: 'Nebula banks around the hulk',
+        blocks: [['ENEMY', '#ff8a8a', ['The Chainhold (prison hulk: Hull 14, Crew 5, no guns, cannot move)', 'Two Lancers and a Scourge']],
+                 ['OBJECTIVES', '#ffc94d', ['Primary: capture the Chainhold by boarding by turn 10. Destroying it fails the mission', 'Secondary: lose no ships']],
+                 ['REWARDS', '#7be3a4', ['Cmdr. Isa Tal joins as a captain (Gunnery Master)', 'The freed crews fill your ships: every ship back to full crew', '+400 credits, +2 renown']],
+                 ['IF YOU FAIL', '#ff8a8a', ['The prisoners are lost']]] },
+      d4: { code: 'D4', name: 'Last Anchorage', type: 'DRYDOCK', x: 80, y: 46, dock: true, shipyard: true, tavern: true, req: ['c2a', 'c2b'], brief: 'The last Concord anchorage before the Crown. Repair everything you can; there is nothing after this. Leave dock to unlock C3.', terrain: 'Safe harbour',
+        blocks: [['SERVICES', '#8cc4ff', ['Repairs, recruits, upgrades and new hulls', 'Capt. Davin Holt can be hired here if you have not already']]] },
+      c3: { code: 'C3', name: 'The Hollow Crown', type: 'FINAL BATTLE', x: 132, y: 46, req: ['d4'], brief: 'The Hollow Crown: a fortress cut from a dead moon, the dreadnought Black Sun at its side and every ship the clans have left. End the Reaver war here.', terrain: 'The Crown at the centre (Hull 24, 5d6 at 26u all arcs, tractor beam 10u); nebula banks',
+        blocks: [['ENEMY', '#ff8a8a', ['The Hollow Crown fortress', 'Black Sun (dreadnought, Hull 18, Warlord Vashti · Boarding Master)', 'Two Lancers on turn 6']],
+                 ['OBJECTIVES', '#ffc94d', ['Primary: destroy or capture the Hollow Crown by turn 12', 'Secondary: destroy or capture the Black Sun']],
+                 ['REWARDS', '#7be3a4', ['+1,500 credits, +5 renown (+2 for the secondary). The campaign ends']]] }
+    };
     this._ops = {
-      iron_tide: { id: 'iron_tide', n: 1, title: 'Operation Iron Tide', nodes: ironTide, order: ['m1', 'm2a', 'm2b', 'd1', 'm3', 'm4', 'd2', 'm5'], final: 'm5', next: 'black_meridian',
+      iron_tide: { id: 'iron_tide', n: 1, title: 'Operation Iron Tide', nodes: ironTide, order: ['m1', 'm2a', 'm2b', 'd1', 'm3', 'm4', 'd2', 'm5'], final: 'm5', next: 'black_meridian', sector: 'varn',
         intro: 'The Reaver Clans have broken through the Varn picket. Rear-Admiral, take the Resolute squadron forward, break up their raiding parties, find the lair their ships return to, and hold Station Aurel when the Maw of Ruin comes for it. Your ships, crews and captains carry every scar from one mission to the next.',
         startYard: 'Fleet yard, before M1', legs: [['m1', 'm2a'], ['m1', 'm2b'], ['m2a', 'd1'], ['m2b', 'd1'], ['d1', 'm3'], ['m3', 'm4'], ['m4', 'd2'], ['d2', 'm5']],
         ending: (sv) => (sv.done.m5 === 'won' ? 'Station Aurel held.' : 'Station Aurel fell.') },
-      black_meridian: { id: 'black_meridian', n: 2, title: 'Operation Black Meridian', nodes: blackMeridian, order: ['b1', 'b2a', 'b2b', 'd3', 'b3'], final: 'b3', next: null,
+      black_meridian: { id: 'black_meridian', n: 2, title: 'Operation Black Meridian', nodes: blackMeridian, order: ['b1', 'b2a', 'b2b', 'd3', 'b3'], final: 'b3', next: 'hollow_crown', sector: 'reach',
         intro: 'Iron Tide broke the Reaver advance; Black Meridian ends it. Follow the survivors into the Meridian Rift, where nebula clouds blind long guns, cut the Gravemind off from its fuel, and destroy the dreadnought before the clans can rebuild around it.',
         startYard: 'Varn yards, before B1', legs: [['b1', 'b2a'], ['b1', 'b2b'], ['b2a', 'd3'], ['b2b', 'd3'], ['d3', 'b3']],
-        ending: (sv) => (sv.done.b3 === 'won' ? 'The Gravemind is gone and the Rift is quiet.' : 'The Gravemind escaped into the Rift.') }
+        ending: (sv) => (sv.done.b3 === 'won' ? 'The Gravemind is gone and the Rift is quiet.' : 'The Gravemind escaped into the Rift.') },
+      hollow_crown: { id: 'hollow_crown', n: 3, title: 'Operation Hollow Crown', nodes: hollowCrown, order: ['c1', 'c2a', 'c2b', 'd4', 'c3'], final: 'c3', next: null,
+        intro: 'This is where the Reaver war ends. The clans have pulled back to the Hollow Crown, a fortress cut from a dead moon. Break its screen, silence its guns or free its prisoners, refit one last time, and take the Crown.',
+        startYard: 'Crown Approach muster, before C1', legs: [['c1', 'c2a'], ['c1', 'c2b'], ['c2a', 'd4'], ['c2b', 'd4'], ['d4', 'c3']],
+        ending: (sv) => (sv.done.c3 === 'won' ? 'The Hollow Crown has fallen. The Reaver Clans are broken.' : 'The Crown held. The clans will rise again, but not soon.') }
     };
     return this._ops;
   }
@@ -1787,7 +1862,14 @@ class GLOps {
   opOf(sv) { return this.opsData()[(sv && sv.op) || 'iron_tide']; }
 
   // Node states for the save's current operation: won / failed / skipped / open / dock / locked.
+  // During a sector crossing the operation's map is finished; the only dock is a port the fleet is sitting in.
   progress(sv) {
+    if (sv.phase === 'sector' && sv.sector && this.sec) {
+      const op = this.opOf(sv), st = {}, d = sv.done || {}, left = sv.dockLeft || {};
+      op.order.forEach((k) => { st[k] = op.nodes[k].dock ? (left[k] ? 'won' : 'won') : (d[k] || 'skipped'); });
+      const sys = this.sec(sv).systems[sv.sector.at];
+      return { op: op, st: st, dock: sys.kind === 'port' && !sv.sector.pending ? 'port' : null, complete: true, order: op.order, sector: true };
+    }
     const op = this.opOf(sv), d = sv.done || {}, left = sv.dockLeft || {}, st = {};
     const settled = (k) => !!d[k] || !!left[k];
     op.order.forEach((k) => {
@@ -1804,8 +1886,26 @@ class GLOps {
     const op = this.opOf(sv);
     if (!dock) return null;
     if (dock === 'start') return { name: op.startYard, shipyard: true, repairsOnly: false, tavern: false };
+    if (dock === 'port') { const sys = this.sec(sv).systems[sv.sector.at]; return { name: sys.name, shipyard: true, repairsOnly: false, tavern: !!sys.tavern }; }
     const n = op.nodes[dock];
     return { name: n.name, shipyard: !!n.shipyard, repairsOnly: !!n.repairsOnly, tavern: !!n.tavern };
+  }
+
+  // The campaign's final reckoning: renown carries it; ships, veterans, captains and credits add; slow crossings cost.
+  campaignScore(sv) {
+    const vet = (n) => (n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0);
+    const parts = [
+      ['Renown × 100', (sv.renown || 0) * 100],
+      ['Ships still flying × 150', sv.fleet.length * 150],
+      ['Veterancy (per step) × 50', sv.fleet.reduce((a, f) => a + vet(f.battles || 0), 0) * 50],
+      ['Captains still serving × 100', sv.fleet.filter((f) => f.cap).length * 100],
+      ['Credits in hand ÷ 10', Math.round((sv.credits || 0) / 10)],
+      ['Missions won × 100', Object.keys(sv.done || {}).filter((k) => sv.done[k] === 'won').length * 100],
+      ['Days over par × −25', -(sv.sectorsDone || []).reduce((a, x) => a + Math.max(0, x.days - x.par), 0) * 25]
+    ];
+    const score = parts.reduce((a, p) => a + p[1], 0);
+    const rank = score >= 4500 ? 'Admiral of the Fleet' : score >= 3500 ? 'Admiral' : score >= 2500 ? 'Vice-Admiral' : score >= 1500 ? 'Rear-Admiral' : 'Commodore';
+    return { score: score, rank: rank, parts: parts };
   }
 
   // Flying one branch of a fork skips the others.
@@ -1816,8 +1916,317 @@ class GLOps {
   }
 }
 
+// Gunline · the sector maps flown between operations: star systems joined by lanes, a day per jump, supplies,
+// roaming Reaver fleets that hunt the player, one-off events with choices, ports, colonies, salvage, Reaver bases,
+// and a gate that starts the next operation. The longer the crossing, the stronger the Reavers at the other end.
+// Shared by the Sector board (map and actions), the Operation board (ports open the drydock) and the battle board
+// (sector battles are built from sv.encounter).
+class GLSector {
+  sectorsData() {
+    if (this._sectors) return this._sectors;
+    const S = (name, x, y, kind, extra) => Object.assign({ name: name, x: x, y: y, kind: kind }, extra || {});
+    this._sectors = {
+      varn: {
+        id: 'varn', title: 'The Varn Frontier', after: 'iron_tide', next: 'black_meridian', start: 'aurel', gate: 'rift', par: 9,
+        intro: 'Iron Tide broke the Reaver advance, but their packs still prowl the frontier between Station Aurel and the Meridian Rift. Cross it: resupply, repair, help the colonies, and reach the Rift Gate before the clans regroup. Every day you take makes the Rift harder.',
+        systems: {
+          aurel: S('Station Aurel', 12, 46, 'port', { desc: 'The station you held. Full drydock and shipyard.' }),
+          varn: S('Varn Colony', 30, 20, 'colony', { desc: 'Ore miners. Grateful, and short of everything.' }),
+          tess: S('Tessaly Belt', 32, 70, 'salvage', { desc: 'Asteroids full of wrecks from the first raids.' }),
+          kell: S('Kell Relay', 52, 40, 'event', { event: 'distress', desc: 'A comms relay. Something is broadcasting on the distress band.' }),
+          ostra: S('Ostra Moon', 56, 12, 'event', { event: 'cache', desc: 'A dead moon. Smugglers used it once.' }),
+          bell: S("Bell's Landing", 58, 74, 'colony', { desc: 'A farming colony the convoys feed.' }),
+          sela: S('Sela Yards', 78, 34, 'port', { desc: 'Forward Base Sela’s civilian yards: repairs, refits, new hulls.' }),
+          drift: S('The Drift', 82, 60, 'event', { event: 'deserters', desc: 'A slow tumble of ice and hull plates.' }),
+          hook: S('Hook Roost', 100, 16, 'base', { desc: 'A Reaver roost dug into a rock. Packs sortie from here.' }),
+          lumen: S('Lumen Relay', 104, 48, 'event', { event: 'hermit', desc: 'An old Concord relay with one light still on.' }),
+          kaye: S('Kaye Station', 110, 76, 'event', { event: 'refugees', desc: 'A trading post full of people trying to leave.' }),
+          ash: S('Ashfall Wreck', 128, 30, 'event', { event: 'derelict', desc: 'A Concord cruiser, dead in space.' }),
+          rift: S('Rift Gate', 146, 52, 'gate', { desc: 'The way into the Meridian Rift. Operation Black Meridian begins here.' })
+        },
+        lanes: [['aurel', 'varn'], ['aurel', 'tess'], ['varn', 'kell'], ['varn', 'ostra'], ['tess', 'kell'], ['tess', 'bell'], ['kell', 'sela'], ['ostra', 'sela'], ['ostra', 'hook'],
+          ['bell', 'drift'], ['sela', 'lumen'], ['sela', 'hook'], ['drift', 'lumen'], ['drift', 'kaye'], ['hook', 'ash'], ['lumen', 'ash'], ['lumen', 'rift'], ['kaye', 'rift'], ['ash', 'rift']],
+        fleets: [
+          { id: 'f1', name: 'Bone Kite pack', at: 'hook', comp: ['carrion', 'carrion'], hunt: true },
+          { id: 'f2', name: 'Sawtooth', at: 'bell', comp: ['carrion'], hunt: false },
+          { id: 'f3', name: 'The Red Maw', at: 'ash', comp: ['maw', 'carrion'], hunt: true }
+        ],
+        spawn: ['carrion', 'carrion'], terrain: 'open'
+      },
+      reach: {
+        id: 'reach', title: 'The Meridian Reach', after: 'black_meridian', next: 'hollow_crown', start: 'anchor', gate: 'crown', par: 9,
+        intro: 'The Gravemind is gone. Its survivors are falling back through the Meridian Reach to the Hollow Crown, the clans’ last fortress. Follow them through the nebulae, keep the fleet fed and whole, and reach the Crown Approach before they can dig in.',
+        systems: {
+          anchor: S('Meridian Anchorage', 14, 46, 'port', { desc: 'Your anchorage. Full drydock and shipyard.', tavern: true }),
+          veil: S('The Veil', 32, 22, 'nebula', { event: 'anomaly', desc: 'A nebula that eats sensor returns.' }),
+          cinder: S('Cinder Field', 34, 70, 'salvage', { desc: 'The Gravemind’s fuel depots burned here.' }),
+          halo: S('Halo Outpost', 54, 44, 'colony', { desc: 'A listening post that survived the clans.' }),
+          spire: S('Glass Spire', 60, 14, 'event', { event: 'cache', desc: 'A crystal spire. Something is buried in it.' }),
+          marrow: S('Marrow Nest', 62, 76, 'base', { desc: 'A Reaver nest in a hollowed asteroid.' }),
+          sorrow: S("Sorrow's Reach", 82, 30, 'event', { event: 'refugees', desc: 'Freighters adrift, waiting for anyone.' }),
+          quay: S('Free Quay', 84, 58, 'port', { desc: 'A free port. Repairs and refits for Concord credits.' }),
+          thorn: S('Thorn Cloud', 104, 18, 'nebula', { event: 'deserters', desc: 'A thorny nebula where deserters hide.' }),
+          widow: S("Widow's Rest", 108, 48, 'event', { event: 'hermit', desc: 'A lighthouse station on a dead world.' }),
+          ember: S('Ember Hulk', 110, 78, 'event', { event: 'derelict', desc: 'A burned-out Concord hull.' }),
+          lantern: S('Lantern Rock', 130, 32, 'event', { event: 'distress', desc: 'A beacon blinking on a lonely rock.' }),
+          crown: S('Crown Approach', 148, 52, 'gate', { desc: 'The approach to the Hollow Crown. Operation Hollow Crown begins here.' })
+        },
+        lanes: [['anchor', 'veil'], ['anchor', 'cinder'], ['veil', 'halo'], ['veil', 'spire'], ['cinder', 'halo'], ['cinder', 'marrow'], ['halo', 'sorrow'], ['halo', 'quay'], ['spire', 'sorrow'],
+          ['marrow', 'quay'], ['sorrow', 'thorn'], ['sorrow', 'widow'], ['quay', 'widow'], ['quay', 'ember'], ['thorn', 'lantern'], ['widow', 'lantern'], ['widow', 'crown'], ['ember', 'crown'], ['lantern', 'crown']],
+        fleets: [
+          { id: 'f1', name: 'Needle pack', at: 'marrow', comp: ['lancer', 'lancer'], hunt: true },
+          { id: 'f2', name: 'Thornbacks', at: 'thorn', comp: ['lancer', 'scourge'], hunt: false },
+          { id: 'f3', name: 'The Pale Tide', at: 'lantern', comp: ['scourge', 'scourge', 'lancer'], hunt: true }
+        ],
+        spawn: ['lancer', 'lancer'], terrain: 'open'
+      }
+    };
+    return this._sectors;
+  }
+
+  // Speeds (for evading) and bounty values (credits for destroying) of the ships that roam the sectors.
+  sectorShipInfo() {
+    return { speed: { resolute: 12, vigilant: 14, maw: 16, carrion: 18, lancer: 20, scourge: 16, dreadnought: 10, hydra: 0 },
+      value: { carrion: 150, lancer: 120, maw: 400, scourge: 250, dreadnought: 600, lair: 500 } };
+  }
+
+  sectorEvents() {
+    return {
+      distress: { title: 'Distress call', text: 'A freighter is broadcasting on the distress band. Two Reaver raiders are stripping it.',
+        choices: [{ id: 'fight', label: 'Intervene', note: 'Battle: 2 raiders. Win: +250 credits, +3 supplies' }, { id: 'leave', label: 'Leave them', note: '−1 renown' }] },
+      cache: { title: 'Smuggler cache', text: 'Your scanners find a sealed cache. It could be credits. It could be a trap.',
+        choices: [{ id: 'search', label: 'Send a party in', note: 'Roll a d6: 1–2 a booby trap damages a ship; 3–6 +300 credits' }, { id: 'leave', label: 'Leave it', note: 'Nothing happens' }] },
+      deserters: { title: 'Reaver deserters', text: 'A battered Reaver raider hails you. Its crew want amnesty, and will hand over their ship for it.',
+        choices: [{ id: 'accept', label: 'Grant amnesty', note: '−150 credits; a damaged Harrow raider joins your fleet as a prize' }, { id: 'refuse', label: 'Refuse', note: 'They slip away' }] },
+      hermit: { title: 'The relay keeper', text: 'An old Concord engineer has kept this relay alive alone for years. She offers to help.',
+        choices: [{ id: 'repair', label: 'Ask for repairs', note: 'Every ship regains up to 4 hull' }, { id: 'charts', label: 'Ask for her charts', note: 'See every Reaver fleet in the sector for 6 days' }] },
+      refugees: { title: 'Refugees', text: 'Civilian ships are stranded here with empty tanks and hungry passengers.',
+        choices: [{ id: 'escort', label: 'Share supplies', note: '−3 supplies, +2 renown' }, { id: 'credits', label: 'Pay for their passage', note: '−200 credits, +1 renown' }, { id: 'leave', label: 'Move on', note: 'Nothing happens' }] },
+      derelict: { title: 'A derelict cruiser', text: 'A Concord Valiant-class cruiser drifts here, crew long gone, frame still sound.',
+        choices: [{ id: 'strip', label: 'Strip it', note: '+200 credits, +2 supplies' }, { id: 'recommission', label: 'Recommission it', note: '−400 credits: it joins your fleet at 4 hull (if you have room)' }] },
+      anomaly: { title: 'Nebula storm', text: 'A charge storm rolls through the cloud. Shields flicker; the navigators want to run.',
+        choices: [{ id: 'ride', label: 'Ride it out', note: 'Roll a d6: 1–3 every ship takes 1 damage; 4–6 nothing' }, { id: 'burn', label: 'Burn through', note: '−2 supplies' }] }
+    };
+  }
+
+  secRand() { return (this.rand || Math.random)(); }
+  sec(sv) { return sv && sv.sector ? this.sectorsData()[sv.sector.id] : null; }
+
+  sectorAdj(sec, a) { const o = []; sec.lanes.forEach((l) => { if (l[0] === a) o.push(l[1]); else if (l[1] === a) o.push(l[0]); }); return o; }
+
+  // Shortest route (in jumps) from a to b.
+  sectorPath(sec, a, b) {
+    const prev = { [a]: null }, q = [a];
+    while (q.length) { const n = q.shift(); if (n === b) break; this.sectorAdj(sec, n).forEach((m) => { if (!(m in prev)) { prev[m] = n; q.push(m); } }); }
+    if (!(b in prev)) return null;
+    const path = []; for (let n = b; n !== null; n = prev[n]) path.unshift(n);
+    return path;
+  }
+
+  sectorDist(sec, a, b) { const p = this.sectorPath(sec, a, b); return p ? p.length - 1 : 99; }
+
+  // Begin a sector crossing (after an operation ends).
+  sectorInit(sv, id) {
+    const sec = this.sectorsData()[id];
+    sv.phase = 'sector';
+    sv.sector = { id: id, day: 0, supplies: 8, at: sec.start, prev: sec.start, visited: { [sec.start]: true }, done: {}, fleets: JSON.parse(JSON.stringify(sec.fleets)),
+      pending: null, reveal: 0, spawned: 0, log: [{ day: 0, text: 'The fleet enters ' + sec.title + ' at ' + sec.systems[sec.start].name + '.' }] };
+    sv.fleet.forEach((f) => { f.sitsOut = false; });
+    return sv;
+  }
+
+  secLog(sv, text) { sv.sector.log = [{ day: sv.sector.day, text: text }].concat(sv.sector.log).slice(0, 40); }
+
+  // Fleets the player can see: within 2 jumps, or all of them while the keeper's charts last.
+  sectorVisible(sv) {
+    const sec = this.sec(sv), S = sv.sector;
+    return S.fleets.filter((f) => S.reveal > S.day || this.sectorDist(sec, S.at, f.at) <= 2);
+  }
+
+  // Jump to a neighbouring system: a day passes, a supply is used, the Reavers move.
+  sectorJump(sv, to) {
+    const sec = this.sec(sv), S = sv.sector;
+    if (S.pending || this.sectorAdj(sec, S.at).indexOf(to) < 0) return false;
+    S.prev = S.at; S.at = to; S.day += 1;
+    if (S.supplies > 0) S.supplies -= 1;
+    else { sv.fleet.forEach((f) => { f.hull = Math.max(1, f.hull - 1); }); this.secLog(sv, 'Out of supplies: every ship loses 1 hull to short rations and failing systems.'); }
+    const first = !S.visited[to]; S.visited[to] = true;
+    this.secLog(sv, 'Jumped to ' + sec.systems[to].name + '.');
+    if (!this.sectorMeet(sv)) { this.sectorMoveFleets(sv); this.sectorMeet(sv); }
+    if (first && sec.systems[to].kind === 'colony' && !S.pending) this.secLog(sv, sec.systems[to].name + ' welcomes the fleet.');
+    return true;
+  }
+
+  // Wait a day where you are (Reavers still move).
+  sectorWait(sv) {
+    const S = sv.sector; if (S.pending) return false;
+    S.day += 1; if (S.supplies > 0) S.supplies -= 1;
+    this.secLog(sv, 'The fleet holds position for a day.');
+    this.sectorMoveFleets(sv); this.sectorMeet(sv);
+    return true;
+  }
+
+  sectorMeet(sv) {
+    const S = sv.sector, f = S.fleets.filter((x) => x.at === S.at)[0];
+    if (!f) return false;
+    S.pending = { fleet: f.id, forced: false };
+    this.secLog(sv, f.name + ' (' + f.comp.length + ' ship' + (f.comp.length > 1 ? 's' : '') + ') is in the system.');
+    return true;
+  }
+
+  // Reaver fleets move one lane a day: hunters chase the player when within 3 jumps, the rest wander (never into ports or the gate).
+  sectorMoveFleets(sv) {
+    const sec = this.sec(sv), S = sv.sector;
+    S.fleets.forEach((f) => {
+      const d = this.sectorDist(sec, f.at, S.at);
+      let next = null;
+      if (f.hunt && d <= 3) { const p = this.sectorPath(sec, f.at, S.at); next = p && p.length > 1 ? p[1] : null; }
+      else {
+        const opts = this.sectorAdj(sec, f.at).filter((n) => ['port', 'gate'].indexOf(sec.systems[n].kind) < 0);
+        if (opts.length && this.secRand() < 0.7) next = opts[Math.floor(this.secRand() * opts.length)];
+      }
+      // Ports are defended: no Reaver fleet enters one, so a docked fleet is safe.
+      if (next && sec.systems[next].kind !== 'port') f.at = next;
+    });
+    // Living bases send out a new pack every 4 days (at most 4 packs abroad).
+    Object.keys(sec.systems).forEach((k) => {
+      if (sec.systems[k].kind !== 'base' || S.done[k] || S.fleets.length >= 4 || S.day % 4 !== 0) return;
+      S.spawned += 1;
+      S.fleets.push({ id: 's' + S.spawned, name: 'Raiders from ' + sec.systems[k].name, at: k, comp: sec.spawn.slice(), hunt: true });
+      this.secLog(sv, 'A new Reaver pack sorties from ' + sec.systems[k].name + '.');
+    });
+  }
+
+  // Evading: better odds the faster your slowest ship is than their slowest.
+  sectorEvadeChance(sv) {
+    const S = sv.sector, f = S.fleets.filter((x) => x.id === (S.pending || {}).fleet)[0], I = this.sectorShipInfo();
+    if (!f) return 0;
+    const mine = sv.fleet.filter((x) => !x.reserve).map((x) => I.speed[x.cls] || 12), theirs = f.comp.map((c) => I.speed[c] || 14);
+    const d = Math.min.apply(null, mine.length ? mine : [12]) - Math.min.apply(null, theirs);
+    return Math.max(0.15, Math.min(0.85, 0.5 + d * 0.05));
+  }
+
+  sectorEvade(sv) {
+    const S = sv.sector; if (!S.pending || S.pending.forced) return null;
+    const ok = this.secRand() < this.sectorEvadeChance(sv);
+    if (ok) {
+      const f = S.fleets.filter((x) => x.id === S.pending.fleet)[0];
+      // Slip back to where you came from; the Reavers keep the system.
+      S.at = S.prev; S.pending = null; this.secLog(sv, 'The fleet slips away from ' + (f ? f.name : 'the Reavers') + ' and falls back.');
+    } else { S.pending.forced = true; this.secLog(sv, 'They have your scent: no way out but to fight.'); }
+    return ok;
+  }
+
+  // Set up a battle for the battle board (fleet encounter, a base assault or an event fight).
+  sectorBattle(sv, kind, extra) {
+    const sec = this.sec(sv), S = sv.sector, sys = sec.systems[S.at];
+    let comp = [], names = [], fleetId = null, title = '';
+    if (kind === 'fleet') { const f = S.fleets.filter((x) => x.id === S.pending.fleet)[0]; comp = f.comp.slice(); fleetId = f.id; title = f.name; }
+    else if (kind === 'base') { comp = ['lair'].concat(sec.spawn); title = 'Assault on ' + sys.name; }
+    else { comp = extra.comp; title = extra.title; }
+    sv.encounter = { kind: kind, fleet: fleetId, system: S.at, systemName: sys.name, terrain: sys.kind === 'salvage' ? 'rocks' : sys.kind === 'nebula' || sec.id === 'reach' ? 'nebula' : 'open', comp: comp, title: title, reward: extra && extra.reward ? extra.reward : null };
+    sv.current = 'sx';
+    return sv;
+  }
+
+  // What the player can do at the current system.
+  sectorActions(sv) {
+    const sec = this.sec(sv), S = sv.sector, sys = sec.systems[S.at], acts = [];
+    if (S.pending) return acts;
+    const once = (k) => !S.done[S.at + ':' + k];
+    if (sys.kind === 'port') acts.push({ id: 'buy', label: 'Buy 3 supplies', cost: 75, note: 'Repairs, refits and new hulls are on the Operation board’s drydock while you are docked here' });
+    if (sys.kind === 'colony') {
+      if (once('tribute')) acts.push({ id: 'tribute', label: 'Resupply at the colony', cost: 0, note: '+3 supplies and +150 credits in thanks (once)' });
+      acts.push({ id: 'buy', label: 'Buy 3 supplies', cost: 60, note: '' });
+    }
+    if (sys.kind === 'salvage' && once('search')) acts.push({ id: 'salvage', label: 'Search the wrecks', cost: 0, note: 'Roll a d6: 1 asteroid strike (a ship takes 2 damage); 2–5 +200 credits; 6 +450 credits (once)' });
+    if (sys.event && once('event')) acts.push({ id: 'event', label: this.sectorEvents()[sys.event].title, cost: 0, note: 'Investigate (once)' });
+    if (sys.kind === 'base' && !S.done[S.at]) acts.push({ id: 'assault', label: 'Assault the base', cost: 0, note: 'Battle: the roost and two raiders. Win: +500 credits, +1 renown, no more packs from here' });
+    if (sys.kind === 'gate') acts.push({ id: 'gate', label: 'Begin the next operation', cost: 0, note: 'Leave the sector. Days taken: ' + S.day + ' (par ' + sec.par + ')' });
+    return acts;
+  }
+
+  // Do one of sectorActions(); returns a short result text.
+  sectorAct(sv, id, choice) {
+    const sec = this.sec(sv), S = sv.sector, sys = sec.systems[S.at], mark = (k) => { S.done[S.at + ':' + k] = true; }, d6 = () => 1 + Math.floor(this.secRand() * 6);
+    let out = '';
+    if (id === 'buy') { const c = sys.kind === 'port' ? 75 : 60; if (sv.credits < c) return 'Not enough credits.'; sv.credits -= c; S.supplies = Math.min(12, S.supplies + 3); out = 'Bought 3 supplies.'; }
+    else if (id === 'tribute') { mark('tribute'); S.supplies = Math.min(12, S.supplies + 3); sv.credits += 150; out = sys.name + ' gives what it can: +3 supplies, +150 credits.'; }
+    else if (id === 'salvage') {
+      mark('search'); const r = d6();
+      if (r === 1) { const f = sv.fleet[Math.floor(this.secRand() * sv.fleet.length)]; f.hull = Math.max(1, f.hull - 2); out = 'Rolled 1: an asteroid strike. ' + f.name + ' takes 2 damage.'; }
+      else { const c = r === 6 ? 450 : 200; sv.credits += c; out = 'Rolled ' + r + ': +' + c + ' credits of salvage.'; }
+    } else if (id === 'assault') { this.sectorBattle(sv, 'base'); out = 'Battle stations.'; }
+    else if (id === 'gate') { this.sectorLeave(sv); out = 'The fleet leaves ' + sec.title + '.'; }
+    else if (id === 'event') { out = this.sectorEvent(sv, sys.event, choice); if (out) mark('event'); }
+    if (out && sv.sector) this.secLog(sv, out);
+    return out;
+  }
+
+  sectorEvent(sv, ev, choice) {
+    const S = sv.sector, d6 = () => 1 + Math.floor(this.secRand() * 6), room = sv.fleet.length < 4;
+    switch (ev + ':' + choice) {
+      case 'distress:fight': this.sectorBattle(sv, 'event', { comp: S.id === 'reach' ? ['lancer', 'lancer'] : ['carrion', 'carrion'], title: 'Distress call at ' + this.sec(sv).systems[S.at].name, reward: { credits: 250, supplies: 3 } }); return 'The fleet answers the distress call.';
+      case 'distress:leave': sv.renown = Math.max(0, (sv.renown || 0) - 1); return 'You leave the freighter to its fate. −1 renown.';
+      case 'cache:search': { const r = d6(); if (r <= 2) { const f = sv.fleet[0]; f.hull = Math.max(1, f.hull - 3); return 'Rolled ' + r + ': booby-trapped. ' + f.name + ' takes 3 damage.'; } sv.credits += 300; return 'Rolled ' + r + ': +300 credits.'; }
+      case 'cache:leave': return 'You leave the cache sealed.';
+      case 'deserters:accept': if (sv.credits < 150) return ''; if (!room) return ''; sv.credits -= 150; sv.fleet.push({ id: 'p_desert_' + S.day + '_' + S.at, cls: S.id === 'reach' ? 'lancer' : 'carrion', name: S.id === 'reach' ? 'Turncoat' : 'Amnesty', hull: 5, crew: 2, crits: [], fit: {}, battles: 0, cap: null, prize: true }); return 'Amnesty granted: a Reaver ship joins the fleet as a prize. −150 credits.';
+      case 'deserters:refuse': return 'The deserters slip away into the dark.';
+      case 'hermit:repair': sv.fleet.forEach((f) => { f.hull = Math.min(this.secMaxHull(f), f.hull + 4); }); return 'The keeper patches every hull (+4 each).';
+      case 'hermit:charts': S.reveal = S.day + 6; return 'Her charts show every Reaver fleet in the sector for 6 days.';
+      case 'refugees:escort': if (S.supplies < 3) return ''; S.supplies -= 3; sv.renown = (sv.renown || 0) + 2; return 'You share your stores. −3 supplies, +2 renown.';
+      case 'refugees:credits': if (sv.credits < 200) return ''; sv.credits -= 200; sv.renown = (sv.renown || 0) + 1; return 'You buy them passage on a convoy. −200 credits, +1 renown.';
+      case 'refugees:leave': return 'You move on.';
+      case 'derelict:strip': sv.credits += 200; S.supplies = Math.min(12, S.supplies + 2); return 'Stripped: +200 credits, +2 supplies.';
+      case 'derelict:recommission': if (sv.credits < 400 || !room) return ''; sv.credits -= 400; sv.fleet.push({ id: 'n_derelict_' + S.id, cls: 'vigilant', name: S.id === 'reach' ? 'CNS Ember' : 'CNS Ashfall', hull: 4, crew: 6, crits: [], fit: {}, battles: 0, cap: null }); return 'Recommissioned: a Valiant-class cruiser joins at 4 hull. −400 credits.';
+      case 'anomaly:ride': { const r = d6(); if (r <= 3) { sv.fleet.forEach((f) => { f.hull = Math.max(1, f.hull - 1); }); return 'Rolled ' + r + ': the storm scorches every ship (−1 hull each).'; } return 'Rolled ' + r + ': the storm passes harmlessly.'; }
+      case 'anomaly:burn': if (S.supplies < 2) return ''; S.supplies -= 2; return 'You burn through the storm. −2 supplies.';
+    }
+    return '';
+  }
+
+  // Whether an event choice can be taken now, and why not.
+  sectorChoiceOk(sv, ev, choice) {
+    const S = sv.sector, room = sv.fleet.length < 4;
+    const need = { 'deserters:accept': [sv.credits >= 150 && room, room ? 'Needs 150 credits' : 'No room: your fleet is at 4 hulls'], 'refugees:escort': [S.supplies >= 3, 'Needs 3 supplies'],
+      'refugees:credits': [sv.credits >= 200, 'Needs 200 credits'], 'derelict:recommission': [sv.credits >= 400 && room, room ? 'Needs 400 credits' : 'No room: your fleet is at 4 hulls'], 'anomaly:burn': [S.supplies >= 2, 'Needs 2 supplies'] }[ev + ':' + choice];
+    return need ? { ok: need[0], why: need[0] ? '' : need[1] } : { ok: true, why: '' };
+  }
+
+  secMaxHull(f) { return ({ resolute: 14, vigilant: 8, maw: 13, carrion: 10, lancer: 6, scourge: 12, dreadnought: 22, hydra: 14 })[f.cls] || 10; }
+
+  // Leave through the gate: the next operation starts, harder the longer the crossing took.
+  sectorLeave(sv) {
+    const sec = this.sec(sv), S = sv.sector, late = Math.max(0, S.day - sec.par);
+    sv.mods = sv.mods || {};
+    sv.mods.threat = late >= 5 ? 2 : late >= 2 ? 1 : 0;
+    sv.sectorsDone = (sv.sectorsDone || []).concat([{ id: sec.id, days: S.day, par: sec.par }]);
+    sv.op = sec.next; sv.phase = 'op'; sv.sector = null; sv.encounter = null; sv.current = null;
+    sv.fleet.forEach((f) => { f.sitsOut = false; });
+  }
+
+  // After a sector battle (written by the battle board): remove beaten fleets, pay bounties, fall back after a loss.
+  sectorAfterBattle(sv, won, res) {
+    const S = sv.sector, enc = sv.encounter; if (!S || !enc) return;
+    if (won) {
+      if (enc.kind === 'fleet') S.fleets = S.fleets.filter((f) => f.id !== enc.fleet);
+      if (enc.kind === 'base') S.done[enc.system] = true;
+      if (enc.reward) { sv.credits += enc.reward.credits || 0; S.supplies = Math.min(12, S.supplies + (enc.reward.supplies || 0)); }
+      S.pending = null;
+      this.secLog(sv, 'Victory: ' + enc.title + '.');
+    } else {
+      S.pending = null; S.at = S.prev;
+      this.secLog(sv, 'The fleet breaks off and falls back to ' + this.sec(sv).systems[S.at].name + '.');
+    }
+    sv.encounter = null;
+  }
+}
+
 // Gunline · Campaign missions for the battle board: set-ups, objectives and writing the result back to the save.
 // Methods are copied onto each board's Component (see src/shared/install.js); `this` is the game.
+// The save the current battle came from (sector battles read their encounter from it).
+function sv0(c) { return c.save || {}; }
+
 class GLMissions {
   onSave(sv) {
     this.save = sv;
@@ -1843,11 +2252,12 @@ class GLMissions {
     const raider = (id, name, x, y, h, extra) => Object.assign({ id: id, cls: 'carrion', name: name, x: x, y: y, h: h, lanceBonus: lb }, extra || {});
     const lancer = (id, name, x, y, h, extra) => Object.assign({ id: id, cls: 'lancer', name: name, x: x, y: y, h: h, lanceBonus: lb }, extra || {});
     const PI = Math.PI;
+    const scourge = (id, name, x, y, h, extra) => Object.assign({ id: id, cls: 'scourge', name: name, x: x, y: y, h: h, lanceBonus: lb }, extra || {});
     const maw = (x, y, h, extra) => Object.assign({ id: 'e_maw', cls: 'maw', name: 'Maw of Ruin', x: x, y: y, h: h, lanceBonus: lb, cap: 'garrak' }, extra || {});
     const M = {
       m1: { name: 'Picket Line', type: 'Fleet engagement', turns: 0,
         roster: deploy([{ x: -44, y: -14, h: 0 }, { x: -48, y: 8, h: 0 }]).concat([maw(44, 14, Math.PI), raider('e_carrion', 'Carrion Wing', 48, -8, Math.PI, { cap: 'vex' })]) },
-      m2a: { name: 'Convoy Run', type: 'Escort', turns: 9, exit: { edge: 'west', who: 'freighter' },
+      m2a: { name: 'Convoy Run', type: 'Escort', turns: 9, exit: { edge: 'west', who: 'freighter' }, ai: { focus: ['freighter'] },
         roster: deploy([{ x: 4, y: -24, h: Math.PI }, { x: 14, y: 22, h: Math.PI }]).concat([
           { id: 'f1', cls: 'freighter', name: 'Freighter Ostra', x: 14, y: -8, h: Math.PI }, { id: 'f2', cls: 'freighter', name: 'Freighter Bell', x: 22, y: 0, h: Math.PI }, { id: 'f3', cls: 'freighter', name: 'Freighter Kaye', x: 14, y: 8, h: Math.PI },
           raider('e_r1', 'Bone Kite', -20, H - 4, -Math.PI / 2, { spawn: 3 }), raider('e_r2', 'Grief Hook', -44, H - 4, -Math.PI / 2, { spawn: 3 }),
@@ -1856,15 +2266,15 @@ class GLMissions {
         features: { beacons: [{ x: -14, y: 22 }, { x: 12, y: -18 }, { x: 34, y: 20 }], mines: [{ x: -9, y: 26 }, { x: 16, y: -22 }, { x: 30, y: 15 }, { x: 38, y: 25 }],
           rocks: [{ x: -30, y: 6, r: 4 }, { x: -6, y: 0, r: 5 }, { x: 0, y: 30, r: 3.5 }, { x: 22, y: 2, r: 4.5 }, { x: 42, y: -8, r: 3.5 }, { x: -18, y: -24, r: 4 }, { x: 8, y: -40, r: 3 }, { x: 52, y: 32, r: 4 }, { x: -40, y: 32, r: 3 }] },
         roster: deploy([{ x: -56, y: -6, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([raider('e_r1', 'Sawtooth', 56, 10, Math.PI), raider('e_r2', 'Gutter Saint', 60, -20, Math.PI)]) },
-      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 10,
+      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_hydra', r: 24 } },
         features: { rocks: [{ x: 26, y: -30, r: 4 }, { x: 58, y: 34, r: 4 }, { x: 10, y: 36, r: 3.5 }] },
         roster: deploy([{ x: -62, y: -10, h: 0 }, { x: -64, y: 12, h: 0 }]).concat([
           { id: 'e_hydra', cls: 'hydra', name: 'Mother Hydra', x: 48, y: 16, h: Math.PI }, { id: 'e_lair', cls: 'lair', name: 'Lair Station', x: 52, y: -14, h: Math.PI },
           maw(40, -34, Math.PI)]) },
-      m4: { name: 'Kessel Gate', type: 'Breakthrough', turns: 10, exit: { edge: 'east', who: 'player' },
+      m4: { name: 'Kessel Gate', type: 'Breakthrough', turns: 10, exit: { edge: 'east', who: 'player' }, ai: { guard: { start: true, r: 18 } },
         features: { well: { x: 6, y: 0, r: 34, pull: 4 } },
         roster: deploy([{ x: -44, y: -14, h: 0 }, { x: -46, y: 14, h: 0 }]).concat([maw(18, 0, Math.PI), raider('e_r1', 'Sawtooth', 14, -30, Math.PI), raider('e_r2', 'Bone Kite', 14, 30, Math.PI)].concat(mods.extraRaider ? [raider('e_r3', 'Grief Hook', 34, 10, Math.PI)] : [])) },
-      m5: { name: 'Iron Tide', type: 'Hold the station', turns: 8,
+      m5: { name: 'Iron Tide', type: 'Hold the station', turns: 8, ai: { focus: ['aurel'], focusBy: ['carrion'] },
         roster: deploy([{ x: -14, y: -14, h: 0 }, { x: -14, y: 14, h: 0 }]).concat([
           { id: 'aurel', cls: 'aurel', name: 'Station Aurel', x: 0, y: 0, h: 0 },
           maw(58, 6, Math.PI, { hullMax: 16 }), raider('e_r1', 'Sawtooth', 62, -24, Math.PI),
@@ -1874,20 +2284,52 @@ class GLMissions {
     Object.assign(M, {
       b1: { name: 'Into the Rift', type: 'Fleet engagement', turns: 0, features: { nebula: [{ x: -6, y: 14, r: 16 }, { x: 28, y: -22, r: 14 }, { x: 40, y: 28, r: 12 }] },
         roster: deploy([{ x: -50, y: -12, h: 0 }, { x: -52, y: 12, h: 0 }]).concat([lancer('e_l1', 'Needle', 46, -14, PI), lancer('e_l2', 'Whisper', 50, 6, PI), lancer('e_l3', 'Shiv', 44, 24, PI), lancer('e_l4', 'Hook', 70, -4, PI, { spawn: 3 })]) },
-      b2a: { name: 'Ghost Signal', type: 'Rescue', turns: 7, features: { nebula: [{ x: 40, y: -30, r: 14 }, { x: -40, y: 30, r: 12 }] },
+      b2a: { name: 'Ghost Signal', type: 'Rescue', turns: 7, ai: { focus: ['halcyon'] }, features: { nebula: [{ x: 40, y: -30, r: 14 }, { x: -40, y: 30, r: 12 }] },
         roster: deploy([{ x: -34, y: -6, h: 0 }, { x: -36, y: 12, h: 0 }]).concat([
-          { id: 'halcyon', cls: 'vigilant', side: 'concord', name: 'CNS Halcyon', x: -6, y: 0, h: PI / 2, hull: 6, crew: 4, static: true, fit: { defence: 'pd' } },
+          { id: 'halcyon', cls: 'vigilant', side: 'concord', name: 'CNS Halcyon', x: -6, y: 0, h: PI / 2, hull: 8, crew: 4, static: true, fit: { defence: 'pd' } },
           lancer('e_l1', 'Needle', 72, -12, PI), lancer('e_l2', 'Whisper', 74, 14, PI), raider('e_r1', 'Sawtooth', 70, 36, PI, { spawn: 3 }), lancer('e_l3', 'Shiv', 0, H - 4, -PI / 2, { spawn: 4 })]) },
-      b2b: { name: 'Burn the Depots', type: 'Strike', turns: 10, features: { mines: [{ x: 22, y: -12 }, { x: 30, y: 8 }, { x: 40, y: -32 }, { x: 46, y: 18 }] },
+      b2b: { name: 'Burn the Depots', type: 'Strike', turns: 10, ai: { guard: { at: 'e_d2', r: 24 } }, features: { mines: [{ x: 22, y: -12 }, { x: 30, y: 8 }, { x: 40, y: -32 }, { x: 46, y: 18 }] },
         roster: deploy([{ x: -56, y: -8, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([
           { id: 'e_d1', cls: 'depot', name: 'Depot Ashfall', x: 34, y: -22, h: PI }, { id: 'e_d2', cls: 'depot', name: 'Depot Cinder', x: 44, y: 0, h: PI }, { id: 'e_d3', cls: 'depot', name: 'Depot Slag', x: 36, y: 24, h: PI },
-          lancer('e_l1', 'Needle', 22, -34, PI), lancer('e_l2', 'Whisper', 24, 34, PI)]) },
+          lancer('e_l1', 'Needle', 22, -34, PI), lancer('e_l2', 'Whisper', 24, 34, PI), scourge('e_s1', 'Thornback', 54, 0, PI)]) },
       b3: { name: 'The Gravemind', type: 'Flagship', turns: 12, features: { nebula: [{ x: -10, y: -26, r: 14 }, { x: 6, y: 26, r: 15 }, { x: 52, y: -4, r: 10 }] },
         roster: deploy([{ x: -56, y: -10, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([
           Object.assign({ id: 'e_grave', cls: 'dreadnought', name: 'Gravemind', x: 46, y: 4, h: PI, cap: 'sorn', lanceBonus: lb }, mods.gravemindFuel ? { hullMax: 26, hull: 26, shieldBonus: 1 } : {}),
           lancer('e_l1', 'Needle', 40, -24, PI), lancer('e_l2', 'Whisper', 42, 30, PI)]) }
     });
+    // Operation Hollow Crown.
+    const crownGuns = mods.crownGuns ? 2 : 0;
+    Object.assign(M, {
+      c1: { name: 'Breach the Crown', type: 'Fleet engagement', turns: 0, features: { nebula: [{ x: 10, y: -30, r: 13 }, { x: 30, y: 30, r: 12 }] },
+        roster: deploy([{ x: -54, y: -12, h: 0 }, { x: -56, y: 12, h: 0 }]).concat([scourge('e_s1', 'Pale Scourge', 44, -10, PI), scourge('e_s2', 'Red Scourge', 46, 14, PI), lancer('e_l1', 'Needle', 56, -32, PI), lancer('e_l2', 'Whisper', 58, 34, PI)]) },
+      c2a: { name: 'Silence the Guns', type: 'Strike', turns: 10, ai: { guard: { x: 38, y: 1, r: 22 } },
+        roster: deploy([{ x: -60, y: -10, h: 0 }, { x: -62, y: 12, h: 0 }]).concat([
+          { id: 'e_p1', cls: 'platform', name: 'Platform Kestrel', x: 36, y: -20, h: PI }, { id: 'e_p2', cls: 'platform', name: 'Platform Harrow', x: 40, y: 22, h: PI }, scourge('e_s1', 'Pale Scourge', 52, 0, PI)]) },
+      c2b: { name: 'The Chainhold', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_chain', r: 22 } }, features: { nebula: [{ x: 20, y: -28, r: 12 }, { x: 22, y: 30, r: 12 }] },
+        roster: deploy([{ x: -58, y: -10, h: 0 }, { x: -60, y: 12, h: 0 }]).concat([
+          { id: 'e_chain', cls: 'hydra', name: 'The Chainhold', x: 44, y: 2, h: PI }, lancer('e_l1', 'Needle', 30, -22, PI), lancer('e_l2', 'Whisper', 30, 26, PI), scourge('e_s1', 'Pale Scourge', 58, -12, PI)]) },
+      c3: { name: 'The Hollow Crown', type: 'Final battle', turns: 12, ai: { guard: { at: 'e_crown', r: 30 } }, features: { nebula: [{ x: -14, y: -32, r: 12 }, { x: -10, y: 34, r: 12 }, { x: 58, y: 34, r: 10 }] },
+        roster: deploy([{ x: -60, y: -12, h: 0 }, { x: -62, y: 12, h: 0 }]).concat([
+          { id: 'e_crown', cls: 'crown', name: 'The Hollow Crown', x: 52, y: 0, h: PI, gunBonus: crownGuns, hullMax: 24, hull: 24 },
+          { id: 'e_sun', cls: 'dreadnought', name: 'Black Sun', x: 30, y: -16, h: PI, cap: 'vashti', lanceBonus: lb, hullMax: 18, hull: 18 },
+          lancer('e_l1', 'Needle', 70, -40, PI, { spawn: 6 }), lancer('e_l2', 'Whisper', 70, 40, PI, { spawn: 6 })]) }
+    });
+    // A battle generated from a sector encounter: your deployed fleet against what you ran into.
+    if (code === 'sx' && sv.encounter) {
+      const E = sv.encounter, n = E.comp.length, foes = E.comp.map((cls, i) => {
+        const y = n === 1 ? 0 : -24 + 48 * i / (n - 1), names = { carrion: 'Raider', lancer: 'Lancer', maw: 'Ravager', scourge: 'Scourge', lair: 'Roost', dreadnought: 'Dreadnought' };
+        return { id: 'e_x' + i, cls: cls, name: (names[cls] || cls) + ' ' + String.fromCharCode(65 + i), x: cls === 'lair' ? 54 : 46 + (i % 2) * 6, y: cls === 'lair' ? 0 : y, h: PI, lanceBonus: lb };
+      });
+      const feats = E.terrain === 'rocks' ? { rocks: [{ x: -8, y: 10, r: 4 }, { x: 14, y: -16, r: 5 }, { x: 24, y: 22, r: 3.5 }, { x: -24, y: -26, r: 4 }] }
+        : E.terrain === 'nebula' ? { nebula: [{ x: 0, y: -22, r: 13 }, { x: 18, y: 24, r: 11 }] } : {};
+      M.sx = { name: E.title, type: E.kind === 'base' ? 'Base assault' : 'Sector battle', turns: 0, ai: E.kind === 'base' ? { guard: { at: 'e_x0', r: 26 } } : null, exit: { edge: 'any', who: 'player' }, features: feats,
+        roster: deploy([{ x: -50, y: -12, h: 0 }, { x: -52, y: 12, h: 0 }]).concat(foes) };
+    }
     const m = M[code]; if (!m) return null;
+    // Threat clock: a slow sector crossing sends more Reavers into the next operation's battles.
+    if (code !== 'sx' && mods.threat && (sv.op === 'black_meridian' || sv.op === 'hollow_crown')) {
+      for (let i = 0; i < Math.min(2, mods.threat); i++) m.roster.push((sv.op === 'hollow_crown' ? scourge : lancer)('e_t' + i, 'Late arrival ' + (i + 1), 70, i ? 30 : -30, PI, { spawn: 3 }));
+    }
     m.code = code.toUpperCase(); m.features = m.features || {};
     return m;
   }
@@ -1960,6 +2402,35 @@ class GLMissions {
       res.secondary = gone && lostN === 0; L(lostN === 0, 'Secondary: lose no ships');
       res.over = gone || myLive === 0 || limit; res.won = gone;
       res.credits = res.won ? 1200 : 0; res.renown = res.won ? 3 + (res.secondary ? 1 : 0) : 0;
+    } else if (m.code === 'C1') {
+      L(foesLeft === 0, 'Destroy, capture or drive off the screen');
+      res.over = foesLeft === 0 || myLive === 0; res.won = foesLeft === 0 && myLive > 0;
+      if (res.won) { res.credits = 700; res.renown = 1; }
+    } else if (m.code === 'C2A') {
+      const pl = ids.filter((id) => sh(id).def.cls === 'platform'), down = pl.filter((id) => sh(id).dead || sh(id).captured).length;
+      L(down === pl.length, 'Destroy both defence platforms by turn 10 (' + down + ' down)');
+      res.secondary = down === pl.length && lostN === 0; L(lostN === 0, 'Secondary: lose no ships');
+      res.over = down === pl.length || myLive === 0 || limit; res.won = down === pl.length;
+      res.credits = res.won ? 800 : 0; res.renown = res.won ? 1 + (res.secondary ? 1 : 0) : 0;
+    } else if (m.code === 'C2B') {
+      const ch = sh('e_chain'), took = ch && ch.captured && ch.capturedBy === 'concord', gone = ch && (ch.dead || (ch.captured && ch.capturedBy !== 'concord'));
+      L(!!took, 'Capture the Chainhold by boarding (destroying it fails the mission)');
+      res.secondary = !!took && lostN === 0; L(lostN === 0, 'Secondary: lose no ships');
+      res.over = took || gone || myLive === 0 || limit; res.won = !!took;
+      res.credits = res.won ? 400 : 0; res.renown = res.won ? 2 : 0;
+    } else if (m.code === 'C3') {
+      const cr = sh('e_crown'), sun = sh('e_sun'), fell = !!cr && (cr.dead || cr.captured);
+      L(fell, 'Destroy or capture the Hollow Crown by turn 12');
+      res.secondary = !!sun && (sun.dead || sun.captured); L(res.secondary, 'Secondary: destroy or capture the Black Sun');
+      res.over = fell || myLive === 0 || limit; res.won = fell;
+      res.credits = res.won ? 1500 : 0; res.renown = res.won ? 5 + (res.secondary ? 2 : 0) : 0;
+    } else if (m.code === 'SX') {
+      const I = this.sectorShipInfo ? this.sectorShipInfo().value : {}, beaten = foes.filter((id) => sh(id).dead || sh(id).captured || sh(id).fled);
+      const out = mine.filter((id) => sh(id).escaped).length;
+      L(foesLeft === 0, 'Destroy, capture or drive off ' + (sv0(this).encounter ? sv0(this).encounter.title : 'the Reavers') + ' (or leave by any edge to break off)');
+      res.over = foesLeft === 0 || myLive === 0; res.won = foesLeft === 0 && (myLive > 0 || out > 0);
+      res.credits = beaten.reduce((a, id) => a + (I[sh(id).def.cls] || 100), 0);
+      res.renown = res.won && (sv0(this).encounter || {}).kind === 'base' ? 1 : 0;
     } else if (m.code === 'M5') {
       const st = sh('aurel'), mw = sh('e_maw'), stOk = st && !st.dead && !st.captured;
       L(stOk && (T >= 8 || foesLeft === 0), 'Station Aurel survives 8 turns (turn ' + T + ')');
@@ -1999,8 +2470,12 @@ class GLMissions {
     });
     sv.fleet = fleet;
     sv.credits = (sv.credits || 0) + res.credits; sv.renown = (sv.renown || 0) + res.renown;
-    sv.done = sv.done || {}; sv.done[key] = res.won ? 'won' : 'failed';
-    this.forkSkips(sv, key).forEach((k) => { if (!sv.done[k]) sv.done[k] = 'skipped'; });
+    sv.done = sv.done || {};
+    if (key === 'sx') this.sectorAfterBattle(sv, res.won, res);
+    else { sv.done[key] = res.won ? 'won' : 'failed'; this.forkSkips(sv, key).forEach((k) => { if (!sv.done[k]) sv.done[k] = 'skipped'; }); }
+    if (key === 'c2b' && res.won) { sv.tal = true; fleet.forEach((f) => { const C = this.D.CLASSES[f.cls]; if (C) f.crew = Math.max(f.crew, C.crew + ((f.fit || {}).crew === 'marines' ? 2 : 0)); }); prizes.push('Cmdr. Isa Tal and the Chainhold prisoners'); }
+    if (!res.won && key === 'c2a') { sv.mods = sv.mods || {}; sv.mods.crownGuns = true; }
+    if (key === 'c3') { sv.campaignDone = { won: res.won, at: Date.now() }; }
     if (key === 'b2a' && res.won) { const h = g.ships.halcyon; fleet.push({ id: 'halcyon', cls: 'vigilant', name: 'CNS Halcyon', hull: Math.max(1, h.hull), crew: Math.max(1, h.crew), crits: h.crits.map((c) => ({ k: c.k, roll: c.roll, side: c.side || null })), fit: {}, battles: 0, cap: null }); prizes.push('CNS Halcyon (rescued)'); }
     if (!res.won && key === 'b2b') { sv.mods = sv.mods || {}; sv.mods.gravemindFuel = true; }
     sv.mods = sv.mods || {};
@@ -3640,7 +4115,7 @@ class Component extends DCLogic {
   }
 }
 
-glInstall(Component.prototype, [GLCore, GLPreview, GLThreats, GLAI, GLTurn, GLCombat, GLOps, GLMissions, GLStore, GLHooks]);
+glInstall(Component.prototype, [GLCore, GLPreview, GLThreats, GLAI, GLTurn, GLCombat, GLOps, GLSector, GLMissions, GLStore, GLHooks]);
 </script>
 </body>
 </html>

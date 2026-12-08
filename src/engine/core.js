@@ -27,7 +27,8 @@ class GLCore {
       CAPTAINS: {
         varga: { name: 'Capt. Ilse Varga', trait: 'gunnery' }, rheel: { name: 'Capt. Tomas Rheel', trait: 'daredevil' },
         okafor: { name: 'Cmdr. Ama Okafor', trait: 'boarding' }, holt: { name: 'Capt. Davin Holt', trait: 'steady' },
-        garrak: { name: 'Warlord Garrak', trait: 'boarding' }, vex: { name: 'Vex the Quick', trait: 'daredevil' }, sorn: { name: 'Matriarch Sorn', trait: 'steady' }
+        garrak: { name: 'Warlord Garrak', trait: 'boarding' }, vex: { name: 'Vex the Quick', trait: 'daredevil' }, sorn: { name: 'Matriarch Sorn', trait: 'steady' },
+        tal: { name: 'Cmdr. Isa Tal', trait: 'gunnery' }, vashti: { name: 'Warlord Vashti', trait: 'boarding' }
       },
       // Torpedoes: run 20u a move toward where the target was, turning up to 60°; burn out after 3 moves; launch within 40u.
       TORP: { speed: 20, turn: 60, life: 3, range: 40, reach: 1.5, reachK: 0.35, dice: 2, plus: 0 },
@@ -106,8 +107,8 @@ class GLCore {
           assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
         },
         freighter: {
-          id: 'freighter', side: 'concord', len: 7, beam: 1.4, rotY: Math.PI / 2, npc: true, name: 'Ore Freighter', cls: 'Ore freighter · Varn Combine', color: '#8fb8e0', hex: 0x8fb8e0,
-          speed: 12, turn: 20, hull: 4, shields: { fore: 1, port: 1, stbd: 1, aft: 1 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
+          id: 'freighter', side: 'concord', len: 7, beam: 1.4, rotY: Math.PI / 2, npc: true, pd: true, name: 'Ore Freighter', cls: 'Ore freighter · Varn Combine', color: '#8fb8e0', hex: 0x8fb8e0,
+          speed: 12, turn: 20, hull: 6, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
           assets: { mesh: '/_blob/1fa5df8ce84bed95fe23325f44b2e362', base: '/_blob/8a75273136ecf5340fa3ecc45893fee2', normal: '/_blob/ea0895e5f8c135c123ef5f566b01aee0', rm: '/_blob/073ae7a48cbe57b4123eef44d69b73fb' }
         },
         hydra: {
@@ -122,8 +123,8 @@ class GLCore {
           assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
         },
         aurel: {
-          id: 'aurel', side: 'concord', len: 13, beam: 1, static: true, name: 'Station Aurel', cls: 'Concord orbital station', color: '#5aa9ff', hex: 0x5aa9ff,
-          speed: 0, turn: 0, hull: 20, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 4, crew: 12, ram: false, start: { x: 0, y: 0, h: 0 },
+          id: 'aurel', side: 'concord', len: 13, beam: 1, static: true, pd: true, name: 'Station Aurel', cls: 'Concord orbital station', color: '#5aa9ff', hex: 0x5aa9ff,
+          speed: 0, turn: 0, hull: 24, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 3, crew: 12, ram: false, start: { x: 0, y: 0, h: 0 },
           weapons: [{ id: 'turret', name: 'Station batteries', dice: 6, range: 24, arcs: ['fore', 'port', 'stbd', 'aft'] }],
           assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
         },
@@ -151,6 +152,30 @@ class GLCore {
         depot: {
           id: 'depot', side: 'reaver', len: 7, beam: 1, static: true, tint: 0xffa77a, name: 'Fuel depot', cls: 'Reaver fuel depot', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 6, shields: { fore: 1, port: 1, stbd: 1, aft: 1 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
+          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+        },
+        // Operation Hollow Crown and the Meridian Reach.
+        scourge: {
+          id: 'scourge', side: 'reaver', len: 7.5, beam: 1.3, tint: 0xff9c8a, name: 'Scourge', cls: 'Scourge-class heavy raider · Reaver Clans', color: '#ff6a3d', hex: 0xff6a3d,
+          speed: 16, turn: 55, hull: 12, shields: { fore: 3, port: 2, stbd: 2, aft: 1 }, armour: 5, crew: 5, ram: false, torps: 1, start: { x: 0, y: 0, h: Math.PI },
+          weapons: [
+            { id: 'port', name: 'Port broadside', dice: 6, range: 24, arcs: ['port'], broadside: true, side: 'port' },
+            { id: 'stbd', name: 'Starboard broadside', dice: 6, range: 24, arcs: ['stbd'], broadside: true, side: 'stbd' },
+            { id: 'maw', name: 'Talon lances', dice: 2, range: 18, arcs: ['fore'], lance: true },
+            { id: 'turret', name: 'Spinal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
+          ],
+          assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
+        },
+        platform: {
+          id: 'platform', side: 'reaver', len: 8, beam: 1, static: true, tint: 0xffb39a, name: 'Defence platform', cls: 'Reaver defence platform', color: '#ff6a3d', hex: 0xff6a3d,
+          speed: 0, turn: 0, hull: 10, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 4, crew: 4, ram: false, start: { x: 0, y: 0, h: Math.PI },
+          weapons: [{ id: 'turret', name: 'Platform batteries', dice: 5, range: 24, arcs: ['fore', 'port', 'stbd', 'aft'] }],
+          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+        },
+        crown: {
+          id: 'crown', side: 'reaver', len: 16, beam: 1, static: true, tint: 0xff8f70, name: 'The Hollow Crown', cls: 'Reaver fortress', color: '#ff6a3d', hex: 0xff6a3d,
+          speed: 0, turn: 0, hull: 30, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 4, crew: 14, ram: false, tractor: 10, start: { x: 0, y: 0, h: Math.PI },
+          weapons: [{ id: 'turret', name: 'Crown batteries', dice: 5, range: 26, arcs: ['fore', 'port', 'stbd', 'aft'] }],
           assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
         }
       }
@@ -220,6 +245,7 @@ class GLCore {
       const cp = it.cap && this.D.CAPTAINS[it.cap]; d.cap = cp ? it.cap : null; d.captain = cp ? cp.name : ''; d.capTrait = cp ? cp.trait : null; d.prize = !!it.prize; d.battles = it.battles || 0; d.campaignId = it.campaignId || null;
       if (it.hullMax) d.hull = it.hullMax;
       if (it.shieldBonus) Object.keys(d.shields).forEach((f) => { d.shields[f] += it.shieldBonus; });
+      if (it.gunBonus) d.weapons.forEach((w) => { if (!w.lance) w.dice += it.gunBonus; });
       if (it.static) d.static = true;
       if (it.npc) d.npc = true;
       // Veterancy from battles fought: Trained 1+, Veteran 3+ (re-roll one 1 per volley), Elite 6+ (boarders win ties).
@@ -243,7 +269,7 @@ class GLCore {
     if (has('ram')) d.ram = true;
     if (has('torpedoes')) d.torps = (d.torps || 0) + 2;
     if (has('tractor')) d.tractor = 8;
-    d.gunners = has('gunners'); d.dcTeams = has('dc_teams'); d.plating = has('plating'); d.ecm = has('ecm'); d.pd = has('pd');
+    d.gunners = has('gunners'); d.dcTeams = has('dc_teams'); d.plating = has('plating'); d.ecm = has('ecm'); d.pd = has('pd') || !!Object.getPrototypeOf(d).pd;
   }
 
   // Ships a player (or the AI) gives orders to: not scripted freighters or fixed stations.
@@ -263,7 +289,7 @@ class GLCore {
 
   exitOk(s) {
     const ex = this.mission && this.mission.exit; if (!ex) return false;
-    const edge = ex.edge === 'west' ? s.x < -this.D.W / 2 : ex.edge === 'east' ? s.x > this.D.W / 2 : false;
+    const edge = ex.edge === 'west' ? s.x < -this.D.W / 2 : ex.edge === 'east' ? s.x > this.D.W / 2 : ex.edge === 'any';
     const who = ex.who === 'freighter' ? s.def.cls === 'freighter' : (s.def.side === 'concord' && !s.def.npc && !s.def.static);
     return edge && who;
   }

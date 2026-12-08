@@ -9,9 +9,11 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 export const BOARDS = {
   'Main.dc.html': { html: 'src/board/battle.html', board: 'src/board/battle.js',
     modules: [['src/engine/core.js', 'GLCore'], ['src/engine/preview.js', 'GLPreview'], ['src/engine/threats.js', 'GLThreats'], ['src/engine/ai.js', 'GLAI'], ['src/engine/turn.js', 'GLTurn'],
-      ['src/engine/combat.js', 'GLCombat'], ['src/shared/operations.js', 'GLOps'], ['src/engine/missions.js', 'GLMissions'], ['src/shared/store.js', 'GLStore'], ['src/engine/hooks.js', 'GLHooks']] },
+      ['src/engine/combat.js', 'GLCombat'], ['src/shared/operations.js', 'GLOps'], ['src/shared/sector.js', 'GLSector'], ['src/engine/missions.js', 'GLMissions'], ['src/shared/store.js', 'GLStore'], ['src/engine/hooks.js', 'GLHooks']] },
   'Operation.dc.html': { html: 'src/board/operation.html', board: 'src/board/operation.js',
-    modules: [['src/shared/operations.js', 'GLOps'], ['src/shared/store.js', 'GLStore']] }
+    modules: [['src/shared/operations.js', 'GLOps'], ['src/shared/sector.js', 'GLSector'], ['src/shared/store.js', 'GLStore']] },
+  'Sector.dc.html': { html: 'src/board/sector.html', board: 'src/board/sector.js',
+    modules: [['src/shared/operations.js', 'GLOps'], ['src/shared/sector.js', 'GLSector'], ['src/shared/store.js', 'GLStore']] }
 };
 
 export function boardScript(name) {
@@ -23,6 +25,7 @@ export function boardScript(name) {
 
 export function build(outDirs) {
   Object.keys(BOARDS).forEach((name) => {
+    if (!fs.existsSync(path.join(root, BOARDS[name].html))) return;
     const tpl = read(BOARDS[name].html);
     if (!tpl.includes('@@SCRIPT@@')) throw new Error(name + ': template has no @@SCRIPT@@');
     const html = tpl.replace('@@SCRIPT@@', () => boardScript(name));
