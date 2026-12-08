@@ -206,7 +206,8 @@ button:focus-visible{outline:2px solid #ffc94d;outline-offset:2px}
             <sc-if value="{{db.hasPrizes}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #d7b8ff">{{db.prizes}}</span></sc-if>
             <span style="font-size: 12px; color: #93a3bf">Damage, crew losses and criticals carry over to your fleet. {{db.saved}}</span>
             <div style="display: flex; flex-wrap: wrap; gap: 10px">
-              <a href="Operation.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Return to Operation Iron Tide</a>
+              <sc-if value="{{db.toOp}}" hint-placeholder-val="{{ true }}"><a href="Operation.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Return to the Operation board</a></sc-if>
+              <sc-if value="{{db.toSector}}" hint-placeholder-val="{{ false }}"><a href="Sector.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Return to the sector map</a></sc-if>
               <button onClick="{{skirmish}}" style="min-height: 46px; padding: 0 16px; border-radius: 6px; background: transparent; color: #e6edf8; border: 1px solid #33425f; font-weight: 600; cursor: pointer">Fight a skirmish</button>
             </div>
           </div>

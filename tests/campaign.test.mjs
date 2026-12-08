@@ -84,6 +84,10 @@ test('Operation board: shipyard, the next operation, hiring at Meridian Anchorag
   sv = o.copy(); sv.done = { m1: 'won', m2a: 'won', m2b: 'skipped', m3: 'won', m4: 'won', m5: 'won' }; sv.dockLeft = { d1: true, d2: true }; o.write(sv);
   assert.equal(o.renderVals().canNextOp, true);
   o.nextOp();
+  assert.equal(o.state.sv.phase, 'sector'); assert.equal(o.state.sv.sector.id, 'varn');
+  // Docked at the sector's first port, the drydock is open.
+  assert.equal(o.progress(o.state.sv).dock, 'port'); assert.equal(o.renderVals().yard.show, true); assert.equal(o.renderVals().inSector, true);
+  sv = o.copy(); o.sectorLeave(sv); o.write(sv);
   assert.equal(o.state.sv.op, 'black_meridian');
   let P = o.progress(o.state.sv); assert.equal(P.st.b1, 'open'); assert.equal(P.dock, 'start');
   assert.equal(o.renderVals().opTitle, 'OPERATION BLACK MERIDIAN');
@@ -128,4 +132,20 @@ test('sector battles: built from the encounter, bounty paid, beaten fleet remove
     if (s2.sector.fleets.length === 0) { removed++; assert.ok(s2.debrief.credits >= 300); } else { fellBack++; assert.equal(s2.sector.at, 'aurel'); }
   }
   assert.ok(removed > 0, 'some battles won');
+});
+
+test('Sector board: map, actions, encounters and the way into battle', () => {
+  const b = board('Sector.dc.html');
+  b.onSave(null); assert.equal(b.renderVals().inSector, false);
+  const sv = engine().sectorInit(freshSave(), 'varn');
+  sv.sector.fleets = [{ id: 'h', name: 'Hunters', at: 'kell', comp: ['carrion'], hunt: true }];
+  b.onSave(sv); b.rand = () => 0;
+  let v = b.renderVals();
+  assert.equal(v.inSector, true); assert.equal(v.nodes.length, 13); assert.equal(v.legs.length, 19);
+  assert.ok(v.panel.hasActs, 'port actions at Station Aurel');
+  b.setState({ sel: 'varn' }); v = b.renderVals(); assert.equal(v.panel.canJump, true);
+  b.jump('varn'); v = b.renderVals();
+  assert.equal(v.enc.show, true, 'the hunters arrive'); assert.equal(v.panel.canJump, false);
+  b.fight(); v = b.renderVals();
+  assert.equal(v.battle.show, true); assert.equal(b.state.sv.current, 'sx');
 });

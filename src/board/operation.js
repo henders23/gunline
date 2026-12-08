@@ -142,10 +142,12 @@ class Component extends DCLogic {
   // After an operation's final mission, the fleet moves on to the next one, scars and all.
   nextOp() {
     const sv = this.copy(), op = this.opOf(sv);
-    if (!op.next || !sv.done[op.final]) return;
-    sv.opsDone = (sv.opsDone || []).concat([op.id]); sv.op = op.next; sv.current = null;
+    if (!op.next || !sv.done[op.final] || sv.phase === 'sector') return;
+    sv.opsDone = (sv.opsDone || []).concat([op.id]); sv.current = null;
     if (sv.debrief) sv.debrief.seen = true;
-    sv.fleet.forEach((f) => { f.sitsOut = false; });
+    // Between operations the fleet crosses a sector (Sector board); its gate starts the next operation.
+    if (op.sector) { this.sectorInit(sv, op.sector); this.write(sv, { rep: {}, fit: {} }); return; }
+    sv.op = op.next; sv.fleet.forEach((f) => { f.sitsOut = false; });
     this.write(sv, { mission: this.opOf(sv).order[0], rep: {}, fit: {} });
   }
   ready(k) { const sv = this.copy(); sv.current = k; this.write(sv); }
@@ -290,6 +292,9 @@ class Component extends DCLogic {
     const totalN = ORDER.filter((k) => !NODES[k].dock).length - Object.keys(forks).reduce((a, k) => a + forks[k] - 1, 0);
     const done = flownN;
     const lostAll = !sv.fleet.length;
+    const CS = sv.campaignDone ? this.campaignScore(sv) : null;
+    const endingView = CS ? { show: true, title: sv.campaignDone.won ? 'The Reaver war is over' : 'The war ends in a stalemate', text: this.opsData().hollow_crown.ending(sv), score: fmt(CS.score), rank: CS.rank,
+      parts: CS.parts.map((p) => ({ label: p[0], value: (p[1] >= 0 ? '+' : '') + fmt(p[1]), col: p[1] >= 0 ? '#7be3a4' : '#ff8a8a' })) } : { show: false, title: '', text: '', score: '', rank: '', parts: [] };
     return {
       creditsLeft: fmt(left), renown: String(sv.renown || 0), missions: done + ' / ' + totalN, fleetN: sv.fleet.length + (sv.fleet.length === 1 ? ' hull' : ' hulls'),
       where: P.complete ? 'Complete' : P.dock ? 'In dock' : 'In the field',
@@ -297,14 +302,16 @@ class Component extends DCLogic {
       showDebrief: !!db, db: db ? { title: db.code + ' · ' + db.name + ': ' + (db.won ? 'mission accomplished' : 'mission failed'), col: db.won ? '#7be3a4' : '#ff8a8a', lines: db.lines.map((l) => ({ mark: l.ok ? '✓' : '✗', col: l.ok ? '#7be3a4' : '#ff8a8a', text: l.text })), rewards: '+' + db.credits + ' credits · +' + db.renown + ' renown', lost: db.lost.length ? 'Lost: ' + db.lost.join(', ') : 'No ships lost', prizes: db.prizes.length ? 'Prizes joining your fleet: ' + db.prizes.join(', ') : '', hasPrizes: db.prizes.length > 0 } : { title: '', col: '#7be3a4', lines: [], rewards: '', lost: '', prizes: '', hasPrizes: false },
       dismiss: () => this.dismiss(),
       showEnd: P.complete || lostAll, endText: lostAll ? 'Your squadron is lost. Restart the campaign to try again.' : OP.title + ' is over: ' + OP.ending(sv) + ' ' + (sv.renown || 0) + ' renown so far.' + (OP.next ? '' : ' That is the end of the campaign for now: Operation 3 is still being written.'),
-      canNextOp: P.complete && !!OP.next && !lostAll, nextOpLabel: OP.next ? 'Begin ' + this.opsData()[OP.next].title + ' with this fleet' : '', nextOp: () => this.nextOp(),
+      canNextOp: P.complete && !!OP.next && !lostAll && sv.phase !== 'sector', nextOpLabel: OP.next ? (OP.sector ? 'Set course across ' + this.sectorsData()[OP.sector].title + ' (sector map)' : 'Begin ' + this.opsData()[OP.next].title + ' with this fleet') : '', nextOp: () => this.nextOp(),
+      inSector: sv.phase === 'sector' && !!sv.sector, sectorText: sv.phase === 'sector' && sv.sector ? 'The fleet is crossing ' + this.sec(sv).title + ': day ' + sv.sector.day + ', ' + sv.sector.supplies + ' supplies, at ' + this.sec(sv).systems[sv.sector.at].name + '. Reach ' + this.sec(sv).systems[this.sec(sv).gate].name + ' to begin ' + this.opsData()[this.sec(sv).next].title + '.' + (P.dock === 'port' ? ' Docked at a port: the drydock below is open.' : '') : '',
+      ending: endingView,
       opKicker: 'GUNLINE · CAMPAIGN · OPERATION ' + OP.n + ' OF 3', opTitle: OP.title.toUpperCase(), opIntro: OP.intro, legs: legs,
       yard: { show: !!(DI && DI.shipyard), full: sv.fleet.length >= D.FLEET_MAX, fullNote: 'Your fleet is at its limit of ' + D.FLEET_MAX + ' hulls.', hulls: D.HULLS.map((h) => {
         const C = D.CLS[h.cls], pr = this.price(h.price), off = sv.fleet.length >= D.FLEET_MAX || left < pr;
         return { name: C.cls, note: h.note, price: fmt(pr) + ' cr', act: () => this.buyHull(h.cls), off: off, label: off && sv.fleet.length < D.FLEET_MAX ? 'Too costly' : 'Commission',
           btnStyle: 'min-height: 44px; min-width: 120px; padding: 0 12px; border-radius: 6px; font-weight: 700; font-size: 13px; border: 0; cursor: ' + (off ? 'not-allowed' : 'pointer') + '; ' + (off ? 'background: #111a2c; color: #4a5a7a;' : 'background: #5aa9ff; color: #070a12;') };
       }) },
-      restart: () => this.restart(), restartLabel: st.confirmReset ? 'Click again to wipe this campaign' : 'Restart operation', restartStyle: 'min-height: 44px; padding: 0 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; ' + (st.confirmReset ? 'background: #ff8a8a; color: #1a0606; border: 0;' : 'background: transparent; color: #e6edf8; border: 1px solid #33425f;'),
+      restart: () => this.restart(), restartLabel: st.confirmReset ? 'Click again to wipe this campaign' : 'Restart campaign', restartStyle: 'min-height: 44px; padding: 0 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; ' + (st.confirmReset ? 'background: #ff8a8a; color: #1a0606; border: 0;' : 'background: transparent; color: #e6edf8; border: 1px solid #33425f;'),
       nodes: nodes, m: m, ships: ships, sel: sel,
       dockTitle: '2 · Drydock · ' + dockName, dockNote: dockNote, dockOpen: dockOpen, spent: fmt(spent), credits: fmt(sv.credits),
       reset: () => this.setState({ fit: {}, rep: {} }), confirm: () => this.confirmWork(), canConfirm: dockOpen && (spent > 0 || Object.keys(st.fit).length > 0), noConfirm: !(dockOpen && (spent > 0 || Object.keys(st.fit).length > 0)),

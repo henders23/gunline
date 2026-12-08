@@ -1,4 +1,4 @@
-# Gunline — Core Rules (draft v0.8)
+# Gunline — Core Rules (draft v0.9)
 
 Capital ships slugging it out in open space. Both admirals write orders in secret,
 every ship moves at the same moment, and then every gun fires at the same moment.
@@ -191,11 +191,11 @@ In the campaign the battle board loads your saved fleet and the mission readied 
 | Mission | Set-up | Win | Reward | If you fail |
 |---|---|---|---|---|
 | M1 Picket Line | 2v2 vs Maw of Ruin + Carrion Wing | Destroy, capture or drive off both | +400 cr, +1 renown | — |
-| M2A Convoy Run | 3 freighters steam west; 2 raiders turn 3, the Maw turn 5 | 2 freighters off the west edge by turn 9 | +250 cr per freighter | Drydock prices +25% |
+| M2A Convoy Run | 3 freighters (Hull 6, shields 2, point defence) steam west; 2 raiders turn 3, the Maw turn 5 | 2 freighters off the west edge by turn 9 | +250 cr per freighter | Drydock prices +25% |
 | M2B Salvage Field | Asteroids, mines, 3 beacons, 2 raiders | 2 beacons + exit east by turn 12 | +200 cr per beacon, +1 renown | Reaver lances +6u |
 | M3 The Reaver Lair | Mother Hydra (Hull 14, Crew 5), Lair Station (4d6, 20u), the Maw | Capture the Hydra by boarding by turn 10 | Hydra joins, +500 cr, +2 renown | +1 raider in M4 and M5 |
 | M4 Kessel Gate | Gravity well; the Maw + 2 raiders | 2 ships off the east edge by turn 10 | +600 cr | Ships left in the zone are captured |
-| M5 Iron Tide | Station Aurel (Hull 20, 6d6 at 24u); Maw (Hull 16) + raider; reinforcements turns 4 and 7 | Station survives 8 turns | +800 cr, +3 renown | Operation lost |
+| M5 Iron Tide | Station Aurel (Hull 24, armour 3+, 6d6 at 24u, point defence); Maw (Hull 16) + raider; reinforcements turns 4 and 7 | Station survives 8 turns | +800 cr, +3 renown | Operation lost |
 
 - **Veterancy** — every battle a ship survives counts: **Trained** at 1, **Veteran** at 3 (each volley may re-roll one die showing 1), **Elite** at 6 (also: its boarders win every tie). Losing half the crew in a battle drops a ship one step.
 - **Shipyards** — the yard before each operation's first mission, D1 Drydock Varn and D3 Meridian Anchorage commission new hulls: a Valiant-class cruiser for 650 credits or a Dominion-class battleship for 1,300, green and without a captain. A fleet holds at most four hulls.
@@ -211,8 +211,8 @@ Once Iron Tide's last mission is flown, the same fleet (scars, veterancy, captai
 | Mission | Set-up | Win | Reward | If you fail |
 |---|---|---|---|---|
 | B1 Into the Rift | Nebulae; 3 Lancers, a 4th on turn 3 | Destroy, capture or drive off the pack | +500 cr, +1 renown | — |
-| B2A Ghost Signal | Crippled CNS Halcyon (Hull 6, static, point defence) at the centre; Lancers, a raider turn 3, a Lancer turn 4 | Halcyon survives uncaptured to the end of turn 7 | Halcyon joins the fleet, +300 cr, +1 renown | Halcyon lost |
-| B2B Burn the Depots | 3 fuel depots (Hull 6, no guns), mines, 2 Lancers | Destroy all three by turn 10 | +700 cr, +1 renown (+1 no losses) | Gravemind +4 Hull, +1 shield all round |
+| B2A Ghost Signal | Crippled CNS Halcyon (Hull 8, static, point defence) at the centre; Lancers, a raider turn 3, a Lancer turn 4 | Halcyon survives uncaptured to the end of turn 7 | Halcyon joins the fleet, +300 cr, +1 renown | Halcyon lost |
+| B2B Burn the Depots | 3 fuel depots (Hull 6, no guns), mines, 2 Lancers and a Scourge | Destroy all three by turn 10 | +700 cr, +1 renown (+1 no losses) | Gravemind +4 Hull, +1 shield all round |
 | D3 Meridian Anchorage | Drydock: shipyard; Capt. Holt for hire | — | — | — |
 | B3 The Gravemind | Nebulae; the Gravemind and 2 Lancers | Destroy or capture the Gravemind by turn 12 | +1,200 cr, +3 renown (+1 no losses) | — |
 
@@ -221,6 +221,34 @@ Once Iron Tide's last mission is flown, the same fleet (scars, veterancy, captai
 **Gravemind** (Reaver dreadnought, Matriarch Sorn · Steady Hand) — Speed 10u · Turn 35° · Hull 22 · Shields F3 P3 S3 A2 · Armour 4+ · Crew 10 · Broadsides 8d6 26u · Graviton maw 4d6 20u fore (lance) · Spinal turrets 3d6 18u all arcs · Ram prow · Tractor beam 10u · 2 torpedoes.
 
 **Fuel depot** (Reaver) — static · Hull 6 · Shields 1 all round · Armour 5+ · no guns.
+
+### Sector crossings (between operations)
+
+After Iron Tide the fleet crosses **the Varn Frontier** to the Rift Gate; after Black Meridian it crosses **the Meridian Reach** to the Crown Approach. Played on the Sector board.
+
+- **Travel** — each jump along a lane takes a day and a supply (12 at most). With no supplies, every ship loses 1 hull per jump. Holding position also costs a day and a supply.
+- **Systems** — *ports*: the Operation board's drydock opens there (repairs, refits, recruits, new hulls) and Reaver fleets never enter; *colonies*: a one-time resupply (+3 supplies, +150 credits) and supplies for sale; *salvage*: a one-time d6 search; *points of interest*: one-time events with choices (distress calls, caches, deserters, the relay keeper, refugees, derelicts, nebula storms); *Reaver bases*: send out a new pack every 4 days until you assault and destroy them; *the gate*: starts the next operation.
+- **Reaver fleets** — roam the lanes; hunters chase you when within 3 jumps. You see fleets within 2 jumps (the relay keeper's charts show them all for 6 days).
+- **Encounters** — fight, or evade: 50% ± 5% per point of speed between your slowest ship and their slowest (15%–85%); success falls back to where you came from, failure forces the battle. Sector battles use your deployed fleet; ships that sail off **any** edge escape. Destroying a fleet pays its bounty (Harrow 150, Lancer 120, Ravager 400, Scourge 250).
+- **Threat clock** — each sector has a par (9 days). Arriving 2+ days late adds a Reaver ship (arriving turn 3) to every battle of the next operation; 5+ days late adds two.
+
+### Operation 3 · Hollow Crown
+
+| Mission | Set-up | Win | Reward | If you fail |
+|---|---|---|---|---|
+| C1 Breach the Crown | 2 Scourges, 2 Lancers, nebula banks | Destroy, capture or drive off the screen | +700 cr, +1 renown | — |
+| C2A Silence the Guns | 2 defence platforms (Hull 10, 5d6 at 24u all arcs), a Scourge | Destroy both by turn 10 | +800 cr, +1 renown (+1 no losses) | Crown batteries +2 dice in C3 |
+| C2B The Chainhold | Prison hulk (Hull 14, Crew 5, static), 2 Lancers, a Scourge | Capture it by boarding by turn 10 | Cmdr. Isa Tal (Gunnery Master) joins; every ship back to full crew; +400 cr, +2 renown | Prisoners lost |
+| D4 Last Anchorage | Drydock: shipyard; Capt. Holt for hire | — | — | — |
+| C3 The Hollow Crown | The Crown (Hull 24, 5d6 at 26u all arcs, tractor 10u), Black Sun (dreadnought, Hull 18, Warlord Vashti · Boarding Master), 2 Lancers on turn 6 | Destroy or capture the Crown by turn 12 | +1,500 cr, +5 renown (+2 for the Black Sun). The campaign ends | — |
+
+**Scourge-class heavy raider** — Speed 16u · Turn 55° · Hull 12 · Shields F3 P2 S2 A1 · Armour 5+ · Crew 5 · Broadsides 6d6 24u · Talon lances 2d6 18u fore (lance) · Spinal turrets 2d6 18u · 1 torpedo.
+
+**Final reckoning** — renown × 100, + 150 per ship still flying, + 50 per veterancy step, + 100 per captain still serving, + credits ÷ 10, + 100 per mission won, − 25 per day over par. Commodore, Rear-Admiral (1,500), Vice-Admiral (2,500), Admiral (3,500), Admiral of the Fleet (4,500).
+
+### How the enemy plays
+
+In missions the Reavers play the objective: raiders go for the convoy (M2A) and Station Aurel (M5), Lancers for the Halcyon (B2A); guards stay near the Hydra (M3), the depots (B2B), the platforms (C2A), the Chainhold (C2B) and the Crown (C3); the Kessel Gate blockade holds its line (M4). Every AI ship steps out of a torpedo run it can see and avoids asteroids and live mines.
 
 ## Designer's notes (online build)
 

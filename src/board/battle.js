@@ -499,7 +499,7 @@ class Component extends DCLogic {
       wg.position.set(F.well.x, 0, -F.well.y); grp.add(wg);
     }
     const ex = this.mission && this.mission.exit;
-    if (ex) {
+    if (ex && ex.edge !== 'any') {
       const band = new T.Mesh(new T.PlaneGeometry(4, this.D.H), new T.MeshBasicMaterial({ toneMapped: false, color: 0x7be3a4, transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false }));
       band.rotation.x = -Math.PI / 2; band.position.set(ex.edge === 'west' ? -W + 2 : W - 2, 0.05, 0); grp.add(band);
     }
@@ -1403,7 +1403,7 @@ class Component extends DCLogic {
       misView.turnTxt = 'Turn ' + g.turn + (m.turns ? ' of ' + m.turns : '');
       misView.lines = r.lines.map((l) => ({ text: l.text, mark: l.ok ? '✓' : '○', col: l.ok ? '#7be3a4' : '#c5d1e6' }));
       const notes = [];
-      if (m.exit) notes.push('Green band: the ' + m.exit.edge + ' exit edge');
+      if (m.exit) notes.push(m.exit.edge === 'any' ? 'Sail off any edge to break off: those ships escape, the battle is lost' : 'Green band: the ' + m.exit.edge + ' exit edge');
       if (g.feat.well) notes.push('Gravity well bends every course toward the purple swirl');
       if ((g.feat.rocks || []).length) notes.push('Asteroids block fire; ending a move inside one costs D3 hull');
       if ((g.feat.nebula || []).length) notes.push('Purple clouds are nebulae: no fire into or out of one beyond 12u');
@@ -1412,14 +1412,14 @@ class Component extends DCLogic {
       if (away.length) notes.push('Expected: ' + away.join(', '));
       misView.notes = notes; misView.hasNotes = notes.length > 0;
     } else if (this.save && this.save.current) {
-      misView.ready = true; misView.readyText = this.opOf(this.save).title + ': ' + this.save.current.toUpperCase() + ' is ready to launch with your saved fleet.';
+      misView.ready = true; misView.readyText = this.save.current === 'sx' && this.save.encounter ? 'Sector battle: ' + this.save.encounter.title + ' is ready to launch with your fleet.' : this.opOf(this.save).title + ': ' + this.save.current.toUpperCase() + ' is ready to launch with your saved fleet.';
     }
     const dbr = g.debrief || {}, dbView = {
       title: dbr.won ? 'Mission accomplished' : 'Mission failed', col: dbr.won ? '#7be3a4' : '#ff8a8a', name: this.mission ? this.mission.code + ' · ' + this.mission.name : '',
       lines: (dbr.lines || []).map((l) => ({ text: l.text, mark: l.ok ? '✓' : '✗', col: l.ok ? '#7be3a4' : '#ff8a8a' })),
       rewards: '+' + (dbr.credits || 0) + ' credits · +' + (dbr.renown || 0) + ' renown',
       lost: (dbr.lost || []).length ? 'Lost: ' + dbr.lost.join(', ') : 'No ships lost', prizes: (dbr.prizes || []).length ? 'Prizes taken: ' + dbr.prizes.join(', ') : '',
-      hasPrizes: (dbr.prizes || []).length > 0,
+      hasPrizes: (dbr.prizes || []).length > 0, toSector: !!this.mission && this.mission.code === 'SX', toOp: !this.mission || this.mission.code !== 'SX',
       saved: dbr.saved === 'db' ? 'Saved to the campaign record in this canvas.' : dbr.saved === 'local' ? 'Saved in this browser.' : 'This view could not save the campaign; the result is shown here only.'
     };
     const badges = [];
@@ -1507,7 +1507,7 @@ class Component extends DCLogic {
     const win = g.winner;
     return {
       turn: g.turn, phaseLabel: phaseLabel,
-      modeLabel: this.mission ? this.opOf(this.save).title + ' · ' + this.mission.code + ' ' + this.mission.name : this.modeHot() ? 'Hot-seat · 2 players' : 'Skirmish · versus AI',
+      modeLabel: this.mission ? (this.mission.code === 'SX' && this.save && this.save.sector ? this.sec(this.save).title : this.opOf(this.save).title) + ' · ' + this.mission.code + ' ' + this.mission.name : this.modeHot() ? 'Hot-seat · 2 players' : 'Skirmish · versus AI',
       turnMax: this.mission && this.mission.turns ? ' / ' + this.mission.turns : '',
       restartLabel: this.mission && g.phase !== 'over' ? 'Restart mission' : 'New battle',
       mis: misView, startMissionClick: this.startMissionClick, skirmish: this.skirmish,

@@ -8,8 +8,9 @@ This first slice is a design mockup:
 - **Ruleset** — [`docs/rules.md`](docs/rules.md)
 - **Playable 2v2 squadron battle mockup** — `design/Main.dc.html` (three.js scene, rules engine, AI opponent,
   hot-seat mode, manual dice tray, projectile and explosion art, top-down ship inspector, priority targeting,
-  live firing preview and threat display while plotting, a guided first battle, turn replay, touch controls, ramming, torpedoes, tractor beams, captain traits, Risk-style boarding, arc value badges, sound and impact effects) and the rulebook page `design/Rules.dc.html`. `design/Operation.dc.html` is the campaign board (Operations Iron Tide and Black Meridian: mission maps,
-  briefings, drydock refit and repair, captains, shipyard). Both boards share one campaign save (the canvas database, falling back to
+  live firing preview and threat display while plotting, a guided first battle, turn replay, touch controls, ramming, torpedoes, tractor beams, captain traits, Risk-style boarding, arc value badges, sound and impact effects) and the rulebook page `design/Rules.dc.html`. `design/Operation.dc.html` is the campaign board (three operations, Iron Tide, Black Meridian and Hollow Crown: mission maps,
+  briefings, drydock refit and repair, captains, shipyard, final score) and `design/Sector.dc.html` the sector map flown
+  between operations (travel, supplies, roaming Reaver fleets, events, ports). Both boards share one campaign save (the canvas database, falling back to
   browser storage): ready a mission on the Operation board, fight it on the battle board with your saved fleet, and the
   debrief writes damage, losses, prizes, credits and renown back. These are the files of the Claude Design
   canvas (Main and Operation are built from `src/`); `design/canvas.json` is its layout index.
@@ -30,9 +31,9 @@ The canvas boards in `design/` are build outputs. Edit `src/` and run the build:
 
 ```
 src/engine/     rules engine (plain classes, no rendering): core, preview, threats, ai, turn, combat, missions, hooks
-src/shared/     shared by both boards: operations (maps, forks, docks), store (campaign save), install (module merge)
-src/board/      battle board and Operation board: markup (.html) and rendering/UI (.js)
-tools/build.mjs inlines the modules into design/Main.dc.html and design/Operation.dc.html
+src/shared/     shared by the boards: operations (maps, forks, docks, score), sector (sector maps), store (campaign save), install (module merge)
+src/board/      battle, Operation and Sector boards: markup (.html) and rendering/UI (.js)
+tools/build.mjs inlines the modules into design/Main.dc.html, design/Operation.dc.html and design/Sector.dc.html
 tests/          node:test suites (npm test)
 ```
 
