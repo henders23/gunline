@@ -3,6 +3,8 @@
 A 3D, top-down capital-ship battle game for the browser: simultaneous secret orders, free movement to plotted
 destinations, broadside arcs, directional shields, armour saves and critical hits, all on d6s you roll yourself.
 
+**Play it: https://gunline.vercel.app**
+
 - **Skirmish** (`battle.html`): a 2v2 squadron battle against the AI or hot-seat, with a three.js scene, a manual dice
   tray, a firing preview and threat display while plotting, a guided first battle, turn replay, touch controls,
   ramming, torpedoes, tractor beams, captain traits and boarding.
