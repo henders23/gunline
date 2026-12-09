@@ -1,7 +1,7 @@
-// AI-vs-AI balance simulator: runs the rules engine embedded in design/Main.dc.html headlessly.
-// Usage: node tools/balance-sim.js [path/to/Main.dc.html] [games]
+// AI-vs-AI balance simulator: runs the rules engine embedded in public/battle.html headlessly.
+// Usage: node tools/balance-sim.js [path/to/battle.html] [games]
 const fs=require('fs');
-const src=fs.readFileSync(process.argv[2] || __dirname + "/../design/Main.dc.html",'utf8');
+const src=fs.readFileSync(process.argv[2] || __dirname + "/../public/battle.html",'utf8');
 const m=src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
 global.performance={now:()=>Date.now()};
 class DCLogic{constructor(p){this.props=p||{}} setState(s){}}

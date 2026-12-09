@@ -26,7 +26,7 @@ class Component extends DCLogic {
     const sv = this.state.sv, st = this.state, fmt = (n) => Math.round(n).toLocaleString('en-GB');
     const none = { inSector: false, outText: '', outLink: true, title: 'SECTOR MAP', kicker: 'GUNLINE · CAMPAIGN · SECTOR MAP', intro: '', tiles: [], legs: [], nodes: [], marks: [], panel: { show: false }, enc: { show: false }, battle: { show: false }, fleet: [], log: [], storage: '', msg: '' };
     if (!sv || sv.phase !== 'sector' || !sv.sector) {
-      none.outText = !sv ? 'Loading your campaign…' : sv.campaignDone ? 'The campaign is over. See the Operation board for your final reckoning.'
+      none.outText = !sv ? (st.mode === 'loading' ? 'Loading your campaign…' : 'No campaign started yet. Begin one on the Operation board; crossings open between operations.') : sv.campaignDone ? 'The campaign is over. See the Operation board for your final reckoning.'
         : 'No sector crossing under way. Crossings open between operations: finish the current operation on the Operation board, then choose to move on.';
       return none;
     }

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gunline — capital-ship battles of sealed orders</title>
+<meta name="description" content="Gunline: a 3D capital-ship battle game of simultaneous secret orders, broadside arcs and d6 gunnery, with a three-operation campaign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070a12;color:#d8e1f0;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6}
+a{color:#5aa9ff}a:hover{color:#8cc4ff}
+a:focus-visible{outline:2px solid #ffc94d;outline-offset:3px}
+main{max-width:1080px;margin:0 auto;padding:clamp(40px,8vw,96px) 24px 72px;display:flex;flex-direction:column;gap:56px}
+.kicker{margin:0;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#ffc94d}
+h1{margin:0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(56px,11vw,112px);line-height:.95;letter-spacing:.08em;color:#eef3fb}
+.lede{margin:0;max-width:720px;font-size:19px;color:#c5d1e6}
+.hero{display:flex;flex-direction:column;gap:22px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+.mode{display:flex;flex-direction:column;gap:10px;padding:24px;background:#0d1220;border:1px solid #1c2638;border-top:3px solid var(--c);border-radius:10px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.mode:hover{border-color:#33425f;border-top-color:var(--c);transform:translateY(-2px);color:inherit}
+.mode .k{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--c)}
+.mode h2{margin:0;font-family:'Chakra Petch',sans-serif;font-size:26px;font-weight:700;color:#eef3fb}
+.mode p{margin:0;color:#c5d1e6;font-size:14px}
+.mode .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--c)}
+section h2.h{margin:0 0 14px;font-family:'Chakra Petch',sans-serif;font-size:24px;color:#eef3fb}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px}
+ol,ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#c5d1e6}
+kbd{font-family:'JetBrains Mono',monospace;font-size:12px;padding:1px 6px;border:1px solid #33425f;border-bottom-width:2px;border-radius:4px;color:#eef3fb;background:#0d1220}
+footer{padding-top:24px;border-top:1px solid #1c2638;font-size:13px;color:#93a3bf;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<p class="kicker">CAPITAL-SHIP SQUADRON BATTLES · SEALED ORDERS · D6 GUNNERY</p>
+<h1>GUNLINE</h1>
+<p class="lede">Both fleets plot their moves in secret. Every ship moves at once. Then every gun that bears fires, on dice you roll yourself: broadside arcs, directional shields, armour saves and critical hits.</p>
+</div>
+
+<div class="modes">
+<a class="mode" href="battle.html" style="--c:#5aa9ff">
+<span class="k">SKIRMISH</span>
+<h2>Fight a battle</h2>
+<p>Two Concord warships against two Reaver raiders, versus the AI or hot-seat. A guided first battle teaches you the turn.</p>
+<span class="go">Take command →</span>
+</a>
+<a class="mode" href="operation.html" style="--c:#ffc94d">
+<span class="k">CAMPAIGN</span>
+<h2>Three operations</h2>
+<p>Iron Tide, Black Meridian and Hollow Crown: missions, drydock refits, captains and a shipyard, with sector crossings between operations.</p>
+<span class="go">Open the Operation board →</span>
+</a>
+<a class="mode" href="rules.html" style="--c:#ff6a3d">
+<span class="k">RULEBOOK</span>
+<h2>Core rules</h2>
+<p>Movement, firing arcs, gunnery, torpedoes, tractor beams, ramming, boarding, captains and the campaign, with worked examples.</p>
+<span class="go">Read the rules →</span>
+</a>
+</div>
+
+<section class="cols">
+<div>
+<h2 class="h">How a campaign runs</h2>
+<ol>
+<li>On the <a href="operation.html">Operation board</a>, pick a mission, press <strong>Ready the fleet</strong>, then <strong>Launch</strong>.</li>
+<li>The battle board loads your saved ships: damage, crew, refits, captains and veterancy.</li>
+<li>The debrief writes losses, prizes, credits and renown back to the campaign.</li>
+<li>After an operation, cross the <a href="sector.html">sector map</a> system by system for supplies, events, ports and Reaver fleets, then take the gate into the next operation.</li>
+<li>The Hollow Crown ends the campaign with a final score.</li>
+</ol>
+</div>
+<div>
+<h2 class="h">Controls</h2>
+<ul>
+<li>Click inside the blue fan to plot a ship's destination.</li>
+<li>Double-click (or double-tap) to plot and move on to the next ship.</li>
+<li><kbd>Backspace</kbd> clears a plot, <kbd>Enter</kbd> commits your orders, <kbd>R</kbd> replays the last turn.</li>
+<li>Drag to turn the view; right-drag or <kbd>Shift</kbd>-drag to pan; scroll or pinch to zoom.</li>
+<li>New here? Press <strong>How to play</strong> on the battle board for a guided first battle.</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<span>The campaign is saved in this browser. Clearing site data erases it.</span>
+<a href="https://github.com/henders23/gunline">Source on GitHub</a>
+</footer>
+</main>
+</body>
+</html>

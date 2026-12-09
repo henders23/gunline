@@ -1,6 +1,6 @@
 // Checks the firing-preview maths (expectedVolley) against 20,000 simulated volleys through the real gunnery code.
-// Usage: node tools/preview-check.js [design/Main.dc.html]
-const fs=require('fs');const src=fs.readFileSync(process.argv[2]||__dirname+"/../design/Main.dc.html","utf8");const m=src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
+// Usage: node tools/preview-check.js [public/battle.html]
+const fs=require('fs');const src=fs.readFileSync(process.argv[2]||__dirname+"/../public/battle.html","utf8");const m=src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
 global.performance={now:()=>Date.now()};class DCLogic{constructor(p){this.props=p||{}} setState(){}}
 const C=new Function("DCLogic",m[1]+"\nreturn Component;")(DCLogic);const c=new C({});c.autoAll=true;let g;
 const scen=[

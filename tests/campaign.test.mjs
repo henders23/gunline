@@ -25,7 +25,7 @@ test('the M2 fork: flying one branch skips the other', () => {
 });
 
 test('Operation board: drydock work orders, captains and hiring', () => {
-  const o = board('Operation.dc.html');
+  const o = board('operation.html');
   o.onSave(null);
   let sv = o.copy(); sv.done = { m1: 'won', m2a: 'won', m2b: 'skipped' }; sv.fleet[0].hull = 6; o.write(sv);
   o.setState({ ship: 'resolute' });
@@ -76,7 +76,7 @@ test('nebulae block fire beyond 12u into or out of a cloud', () => {
 });
 
 test('Operation board: shipyard, the next operation, hiring at Meridian Anchorage', () => {
-  const o = board('Operation.dc.html');
+  const o = board('operation.html');
   o.onSave(null);
   let sv = o.copy(); sv.credits = 2000; o.write(sv);
   o.buyHull('vigilant');
@@ -135,7 +135,7 @@ test('sector battles: built from the encounter, bounty paid, beaten fleet remove
 });
 
 test('Sector board: map, actions, encounters and the way into battle', () => {
-  const b = board('Sector.dc.html');
+  const b = board('sector.html');
   b.onSave(null); assert.equal(b.renderVals().inSector, false);
   const sv = engine().sectorInit(freshSave(), 'varn');
   sv.sector.fleets = [{ id: 'h', name: 'Hunters', at: 'kell', comp: ['carrion'], hunt: true }];

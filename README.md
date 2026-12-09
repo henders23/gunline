@@ -1,56 +1,92 @@
 # Gunline
 
-A 3D, top-down, online capital-ship battle game: simultaneous secret orders, free movement to plotted
-destinations, broadside arcs, directional shields, armour saves and critical hits — all on d6s you roll yourself.
+A 3D, top-down capital-ship battle game for the browser: simultaneous secret orders, free movement to plotted
+destinations, broadside arcs, directional shields, armour saves and critical hits, all on d6s you roll yourself.
 
-This first slice is a design mockup:
+- **Skirmish** (`battle.html`): a 2v2 squadron battle against the AI or hot-seat, with a three.js scene, a manual dice
+  tray, a firing preview and threat display while plotting, a guided first battle, turn replay, touch controls,
+  ramming, torpedoes, tractor beams, captain traits and boarding.
+- **Campaign** (`operation.html`, `sector.html`): three operations (Iron Tide, Black Meridian and Hollow Crown) with
+  mission maps, briefings, drydock refits and repairs, captains, a shipyard and a final score. A sector map is flown
+  between operations, with travel, supplies, roaming Reaver fleets, events and ports.
+- **Rules** (`rules.html`, and [`docs/rules.md`](docs/rules.md)): the core rules, v0.9.
 
-- **Ruleset** — [`docs/rules.md`](docs/rules.md)
-- **Playable 2v2 squadron battle mockup** — `design/Main.dc.html` (three.js scene, rules engine, AI opponent,
-  hot-seat mode, manual dice tray, projectile and explosion art, top-down ship inspector, priority targeting,
-  live firing preview and threat display while plotting, a guided first battle, turn replay, touch controls, ramming, torpedoes, tractor beams, captain traits, Risk-style boarding, arc value badges, sound and impact effects) and the rulebook page `design/Rules.dc.html`. `design/Operation.dc.html` is the campaign board (three operations, Iron Tide, Black Meridian and Hollow Crown: mission maps,
-  briefings, drydock refit and repair, captains, shipyard, final score) and `design/Sector.dc.html` the sector map flown
-  between operations (travel, supplies, roaming Reaver fleets, events, ports). Both boards share one campaign save (the canvas database, falling back to
-  browser storage): ready a mission on the Operation board, fight it on the battle board with your saved fleet, and the
-  debrief writes damage, losses, prizes, credits and renown back. These are the files of the Claude Design
-  canvas (Main and Operation are built from `src/`); `design/canvas.json` is its layout index.
-- **Ship models** — `assets/ships/*.glb`, two battleships and two cruisers from the asset pack reduced from ~70 MB
-  (1.9M triangles, 4K textures) to ~1.1 MB each (≈38k triangles, 1K WebP textures), plus `station.glb` (Lair Station,
-  Station Aurel) and `freighter.glb` (freighters, Mother Hydra) for the campaign missions (~5 MB each; these two would
-  not simplify further).
+## Play it locally
 
-- **Sound effects** — `assets/sfx/*.mp4`, 15 sounds from the supplied weapon sound pack, trimmed,
-  loudness-normalised and converted to mono AAC (the design canvas can't host MP3).
+The game is a static site in `public/`. It loads its models, sprites and sounds over HTTP, so serve the folder rather
+than opening the files directly:
 
-- **Projectile & explosion art** — `assets/fx/*.webp`, 13 sprites and 4 explosion sprite sheets built from
-  the supplied projectiles/explosions pack (frames packed into grids for animation).
+```bash
+npm start            # serves public/ at http://localhost:8080 (no dependencies)
+```
+
+Any static server works too, for example `python3 -m http.server -d public 8080`.
+
+## How the campaign works
+
+On the Operation board, pick a mission, press **Ready the fleet**, then **Launch**. The battle board loads your saved
+ships (damage, crew, refits, captains, veterancy) and the mission. The debrief writes losses, prizes, credits and
+renown back. After an operation, cross the sector map to the next one. The Hollow Crown ends the campaign.
+
+All three boards share one campaign save in the browser's local storage (`gunline.campaign.v1`), so the campaign stays
+on that device and browser. Clearing site data erases it.
 
 ## Source layout
 
-The canvas boards in `design/` are build outputs. Edit `src/` and run the build:
+The board pages in `public/` are build outputs. Edit `src/` and run the build:
 
 ```
 src/engine/     rules engine (plain classes, no rendering): core, preview, threats, ai, turn, combat, missions, hooks
 src/shared/     shared by the boards: operations (maps, forks, docks, score), sector (sector maps), store (campaign save), install (module merge)
-src/board/      battle, Operation and Sector boards: markup (.html) and rendering/UI (.js)
-tools/build.mjs inlines the modules into design/Main.dc.html, design/Operation.dc.html and design/Sector.dc.html
+src/board/      battle, Operation and Sector boards: markup (.html) and rendering/UI (.js); rules.html (static)
+src/site/       the title page (index.html)
+tools/build.mjs inlines the modules into public/battle.html, public/operation.html and public/sector.html,
+                and copies the title page and rules
 tests/          node:test suites (npm test)
+public/         the playable site: built pages, assets/ and vendor/
 ```
 
 ```bash
-npm run build      # rebuild design/*.dc.html from src/
-npm test           # rules, preview maths, odds, missions, Operation board logic
+npm run build      # rebuild public/*.html from src/
+npm test           # rules, preview maths, odds, missions, Operation and Sector board logic
 ```
+
+The board templates (`{{value}}` bindings, `<sc-if>`, `<sc-for>`) and the `DCLogic` base class come from the Claude
+Design canvas, where Gunline was first built. `public/vendor/dc-runtime.js` is that runtime, so the pages run on their
+own with no canvas host.
+
+## Assets
+
+- **Ship models**: `public/assets/ships/*.glb`. Two battleships and two cruisers from the asset pack, reduced from
+  ~70 MB (1.9M triangles, 4K textures) to ~1.1 MB each (≈38k triangles, 1K WebP textures), plus `station.glb` (Lair
+  Station, Station Aurel) and `freighter.glb` (freighters, Mother Hydra) for the campaign missions (~5 MB each; these
+  two would not simplify further).
+- **Sound effects**: `public/assets/sfx/*.mp4`. 15 sounds from the supplied weapon sound pack, trimmed,
+  loudness-normalised and converted to mono AAC.
+- **Projectile and explosion art**: `public/assets/fx/*.webp`. 13 sprites and 4 explosion sprite sheets built from the
+  supplied projectiles/explosions pack (frames packed into grids for animation).
+- **Libraries**: see [`public/vendor/README.md`](public/vendor/README.md).
 
 ## Tools
 
 ```bash
-tools/optimize-model.sh "<pack model>.glb" assets/ships/<name>.glb   # shrink a pack model
-node tools/split-model.mjs assets/ships/<name>.glb out/<name>          # mesh JSON + texture files (for hosts that reject .glb)
+npm start                                                              # local server for public/
+tools/optimize-model.sh "<pack model>.glb" public/assets/ships/<name>.glb  # shrink a pack model
+node tools/split-model.mjs public/assets/ships/<name>.glb out/<name>       # mesh JSON + texture files
 node tools/preview-check.js                                            # firing preview vs simulated volleys
 node tools/balance-sim.js                                              # 1,500 AI-vs-AI 2v2 battles through the rules engine
 node tools/campaign-sim.js                                             # every campaign mission AI-vs-AI, with save write-back
 ```
 
-`tools/split-model.mjs` and the optimizer need `@gltf-transform/core`, `@gltf-transform/extensions`
-and `@gltf-transform/cli` (4.1.x).
+`tools/split-model.mjs` and the optimizer need `@gltf-transform/core`, `@gltf-transform/extensions` and
+`@gltf-transform/cli` (4.1.x).
+
+## Deploying
+
+`public/` is the whole site. The built pages are committed, so deploying needs no build step. `vercel.json` points
+Vercel at `public/`; for GitHub Pages or any other static host, publish `public/`.
+
+## History
+
+Gunline began in the `henders23/spacewar` repo as a Claude Design canvas mockup (boards in `design/*.dc.html`, assets
+behind the canvas's `/_blob/` URLs). This repo carries that history and turns it into a standalone site.

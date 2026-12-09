@@ -15,7 +15,7 @@ test('clear course undoes a plot; the turn is logged for replay', () => {
 });
 
 test('battle board: the How to play steps advance when the player does each thing', () => {
-  const b = board('Main.dc.html');
+  const b = board('battle.html');
   b.tutStart();
   let v = b.renderVals();
   assert.equal(v.tut.show, true); assert.equal(v.tut.title, 'Welcome to Gunline'); assert.equal(v.tut.manual, true);

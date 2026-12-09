@@ -8,14 +8,14 @@ class GLCore {
       IDS: ['resolute', 'vigilant', 'maw', 'carrion'],
       FACINGS: ['fore', 'port', 'stbd', 'aft'],
       ART: {
-        p_shell_he: '/_blob/7ba92a28b77f268534636b20cef6f862', p_shell_ap: '/_blob/6f6122af88bd896abe07d948b3977170',
-        p_tracer_blue: '/_blob/2b59fa42d2edbee181f6a52e22c46739', p_plasma_red: '/_blob/a80f2714e66680f3a3ba7bc4619b7bbc',
-        p_lance_cyan: '/_blob/d45e21c01f5d9fbb30540b193adbcf37', p_lance_violet: '/_blob/d81654b54e89fa15a534ee89f2476abe',
-        p_boarding_torpedo: '/_blob/2ab41de6a3f32276f04722ca3be06867',
-        m_cannon: '/_blob/7a6fb3c79aa3630d1ec067e020c06372', m_rail: '/_blob/5242bd328f512742de9d199c5ae64ac1', m_laser: '/_blob/14dc320e1114e1e257b3df4e396124e7',
-        s_hit_cyan: '/_blob/73019e492566ed010ea32a272b09274b', s_hit_purple: '/_blob/43b399904d46bcb5419a17a6a7a01851', i_sparks_gold: '/_blob/9ce9125ee7637bd37181b6a62e10f713',
-        x_small_orange: '/_blob/7b16720d98bfdf25905f7a3c64027b77', x_breach_red: '/_blob/9cca5611880a5440bc664f988ae734f8',
-        x_capital_orange: '/_blob/76c9d2d750292cfa93d29cb2eae24fc3', x_reactor_violet: '/_blob/e088983b7a44693ca887c729c43e76bb'
+        p_shell_he: 'assets/fx/p_shell_he.webp', p_shell_ap: 'assets/fx/p_shell_ap.webp',
+        p_tracer_blue: 'assets/fx/p_tracer_blue.webp', p_plasma_red: 'assets/fx/p_plasma_red.webp',
+        p_lance_cyan: 'assets/fx/p_lance_cyan.webp', p_lance_violet: 'assets/fx/p_lance_violet.webp',
+        p_boarding_torpedo: 'assets/fx/p_boarding_torpedo.webp',
+        m_cannon: 'assets/fx/m_cannon.webp', m_rail: 'assets/fx/m_rail.webp', m_laser: 'assets/fx/m_laser.webp',
+        s_hit_cyan: 'assets/fx/s_hit_cyan.webp', s_hit_purple: 'assets/fx/s_hit_purple.webp', i_sparks_gold: 'assets/fx/i_sparks_gold.webp',
+        x_small_orange: 'assets/fx/x_small_orange.webp', x_breach_red: 'assets/fx/x_breach_red.webp',
+        x_capital_orange: 'assets/fx/x_capital_orange.webp', x_reactor_violet: 'assets/fx/x_reactor_violet.webp'
       },
       // Captains and their traits. A ship's captain is part of its roster entry (campaign save or skirmish line-up).
       TRAITS: {
@@ -34,14 +34,14 @@ class GLCore {
       TORP: { speed: 20, turn: 60, life: 3, range: 40, reach: 1.5, reachK: 0.35, dice: 2, plus: 0 },
       SHEETS: { x_small_orange: [4, 4, 16], x_breach_red: [4, 4, 16], x_capital_orange: [5, 4, 20], x_reactor_violet: [5, 4, 20] },
       SFX: {
-        cannon_heavy: '/_blob/e5c3a8b827ea958ba638bc5e22722f6d', cannon_boom: '/_blob/16c5ec15006567069beea64c4179d022',
-        laser_cannon: '/_blob/e78f9ec3eaf751da8a32675dae687819', laser_beam: '/_blob/316165810d97127243f5e71e03335ebb',
-        grav_lance: '/_blob/c109ffca6dccef2900828c30e4e523c6', blaster_c: '/_blob/2219e8336481c7ff49d9c0d50f1ffaee',
-        blaster_r: '/_blob/a312b1f4d57b8045fdb5cf38e4d35222', shield_zap: '/_blob/f1d7b43342da644ea6d8053f10f2e3a5',
-        hit_small: '/_blob/46543e7230a2b6ce45992dcc511c31f3', hit_big: '/_blob/5efa14eef798feeeaa6810d3afabc8c9',
-        explode_big: '/_blob/7e98b0566a0fafeb3ba22d4a7089c9f1', explode_med: '/_blob/16e49da1a0c68560f249805f2d1cf030',
-        collision: '/_blob/6989f040f64c21ea04984b61f7147831', engine: '/_blob/31e9b0f9bd0ed0f53a36311d765f6a44',
-        vo_sighted: '/_blob/48e58fc53c259a7f8d36c75fae7a9fe9'
+        cannon_heavy: 'assets/sfx/cannon_heavy.mp4', cannon_boom: 'assets/sfx/cannon_boom.mp4',
+        laser_cannon: 'assets/sfx/laser_cannon.mp4', laser_beam: 'assets/sfx/laser_beam.mp4',
+        grav_lance: 'assets/sfx/grav_lance.mp4', blaster_c: 'assets/sfx/blaster_c.mp4',
+        blaster_r: 'assets/sfx/blaster_r.mp4', shield_zap: 'assets/sfx/shield_zap.mp4',
+        hit_small: 'assets/sfx/hit_small.mp4', hit_big: 'assets/sfx/hit_big.mp4',
+        explode_big: 'assets/sfx/explode_big.mp4', explode_med: 'assets/sfx/explode_med.mp4',
+        collision: 'assets/sfx/collision.mp4', engine: 'assets/sfx/engine.mp4',
+        vo_sighted: 'assets/sfx/vo_sighted.mp4'
       },
       SIDES: {
         concord: { name: 'Concord Navy', short: 'Concord', color: '#5aa9ff', hex: 0x5aa9ff, glow: 0x6fb6ff, bolt: 0x7cc0ff, lanceBolt: 0xbfe4ff, fill: 'rgba(90,169,255,0.2)', tagFg: '#d6e9ff' },
@@ -68,7 +68,7 @@ class GLCore {
             { id: 'lance', name: 'Prow lance', dice: 2, range: 30, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Dorsal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/1fca825c5afff9c46079621b608990d1', base: '/_blob/f3ccc5c71b8e6ac2ef74b6f4d0ed9ca5', normal: '/_blob/753f29aba03865a232ca1701e429a756', rm: '/_blob/64f67c2fe01d74c018b3a4def2eec0b5' }
+          assets: { mesh: 'assets/ships/resolute.glb' }
         },
         maw: {
           id: 'maw', side: 'reaver', len: 8, beam: 1.5, name: 'Maw of Ruin', cls: 'Ravager-class battleship · Reaver Clans', color: '#ff6a3d', hex: 0xff6a3d,
@@ -80,7 +80,7 @@ class GLCore {
             { id: 'maw', name: 'Graviton maw', dice: 4, range: 18, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Spinal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/c644ca5c0c860be99b90b776783c832d', base: '/_blob/a3fec9d6b439e84422b2180316fbad33', normal: '/_blob/1631962b096ed9a4432e4b3c0abb9c29', rm: '/_blob/7dfc69f5529eb78e929aebbda296f429' }
+          assets: { mesh: 'assets/ships/maw.glb' }
         },
         vigilant: {
           id: 'vigilant', side: 'concord', len: 6.5, beam: 1.5, name: 'CNS Vigilant', cls: 'Valiant-class cruiser · Concord Navy', color: '#5aa9ff', hex: 0x5aa9ff,
@@ -92,7 +92,7 @@ class GLCore {
             { id: 'lance', name: 'Prow lance', dice: 1, range: 24, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Dorsal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/d4c9666d5b83c6c508d29f5c0c02e3ec', base: '/_blob/5c74e1d416531236a0cc3609c03fca6d', normal: '/_blob/a117c03feb593c44dc82b2ff023a0c1f', rm: '/_blob/ad70c2ec8e00d2f335da847ebef1a3fc' }
+          assets: { mesh: 'assets/ships/vigilant.glb' }
         },
         carrion: {
           id: 'carrion', side: 'reaver', len: 6.5, beam: 1, name: 'Carrion Wing', cls: 'Harrow-class raider · Reaver Clans', color: '#ff6a3d', hex: 0xff6a3d,
@@ -104,29 +104,29 @@ class GLCore {
             { id: 'talons', name: 'Talon lances', dice: 3, range: 18, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Spinal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
+          assets: { mesh: 'assets/ships/carrion.glb' }
         },
         freighter: {
           id: 'freighter', side: 'concord', len: 7, beam: 1.4, rotY: Math.PI / 2, npc: true, pd: true, name: 'Ore Freighter', cls: 'Ore freighter · Varn Combine', color: '#8fb8e0', hex: 0x8fb8e0,
           speed: 12, turn: 20, hull: 6, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
-          assets: { mesh: '/_blob/1fa5df8ce84bed95fe23325f44b2e362', base: '/_blob/8a75273136ecf5340fa3ecc45893fee2', normal: '/_blob/ea0895e5f8c135c123ef5f566b01aee0', rm: '/_blob/073ae7a48cbe57b4123eef44d69b73fb' }
+          assets: { mesh: 'assets/ships/freighter.glb' }
         },
         hydra: {
           id: 'hydra', side: 'reaver', len: 11, beam: 1.7, rotY: Math.PI / 2, static: true, name: 'Mother Hydra', cls: 'Hydra-class tender · Reaver Clans', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 14, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 4, crew: 5, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
-          assets: { mesh: '/_blob/1fa5df8ce84bed95fe23325f44b2e362', base: '/_blob/8a75273136ecf5340fa3ecc45893fee2', normal: '/_blob/ea0895e5f8c135c123ef5f566b01aee0', rm: '/_blob/073ae7a48cbe57b4123eef44d69b73fb' }
+          assets: { mesh: 'assets/ships/freighter.glb' }
         },
         lair: {
           id: 'lair', side: 'reaver', len: 13, beam: 1, static: true, name: 'Lair Station', cls: 'Reaver station', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 20, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 4, crew: 10, ram: false, start: { x: 0, y: 0, h: Math.PI },
           weapons: [{ id: 'turret', name: 'Station turrets', dice: 4, range: 20, arcs: ['fore', 'port', 'stbd', 'aft'] }],
-          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+          assets: { mesh: 'assets/ships/station.glb' }
         },
         aurel: {
           id: 'aurel', side: 'concord', len: 13, beam: 1, static: true, pd: true, name: 'Station Aurel', cls: 'Concord orbital station', color: '#5aa9ff', hex: 0x5aa9ff,
           speed: 0, turn: 0, hull: 24, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 3, crew: 12, ram: false, start: { x: 0, y: 0, h: 0 },
           weapons: [{ id: 'turret', name: 'Station batteries', dice: 6, range: 24, arcs: ['fore', 'port', 'stbd', 'aft'] }],
-          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+          assets: { mesh: 'assets/ships/station.glb' }
         },
         // Operation Black Meridian. Lancers and the dreadnought reuse the Reaver models, re-tinted and re-scaled.
         lancer: {
@@ -136,7 +136,7 @@ class GLCore {
             { id: 'maw', name: 'Talon lance', dice: 2, range: 18, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Point turrets', dice: 2, range: 15, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
+          assets: { mesh: 'assets/ships/carrion.glb' }
         },
         dreadnought: {
           id: 'dreadnought', side: 'reaver', len: 11, beam: 1.7, tint: 0xffb79a, name: 'Gravemind', cls: 'Gravemind-class dreadnought · Reaver Clans', color: '#ff6a3d', hex: 0xff6a3d,
@@ -147,12 +147,12 @@ class GLCore {
             { id: 'maw', name: 'Graviton maw', dice: 4, range: 20, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Spinal turrets', dice: 3, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/c644ca5c0c860be99b90b776783c832d', base: '/_blob/a3fec9d6b439e84422b2180316fbad33', normal: '/_blob/1631962b096ed9a4432e4b3c0abb9c29', rm: '/_blob/7dfc69f5529eb78e929aebbda296f429' }
+          assets: { mesh: 'assets/ships/maw.glb' }
         },
         depot: {
           id: 'depot', side: 'reaver', len: 7, beam: 1, static: true, tint: 0xffa77a, name: 'Fuel depot', cls: 'Reaver fuel depot', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 6, shields: { fore: 1, port: 1, stbd: 1, aft: 1 }, armour: 5, crew: 2, ram: false, start: { x: 0, y: 0, h: Math.PI }, weapons: [],
-          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+          assets: { mesh: 'assets/ships/station.glb' }
         },
         // Operation Hollow Crown and the Meridian Reach.
         scourge: {
@@ -164,19 +164,19 @@ class GLCore {
             { id: 'maw', name: 'Talon lances', dice: 2, range: 18, arcs: ['fore'], lance: true },
             { id: 'turret', name: 'Spinal turrets', dice: 2, range: 18, arcs: ['fore', 'port', 'stbd', 'aft'] }
           ],
-          assets: { mesh: '/_blob/08d8e56b994af5349f1a7e5a0b1eac58', base: '/_blob/b638cc5f369cb5d16c19d54534bc5104', normal: '/_blob/8da63acb2cebf790c7f9a82c6a3193d7', rm: '/_blob/efbe2e8fcaf666606aeb8ccd26999727' }
+          assets: { mesh: 'assets/ships/carrion.glb' }
         },
         platform: {
           id: 'platform', side: 'reaver', len: 8, beam: 1, static: true, tint: 0xffb39a, name: 'Defence platform', cls: 'Reaver defence platform', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 10, shields: { fore: 2, port: 2, stbd: 2, aft: 2 }, armour: 4, crew: 4, ram: false, start: { x: 0, y: 0, h: Math.PI },
           weapons: [{ id: 'turret', name: 'Platform batteries', dice: 5, range: 24, arcs: ['fore', 'port', 'stbd', 'aft'] }],
-          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+          assets: { mesh: 'assets/ships/station.glb' }
         },
         crown: {
           id: 'crown', side: 'reaver', len: 16, beam: 1, static: true, tint: 0xff8f70, name: 'The Hollow Crown', cls: 'Reaver fortress', color: '#ff6a3d', hex: 0xff6a3d,
           speed: 0, turn: 0, hull: 30, shields: { fore: 3, port: 3, stbd: 3, aft: 3 }, armour: 4, crew: 14, ram: false, tractor: 10, start: { x: 0, y: 0, h: Math.PI },
           weapons: [{ id: 'turret', name: 'Crown batteries', dice: 5, range: 26, arcs: ['fore', 'port', 'stbd', 'aft'] }],
-          assets: { mesh: '/_blob/61f3bdf41de0d7f850ce3abbd0dad3e6', base: '/_blob/a05d33ec5191a3900bc29dadafcfcaa0', normal: '/_blob/0e8fd72339192966f2e9ebc06726b678', rm: '/_blob/7241d03f459c65ef36df002f044de3ad' }
+          assets: { mesh: 'assets/ships/station.glb' }
         }
       }
     };

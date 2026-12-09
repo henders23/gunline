@@ -1,9 +1,9 @@
 // Plays every Operation Iron Tide mission AI-vs-AI through the battle board's engine and checks the save write-back.
 // The Concord AI only fights (it ignores objectives), so escort/raid/breakthrough wins are rare here: this checks
 // that missions start, end and score cleanly, not how winnable they are for a player.
-// Usage: node tools/campaign-sim.js [path/to/Main.dc.html] [games per mission]
+// Usage: node tools/campaign-sim.js [path/to/battle.html] [games per mission]
 const fs=require('fs');
-const src=fs.readFileSync(process.argv[2] || __dirname + '/../design/Main.dc.html','utf8');
+const src=fs.readFileSync(process.argv[2] || __dirname + '/../public/battle.html','utf8');
 const m=src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
 global.performance={now:()=>Date.now()};
 class DCLogic{constructor(p){this.props=p||{}} setState(s){this.state={...this.state,...s}}}

@@ -1,6 +1,6 @@
 // Checks the Risk-style boarding odds against the classic Risk exchange probabilities, then counts
-// rams, boarding actions and captures across AI-vs-AI battles.  Usage: node tools/boarding-check.js [design/Main.dc.html] [battles]
-const fs=require('fs');const src=fs.readFileSync(process.argv[2]||__dirname+"/../design/Main.dc.html","utf8");const m=src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
+// rams, boarding actions and captures across AI-vs-AI battles.  Usage: node tools/boarding-check.js [public/battle.html] [battles]
+const fs=require('fs');const src=fs.readFileSync(process.argv[2]||__dirname+"/../public/battle.html","utf8");const m=src.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
 global.performance={now:()=>Date.now()};class DCLogic{constructor(p){this.props=p||{}} setState(){}}
 const C=new Function("DCLogic",m[1]+"\nreturn Component;")(DCLogic);const c=new C({});c.autoAll=true;
 // Classic Risk single-exchange odds: 3v2 attacker wins both = 2890/7776 = 0.372; defender wins both = 2275/7776 = 0.293

@@ -402,14 +402,11 @@ class Component extends DCLogic {
     this.modelP = this.modelP || {};
     if (this.modelP[cls]) return this.modelP[cls];
     const T = this.three.T, def = this.D.CLASSES[cls], a = def.assets;
-    const tl = new T.TextureLoader();
-    const tex = (u) => new Promise((ok) => tl.load(u, ok, undefined, () => ok(null)));
-    const p = fetch(a.mesh).then((r) => r.json()).then((j) => {
-      const bin = atob(j.glb), buf = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-      return Promise.all([new Promise((ok, bad) => new T.GLTFLoader().parse(buf.buffer, '', ok, bad)), tex(a.base), tex(a.normal), tex(a.rm)]);
-    }).then((res) => {
-      const gltf = res[0], base = res[1], normal = res[2], rm = res[3];
+    // Each .glb carries its own base colour, normal and metallic-roughness textures; take them from its material.
+    const p = new Promise((ok, bad) => new T.GLTFLoader().load(a.mesh, ok, undefined, bad)).then((gltf) => {
+      let src = null;
+      gltf.scene.traverse((o) => { if (!src && o.isMesh) src = o.material; });
+      const base = src && src.map, normal = src && src.normalMap, rm = src && (src.roughnessMap || src.metalnessMap);
       [base, normal, rm].forEach((t) => { if (t) { t.flipY = false; t.anisotropy = 4; } });
       if (base) base.encoding = T.sRGBEncoding;
       const mat = new T.MeshStandardMaterial({ map: base, normalMap: normal, roughnessMap: rm, metalnessMap: rm, metalness: rm ? 0.45 : 0.4, roughness: rm ? 1 : 0.55, color: base ? (def.tint || 0xffffff) : 0x8a94a6 });

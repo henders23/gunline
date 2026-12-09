@@ -10,7 +10,7 @@ class DCLogic { constructor(p) { this.props = p || {}; this.state = {}; } setSta
 
 // A game with every rule but no rendering: dice roll automatically, presentation hooks are no-ops.
 export function engine(props) {
-  const mods = BOARDS['Main.dc.html'].modules.filter(([f]) => fs.existsSync(path.join(root, f)));
+  const mods = BOARDS['battle.html'].modules.filter(([f]) => fs.existsSync(path.join(root, f)));
   const code = [fs.readFileSync(path.join(root, 'src/shared/install.js'), 'utf8')].concat(mods.map(([f]) => fs.readFileSync(path.join(root, f), 'utf8')))
     .concat(['class Headless extends DCLogic { constructor(p) { super(p); this.initEngine(); this.autoAll = true; this.newGame(true); } }',
       'glInstall(Headless.prototype, [' + mods.map(([, c]) => c).join(', ') + ']);', 'return Headless;']).join('\n');

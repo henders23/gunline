@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gunline — Core Rules</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#070a12}
+a{color:#5aa9ff}a:hover{color:#8cc4ff}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #1c2638;vertical-align:top}
+th{font-size:12px;letter-spacing:0.06em;color:#93a3bf;font-weight:600}
+</style>
+</helmet>
+<div style="width: 100%; background: #070a12; color: #d8e1f0; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.6">
+<nav aria-label="Gunline" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 10px 24px; border-bottom: 1px solid #1c2638; background: #0a0f1a; font-size: 13px"><a href="index.html" style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 0.12em; color: #eef3fb; text-decoration: none">GUNLINE</a><a href="battle.html">Skirmish</a><a href="operation.html">Campaign</a><a href="sector.html">Sector map</a><a href="rules.html">Rules</a></nav>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid #1c2638">
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #ffc94d">CORE RULES · DRAFT v0.9</span>
+    <h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: 0.06em; color: #eef3fb">GUNLINE</h1>
+    <p style="margin: 0; max-width: 720px; font-size: 18px; color: #c5d1e6">A game of capital ships slugging it out in open space. Both admirals write orders in secret, every ship moves at the same moment, and then every gun fires at the same moment. Fistfuls of d6 decide who is still flying.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+      <span style="font-size: 13px; padding: 4px 12px; border: 1px solid #26324a; border-radius: 999px; color: #c5d1e6">2 players or vs AI</span>
+      <span style="font-size: 13px; padding: 4px 12px; border: 1px solid #26324a; border-radius: 999px; color: #c5d1e6">Squadrons of 2+ ships</span>
+      <span style="font-size: 13px; padding: 4px 12px; border: 1px solid #26324a; border-radius: 999px; color: #c5d1e6">d6 only</span>
+      <span style="font-size: 13px; padding: 4px 12px; border: 1px solid #26324a; border-radius: 999px; color: #c5d1e6">Free movement, no squares</span>
+      <span style="font-size: 13px; padding: 4px 12px; border: 1px solid #26324a; border-radius: 999px; color: #c5d1e6">20–40 min per duel</span>
+    </div>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">1 · The turn</h2>
+    <p style="margin: 0; max-width: 760px; color: #c5d1e6">Every turn has four phases. Nobody goes first: both sides commit, then the game resolves everything together. Distances are in units (u). The battle zone is 160u × 110u, and a battleship is about 7u long.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa9ff">PHASE 1</span>
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 20px; color: #eef3fb">Orders</h3>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">In secret, each player places a destination marker for every ship in their squadron, may give each one special order, and may nominate a priority target for each. A squadron's orders are sealed together once committed.</p>
+      </div>
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa9ff">PHASE 2</span>
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 20px; color: #eef3fb">Movement</h3>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">Orders are revealed and all ships move at once, each sweeping a smooth curve to its marker. Then check for collisions and ships leaving the zone.</p>
+      </div>
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa9ff">PHASE 3</span>
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 20px; color: #eef3fb">Gunnery</h3>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">Every weapon that bears fires. Each player rolls their own dice. Damage is applied only after all ships have fired, so a ship that is destroyed this phase still gets its final broadside off.</p>
+      </div>
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa9ff">PHASE 4</span>
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 20px; color: #eef3fb">End phase</h3>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">Fires burn, damage control crews try to repair criticals, and destroyed ships are removed. Check for victory.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">2 · Orders &amp; movement</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: #c5d1e6">
+        <p style="margin: 0">Every ship has a <strong style="color: #eef3fb">Speed</strong> and a <strong style="color: #eef3fb">Turn</strong> value. Its marker must sit inside its <strong style="color: #eef3fb">manoeuvre zone</strong>:</p>
+        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+          <li>between <strong style="color: #eef3fb">half Speed and full Speed</strong> away, measured straight from the ship's centre (capital ships cannot stop), and</li>
+          <li>no more than <strong style="color: #eef3fb">Turn degrees</strong> either side of the bow.</li>
+        </ul>
+        <p style="margin: 0">The ship sweeps a constant curve that starts along its current heading and ends on the marker. It finishes pointing along that curve, so <strong style="color: #eef3fb">its heading changes by twice the marker's bearing</strong>. A marker 30° off the bow means a 60° turn. That is the trade-off: hard turns spend distance and leave you predictable.</p>
+        <p style="margin: 0">Ships pass over and under each other, so paths never block. Only the end positions matter for collisions.</p>
+      </div>
+      <figure style="flex: 1 1 420px; min-width: 0; margin: 0; padding: 16px; background: #0a0f1a; border: 1px solid #1c2638; border-radius: 10px">
+        <svg viewBox="0 0 460 320" width="100%" role="img" aria-label="Diagram: a ship's manoeuvre zone is a wedge from half to full speed, 45 degrees each side of the bow. A marker 30 degrees off the bow produces a curved path ending with the ship turned 60 degrees.">
+          <path d="M147.9,227.9 L215.8,295.8 A192,192 0 0 0 215.8,24.2 L147.9,92.1 A96,96 0 0 1 147.9,227.9 Z" fill="rgba(90,169,255,0.16)" stroke="#5aa9ff" stroke-width="1.5"></path>
+          <line x1="80" y1="160" x2="300" y2="160" stroke="#33425f" stroke-dasharray="4 4"></line>
+          <path d="M80,160 A160,160 0 0 0 218.6,80" fill="none" stroke="#eef3fb" stroke-width="2"></path>
+          <line x1="80" y1="160" x2="218.6" y2="80" stroke="#93a3bf" stroke-dasharray="3 4"></line>
+          <polygon points="-14,-7 14,0 -14,7" transform="translate(80 160)" fill="#5aa9ff"></polygon>
+          <polygon points="-14,-7 14,0 -14,7" transform="translate(218.6 80) rotate(-60)" fill="rgba(90,169,255,0.35)" stroke="#5aa9ff"></polygon>
+          <circle cx="218.6" cy="80" r="10" fill="none" stroke="#ffc94d" stroke-width="2"></circle>
+          <text x="236" y="74" fill="#ffc94d" font-family="Inter, sans-serif" font-size="13">marker</text>
+          <text x="236" y="90" fill="#c5d1e6" font-family="Inter, sans-serif" font-size="12">ends facing +60°</text>
+          <text x="110" y="153" fill="#93a3bf" font-family="Inter, sans-serif" font-size="12">30°</text>
+          <text x="262" y="300" fill="#5aa9ff" font-family="Inter, sans-serif" font-size="12">full Speed</text>
+          <text x="150" y="252" fill="#5aa9ff" font-family="Inter, sans-serif" font-size="12">½ Speed</text>
+          <text x="232" y="20" fill="#5aa9ff" font-family="Inter, sans-serif" font-size="12">Turn limit 45°</text>
+          <text x="40" y="190" fill="#eef3fb" font-family="Inter, sans-serif" font-size="12">ship</text>
+        </svg>
+        <figcaption style="margin-top: 8px; font-size: 13px; color: #93a3bf">Resolute (Speed 12, Turn 45°) plotting a marker 10u away, 30° to port.</figcaption>
+      </figure>
+    </div>
+
+    <h3 style="margin: 12px 0 0; font-family: 'Chakra Petch', sans-serif; font-size: 20px; color: #eef3fb">Special orders (one per ship per turn)</h3>
+    <div style="overflow-x: auto; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+      <table>
+        <thead><tr><th>ORDER</th><th>MANOEUVRE</th><th>GUNNERY / DEFENCE</th><th>USE IT TO…</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight: 600; color: #eef3fb">Steady</td><td>Normal zone</td><td>—</td><td>Keep options open</td></tr>
+          <tr><td style="font-weight: 600; color: #eef3fb">All Ahead Full</td><td>Move between full Speed and 1.5× Speed · Turn halved</td><td>This ship is −1 to hit</td><td>Close the range or run for it</td></tr>
+          <tr><td style="font-weight: 600; color: #eef3fb">Come About</td><td>Turn +30° · max move ½ Speed · min move 2u</td><td>—</td><td>Swing a fresh broadside onto the enemy</td></tr>
+          <tr><td style="font-weight: 600; color: #eef3fb">Lock On</td><td>Turn halved</td><td>+1 to hit</td><td>Hold a steady firing line</td></tr>
+          <tr><td style="font-weight: 600; color: #eef3fb">Ram</td><td>Move between full Speed and 1.5× Speed · Turn halved</td><td>This ship is −1 to hit · rams an enemy that ends within reach in its fore arc</td><td>Finish off a wounded ship, or punch through a shield wall</td></tr>
+          <tr><td style="font-weight: 600; color: #eef3fb">Brace for Impact</td><td>Normal zone</td><td>Armour saves +1 · every weapon rolls half dice (round up)</td><td>Survive a turn you can't avoid</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">3 · Firing arcs &amp; gunnery</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <figure style="flex: 1 1 320px; min-width: 0; margin: 0; padding: 16px; background: #0a0f1a; border: 1px solid #1c2638; border-radius: 10px">
+        <svg viewBox="0 0 320 300" width="100%" role="img" aria-label="Diagram: four 90 degree firing arcs around a ship — fore, port, starboard and aft — with range rings at 12 and 24 units.">
+          <path d="M160,150 L75.1,65.1 A120,120 0 0 1 244.9,65.1 Z" fill="rgba(255,201,77,0.16)" stroke="#ffc94d" stroke-width="1.2"></path>
+          <path d="M160,150 L244.9,65.1 A120,120 0 0 1 244.9,234.9 Z" fill="rgba(90,169,255,0.18)" stroke="#5aa9ff" stroke-width="1.2"></path>
+          <path d="M160,150 L244.9,234.9 A120,120 0 0 1 75.1,234.9 Z" fill="rgba(147,163,191,0.08)" stroke="#33425f" stroke-width="1.2"></path>
+          <path d="M160,150 L75.1,234.9 A120,120 0 0 1 75.1,65.1 Z" fill="rgba(90,169,255,0.18)" stroke="#5aa9ff" stroke-width="1.2"></path>
+          <circle cx="160" cy="150" r="48" fill="none" stroke="#eef3fb" stroke-opacity="0.35" stroke-dasharray="3 4"></circle>
+          <circle cx="160" cy="150" r="96" fill="none" stroke="#eef3fb" stroke-opacity="0.22" stroke-dasharray="3 4"></circle>
+          <polygon points="-7,14 0,-16 7,14" transform="translate(160 150)" fill="#eef3fb"></polygon>
+          <text x="160" y="48" text-anchor="middle" fill="#ffc94d" font-family="Inter, sans-serif" font-size="13" font-weight="600">FORE</text>
+          <text x="40" y="154" text-anchor="middle" fill="#8cc4ff" font-family="Inter, sans-serif" font-size="13" font-weight="600">PORT</text>
+          <text x="280" y="154" text-anchor="middle" fill="#8cc4ff" font-family="Inter, sans-serif" font-size="13" font-weight="600">STBD</text>
+          <text x="160" y="262" text-anchor="middle" fill="#93a3bf" font-family="Inter, sans-serif" font-size="13" font-weight="600">AFT</text>
+          <text x="168" y="108" fill="#c5d1e6" font-family="JetBrains Mono, monospace" font-size="10">12u</text>
+          <text x="168" y="60" fill="#c5d1e6" font-family="JetBrains Mono, monospace" font-size="10">24u</text>
+        </svg>
+        <figcaption style="margin-top: 8px; font-size: 13px; color: #93a3bf">Four 90° arcs measured from the ship's centre. Broadsides cover port and starboard; lances fire fore.</figcaption>
+      </figure>
+      <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: #c5d1e6">
+        <p style="margin: 0"><strong style="color: #eef3fb">Players roll their own dice:</strong> the firer rolls to hit and on the critical table, and the defender rolls armour saves. In the end phase each player rolls damage control for their own ship.</p>
+        <p style="margin: 0"><strong style="color: #eef3fb">Targeting:</strong> a ship may nominate a <strong style="color: #eef3fb">priority target</strong> in its orders. Every weapon that can bear on that target (in arc and in range) fires at it. Any weapon that can't fires at the <strong style="color: #eef3fb">closest enemy ship</strong> it can bear on, so no battery is wasted. With no priority target, every weapon takes the closest enemy it can reach.</p>
+        <p style="margin: 0">Find which of the firer's arcs the target's centre sits in, and measure the range between centres. Every weapon covering that arc and in range rolls its <strong style="color: #eef3fb">dice</strong>. Each die that meets the to-hit number scores a hit.</p>
+        <div style="overflow-x: auto; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+          <table>
+            <thead><tr><th>RANGE</th><th>TO HIT</th></tr></thead>
+            <tbody>
+              <tr><td>Close · up to 12u</td><td style="font-family: 'JetBrains Mono', monospace; color: #eef3fb">3+</td></tr>
+              <tr><td>Medium · 12–24u</td><td style="font-family: 'JetBrains Mono', monospace; color: #eef3fb">4+</td></tr>
+              <tr><td>Long · over 24u (up to weapon range)</td><td style="font-family: 'JetBrains Mono', monospace; color: #eef3fb">5+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+          <li><strong style="color: #eef3fb">Narrow profile, −1 to hit:</strong> the firer is in the target's fore or aft arc, so the target is end-on.</li>
+          <li><strong style="color: #eef3fb">All Ahead Full, −1</strong> · <strong style="color: #eef3fb">Lock On, +1</strong> · <strong style="color: #eef3fb">Bridge Hit, −1</strong></li>
+          <li>A natural <strong style="color: #eef3fb">6 always hits</strong> and a natural <strong style="color: #eef3fb">1 always misses</strong>. To-hit numbers never go below 2+ or above 6+.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">4 · Shields, armour &amp; damage</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Shields by facing</h3>
+        <p style="margin: 0; font-size: 14px">Each ship has four shield values: fore, port, starboard and aft. Use the facing the shots come in on, which is whichever of the target's arcs the firer sits in. That shield cancels that many hits outright, and it is shared by every attack on that facing this turn, so focused fire overloads it. The defender removes ordinary hits first and 6s last, so lucky shots tend to punch through. Swing your strong side toward the enemy.</p>
+      </div>
+      <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Armour saves</h3>
+        <p style="margin: 0; font-size: 14px">Roll a d6 for every hit that gets past the shields. Meeting the Armour value saves it (a 1 always fails). Every failed save is 1 point of hull damage.</p>
+      </div>
+      <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Lances</h3>
+        <p style="margin: 0; font-size: 14px">Lance hits ignore shields completely, and each failed save does 2 damage. They are short-ranged and only fire through the bow.</p>
+      </div>
+      <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Crippled</h3>
+        <p style="margin: 0; font-size: 14px">At half Hull or less a ship is crippled: each broadside rolls half its dice (round up). At 0 Hull the ship is destroyed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">5 · Critical hits</h2>
+    <p style="margin: 0; max-width: 760px; color: #c5d1e6">Any to-hit roll of a <strong style="color: #ffc94d">natural 6</strong> that ends up causing damage (it got past both shields and armour) also triggers a critical. Roll a d6 on the table. Criticals stack, and they take effect after gunnery.</p>
+    <div style="overflow-x: auto; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+      <table>
+        <thead><tr><th style="width: 60px">D6</th><th>CRITICAL</th><th>EFFECT</th><th>REPAIR</th></tr></thead>
+        <tbody>
+          <tr><td style="font-family: 'JetBrains Mono', monospace; color: #ffc94d; font-weight: 700">1</td><td style="font-weight: 600; color: #eef3fb">Hull Breach</td><td>+1 damage immediately</td><td>Permanent</td></tr>
+          <tr><td style="font-family: 'JetBrains Mono', monospace; color: #ffc94d; font-weight: 700">2</td><td style="font-weight: 600; color: #eef3fb">Fire!</td><td>1 damage at every End phase until put out</td><td>4+</td></tr>
+          <tr><td style="font-family: 'JetBrains Mono', monospace; color: #ffc94d; font-weight: 700">3</td><td style="font-weight: 600; color: #eef3fb">Engines Hit</td><td>Speed −4u (minimum 4u)</td><td>5+</td></tr>
+          <tr><td style="font-family: 'JetBrains Mono', monospace; color: #ffc94d; font-weight: 700">4</td><td style="font-weight: 600; color: #eef3fb">Steering Jammed</td><td>Turn −15° (minimum 15°)</td><td>5+</td></tr>
+          <tr><td style="font-family: 'JetBrains Mono', monospace; color: #ffc94d; font-weight: 700">5</td><td style="font-weight: 600; color: #eef3fb">Gun Deck Hit</td><td>Roll a d6: 1–3 port, 4–6 starboard. That broadside rolls half dice.</td><td>5+</td></tr>
+          <tr><td style="font-family: 'JetBrains Mono', monospace; color: #ffc94d; font-weight: 700">6</td><td style="font-weight: 600; color: #eef3fb">Bridge Hit</td><td>No special orders · −1 to hit</td><td>5+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin: 0; max-width: 760px; color: #c5d1e6"><strong style="color: #ffc94d">Structural failure:</strong> the first time a ship's hull falls to <strong style="color: #eef3fb">two-thirds</strong> of its starting value, and again at <strong style="color: #eef3fb">one-third</strong> (rounded down), it immediately suffers an extra critical. The damaged ship's own player rolls it. Big volleys now land as big moments. For example, Resolute (Hull 14) fails at 9 and at 4.</p>
+    <p style="margin: 0; max-width: 760px; color: #c5d1e6"><strong style="color: #eef3fb">End phase:</strong> first each Fire! does 1 damage. Then roll a d6 for every critical still in effect: Fire! is put out on a 4+, anything else is repaired on a 5+.</p>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">6 · Collisions, disengaging &amp; victory</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Collision</h3>
+        <p style="margin: 0; font-size: 14px">If any two ships, friend or foe, finish movement with their centres within 4u, each takes D3 damage with no saves, and they are pushed apart. A ship with a <strong style="color: #eef3fb">Ram Prow</strong> that has the enemy in its fore arc deals D6 instead.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Leaving the zone</h3>
+        <p style="margin: 0; font-size: 14px">A ship that ends movement outside the 160u × 110u battle zone has disengaged. It is out of the battle and counts as lost.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Victory</h3>
+        <p style="margin: 0; font-size: 14px">Destroy or drive off every ship in the enemy squadron. If the last ships on both sides go down in the same turn, which simultaneous fire makes possible, the result is mutual destruction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">7 · Ramming &amp; boarding</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Ram (special order)</h3>
+        <p style="margin: 0; font-size: 14px">Move as All Ahead Full and fire at −1 to hit. If, after movement, an enemy is within reach in your fore arc, you ram it. Reach is 4u plus half your length, and your priority target comes first. Roll 1d6 + mass (battleship +2, cruiser +1, ram prow +2) as damage, <strong style="color: #eef3fb">ignoring shields and armour</strong>. You take half a d6 (rounded up, −1 with a ram prow). Rams resolve before any guns fire.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Boarding</h3>
+        <p style="margin: 0; font-size: 14px">After damage lands, a ship within 6u of an enemy that is <strong style="color: #eef3fb">below half Hull</strong> and whose <strong style="color: #eef3fb">shield facing you is down</strong> (spent this turn, or zero) may send a boarding party. It may be any number of its Crew, leaving at least 1 aboard. Each ship boards, and can be boarded, once per turn.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">The boarding fight</h3>
+        <p style="margin: 0; font-size: 14px">Roll in rounds. Boarders roll one die each, up to 3, and defenders one each, up to 2. Pair highest with highest, then second with second. The higher die kills one enemy, and <strong style="color: #eef3fb">ties go to the defender</strong>. After each round the attacker presses on or withdraws, and survivors return to their ship. If the defenders reach 0 the ship <strong style="color: #eef3fb">strikes its colours</strong> and leaves the battle as lost, with the surviving boarders aboard as prize crew.</p>
+      </div>
+    </div>
+    <div style="overflow-x: auto; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+      <table>
+        <thead><tr><th>BOARDERS vs DEFENDERS</th><th>2</th><th>3</th><th>4</th><th>6</th><th>8</th></tr></thead>
+        <tbody>
+          <tr><td style="color: #eef3fb">3 boarders</td><td>66%</td><td>47%</td><td>31%</td><td>13%</td><td>5%</td></tr>
+          <tr><td style="color: #eef3fb">5 boarders</td><td>89%</td><td>77%</td><td>64%</td><td>40%</td><td>22%</td></tr>
+          <tr><td style="color: #eef3fb">7 boarders</td><td>97%</td><td>91%</td><td>83%</td><td>64%</td><td>45%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin: 0; max-width: 760px; font-size: 13px; color: #93a3bf">Chance to capture if the boarders keep pressing the attack. The game shows the live figure before every round.</p>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">8 · Torpedoes</h2>
+    <p style="margin: 0; max-width: 820px; color: #c5d1e6">Torpedoes are slow, heavy and few. Cruisers carry them (Vigilant 1, Carrion Wing 2 per battle); the Torpedo Tubes refit adds 2 to any ship. They are a threat you plot around, not a weapon you roll every turn.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Launch</h3>
+        <p style="margin: 0; font-size: 14px">With its orders, a ship with torpedoes left may launch one, in addition to its special order. It goes from the bow at the ship&rsquo;s priority target, or the nearest enemy, which must be within 40u. A ship with a Bridge Hit cannot launch.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">The run</h3>
+        <p style="margin: 0; font-size: 14px">Torpedoes move with the ships. Each move, a torpedo turns up to 60° toward where its target was when orders were given, then runs 20u. If its run passes within reach of where the target <em>ends</em> its move (1.5u + a third of the target&rsquo;s length) it strikes; otherwise it carries on. After 3 moves it burns out. A torpedo whose target is gone re-homes on the nearest enemy within 30u.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Strike</h3>
+        <p style="margin: 0; font-size: 14px">Torpedoes strike after rams and before the guns fire. The launching player rolls <strong style="color: #eef3fb">2d6 damage, ignoring shields and armour</strong>; a double is also a critical hit. Brace for Impact halves the damage (round down). A ship with a point-defence grid rolls a d6 first: 4+ shoots the torpedo down.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Dodging</h3>
+        <p style="margin: 0; font-size: 14px">A torpedo chases where you were, not where you are going: turning hard, changing speed or crossing its line leaves it short. Running directly away from or toward it is the way to be hit. Live torpedoes show on the map with an orange dashed line to their target.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">9 · Tractor beams</h2>
+    <p style="margin: 0; max-width: 820px; color: #c5d1e6">A tractor beam drags a ship into close range and holds it there: for a broadside at 3+, a ram, or a boarding party. The Maw of Ruin carries one (its graviton maw); the Tractor Beam refit fits one to any ship with a special slot.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Lock on</h3>
+        <p style="margin: 0; font-size: 14px">After movement and collisions, a ship with a tractor beam locks its priority target if that ship is within 8u, otherwise the nearest enemy within 8u. Stations are too massive to move. It needs no order and fires every turn.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Roll-off</h3>
+        <p style="margin: 0; font-size: 14px">After rams and torpedoes, before the guns: the beam ship rolls 1d6 + mass and the target rolls 1d6 + mass (battleship +2, cruiser +1). <strong style="color: #eef3fb">The beam wins ties.</strong></p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Pulled in &amp; held</h3>
+        <p style="margin: 0; font-size: 14px">If the beam wins, the target is dragged up to 4u straight toward the beam ship, stopping short of collision distance (4u between centres). It is also <strong style="color: #eef3fb">held</strong>: −4u Speed on its next move. If the target wins it breaks free and nothing happens.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Using it</h3>
+        <p style="margin: 0; font-size: 14px">The pull lands before gunnery, so it changes ranges and arcs for this turn&rsquo;s fire, and boarding is checked afterwards (6u). Keep beam ships out of 8u, or make sure your own roll can win: a cruiser breaks a battleship&rsquo;s beam on only about one roll in four.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">10 · Captains</h2>
+    <p style="margin: 0; max-width: 820px; color: #c5d1e6">Every ship may have one captain, and each captain has one trait that bends a rule for their ship. Traits that improve an order (marked ★ on the order buttons) apply only when that order is given. In the campaign, captains move between ships between missions and are lost with their ship.</p>
+    <div style="overflow-x: auto; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+      <table>
+        <thead><tr><th>CAPTAIN</th><th>SHIP (SKIRMISH)</th><th>TRAIT</th><th>EFFECT</th></tr></thead>
+        <tbody>
+          <tr><td style="color: #eef3fb">Capt. Ilse Varga</td><td>CNS Resolute</td><td style="color: #ffc94d; font-weight: 600">Gunnery Master</td><td>With <strong style="color: #eef3fb">Lock On</strong>, re-roll the misses of this ship&rsquo;s biggest volley (the weapon rolling the most dice), once per turn. The firing preview includes it.</td></tr><tr><td style="color: #eef3fb">Capt. Tomas Rheel</td><td>CNS Vigilant</td><td style="color: #ffc94d; font-weight: 600">Daredevil</td><td><strong style="color: #eef3fb">All Ahead Full</strong> keeps the ship&rsquo;s full Turn value instead of halving it (Ram still halves).</td></tr><tr><td style="color: #eef3fb">Warlord Garrak</td><td>Maw of Ruin</td><td style="color: #ffc94d; font-weight: 600">Boarding Master</td><td>The ship&rsquo;s boarders win ties in the <strong style="color: #eef3fb">first exchange</strong> of every boarding action. 3 boarders vs 2 defenders: 66% → 82% to capture.</td></tr><tr><td style="color: #eef3fb">Vex the Quick</td><td>Carrion Wing</td><td style="color: #ffc94d; font-weight: 600">Daredevil</td><td>As Rheel.</td></tr><tr><td style="color: #eef3fb">Cmdr. Ama Okafor</td><td>Campaign: joins after M2A</td><td style="color: #ffc94d; font-weight: 600">Boarding Master</td><td>As Garrak.</td></tr><tr><td style="color: #eef3fb">Capt. Davin Holt</td><td>Campaign: hire at Forward Base Sela</td><td style="color: #ffc94d; font-weight: 600">Steady Hand</td><td><strong style="color: #eef3fb">Brace for Impact</strong> no longer halves this ship&rsquo;s dice: full fire with +1 to armour saves.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">11 · Ship profiles · starter squadrons</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <article style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #0d1220; border: 1px solid #1c2638; border-top: 4px solid #5aa9ff; border-radius: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #5aa9ff">CNS Resolute</h3>
+          <span style="font-size: 13px; color: #93a3bf">Dominion-class battleship · Concord Navy</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">A slow, heavily armoured gun line. It wins by keeping the enemy abeam and rolling buckets of broadside dice at long range.</p>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; text-align: center">
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SPEED</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">12u</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">TURN</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">45°</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">HULL</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">14</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SHIELDS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #eef3fb">F2 P2 S2 A1</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">ARMOUR</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">4+</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">CREW</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">8</span></div>
+        </div>
+        <div style="overflow-x: auto">
+          <table>
+            <thead><tr><th>WEAPON</th><th>ARC</th><th>DICE</th><th>RANGE</th><th>NOTES</th></tr></thead>
+            <tbody>
+              <tr><td style="color: #eef3fb">Port broadside</td><td>Port</td><td>7</td><td>30u</td><td>—</td></tr>
+              <tr><td style="color: #eef3fb">Starboard broadside</td><td>Stbd</td><td>7</td><td>30u</td><td>—</td></tr>
+              <tr><td style="color: #eef3fb">Prow lance</td><td>Fore</td><td>2</td><td>30u</td><td>Lance</td></tr>
+              <tr><td style="color: #eef3fb">Dorsal turrets</td><td>All</td><td>2</td><td>18u</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+      <article style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #0d1220; border: 1px solid #1c2638; border-top: 4px solid #ff6a3d; border-radius: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ff6a3d">Maw of Ruin</h3>
+          <span style="font-size: 13px; color: #93a3bf">Ravager-class battleship · Reaver Clans</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">A fast, nimble brawler. It wants to get bow-on and inside 18u, where the graviton maw tears through shields. If that fails, it rams.</p>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; text-align: center">
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SPEED</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">16u</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">TURN</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">60°</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">HULL</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">13</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SHIELDS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #eef3fb">F3 P2 S2 A1</span></div>
+          <div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">ARMOUR</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">5+</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">CREW</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">7</span></div>
+        </div>
+        <div style="overflow-x: auto">
+          <table>
+            <thead><tr><th>WEAPON</th><th>ARC</th><th>DICE</th><th>RANGE</th><th>NOTES</th></tr></thead>
+            <tbody>
+              <tr><td style="color: #eef3fb">Port broadside</td><td>Port</td><td>6</td><td>24u</td><td>—</td></tr>
+              <tr><td style="color: #eef3fb">Starboard broadside</td><td>Stbd</td><td>6</td><td>24u</td><td>—</td></tr>
+              <tr><td style="color: #eef3fb">Graviton maw</td><td>Fore</td><td>4</td><td>18u</td><td>Lance</td></tr>
+              <tr><td style="color: #eef3fb">Spinal turrets</td><td>All</td><td>2</td><td>18u</td><td>—</td></tr><tr><td style="color: #eef3fb">Tractor beam</td><td>All</td><td>—</td><td>8u</td><td>Pulls 4u and holds (−4u Speed)</td></tr>
+              <tr><td style="color: #eef3fb">Ram prow</td><td>Fore</td><td>—</td><td>—</td><td>Collisions deal D6</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+      <article style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #0d1220; border: 1px solid #1c2638; border-top: 4px solid #5aa9ff; border-radius: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #5aa9ff">CNS Vigilant</h3>
+          <span style="font-size: 13px; color: #93a3bf">Valiant-class cruiser · Concord Navy</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">A screening cruiser. It guards the battleship’s flank and adds a second broadside where the enemy commits.</p>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; text-align: center"><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SPEED</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">14u</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">TURN</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">50°</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">HULL</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">8</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SHIELDS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #eef3fb">F2 P1 S1 A1</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">ARMOUR</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">4+</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">CREW</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">6</span></div></div>
+        <div style="overflow-x: auto">
+          <table>
+            <thead><tr><th>WEAPON</th><th>ARC</th><th>DICE</th><th>RANGE</th><th>NOTES</th></tr></thead>
+            <tbody><tr><td style="color: #eef3fb">Port broadside</td><td>Port</td><td>4</td><td>24u</td><td>—</td></tr><tr><td style="color: #eef3fb">Starboard broadside</td><td>Stbd</td><td>4</td><td>24u</td><td>—</td></tr><tr><td style="color: #eef3fb">Prow lance</td><td>Fore</td><td>1</td><td>24u</td><td>Lance</td></tr><tr><td style="color: #eef3fb">Dorsal turrets</td><td>All</td><td>2</td><td>18u</td><td>—</td></tr><tr><td style="color: #eef3fb">Torpedo tube</td><td>Bow</td><td>2</td><td>40u</td><td>1 torpedo per battle</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <article style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #0d1220; border: 1px solid #1c2638; border-top: 4px solid #ff6a3d; border-radius: 10px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 24px; color: #ff6a3d">Carrion Wing</h3>
+          <span style="font-size: 13px; color: #93a3bf">Harrow-class raider · Reaver Clans</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #c5d1e6">A fast, wide-winged raider. It hunts isolated ships and goes for the bow-on kill with its talon lances.</p>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; text-align: center"><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SPEED</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">18u</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">TURN</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">60°</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">HULL</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">10</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">SHIELDS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #eef3fb">F3 P1 S1 A0</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">ARMOUR</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">5+</span></div><div style="display: flex; flex-direction: column; padding: 8px 4px; background: #080c16; border-radius: 6px"><span style="font-size: 11px; color: #93a3bf">CREW</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #eef3fb">4</span></div></div>
+        <div style="overflow-x: auto">
+          <table>
+            <thead><tr><th>WEAPON</th><th>ARC</th><th>DICE</th><th>RANGE</th><th>NOTES</th></tr></thead>
+            <tbody><tr><td style="color: #eef3fb">Port broadside</td><td>Port</td><td>5</td><td>24u</td><td>—</td></tr><tr><td style="color: #eef3fb">Starboard broadside</td><td>Stbd</td><td>5</td><td>24u</td><td>—</td></tr><tr><td style="color: #eef3fb">Talon lances</td><td>Fore</td><td>3</td><td>18u</td><td>Lance</td></tr><tr><td style="color: #eef3fb">Spinal turrets</td><td>All</td><td>2</td><td>18u</td><td>—</td></tr><tr><td style="color: #eef3fb">Torpedo tubes</td><td>Bow</td><td>2</td><td>40u</td><td>2 torpedoes per battle</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 18px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 28px; color: #eef3fb">12 · Campaign battles</h2>
+    <p style="margin: 0; max-width: 820px; color: #c5d1e6">In Operation Iron Tide the battle board loads your saved fleet and the mission you readied. These rules add to the core rules for those battles.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Scars carry over</h3>
+        <p style="margin: 0; font-size: 14px">Each ship starts with the hull, crew and criticals it ended its last battle with, plus its fitted upgrades. Destroyed or captured ships leave the fleet; enemy ships you capture by boarding join it as prizes.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Objectives &amp; exits</h3>
+        <p style="margin: 0; font-size: 14px">Each mission has a turn limit and its own objectives, checked at the end of every turn. Leaving by the mission&rsquo;s marked exit edge (green band) counts as escaping, not fleeing.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Asteroids, mines &amp; beacons</h3>
+        <p style="margin: 0; font-size: 14px">Asteroids block line of fire, and a ship ending its move inside one takes D3 with no saves. A ship ending within 3u of a mine takes 2d6, once. Your warships recover a salvage beacon by ending within 5u of it.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Gravity well</h3>
+        <p style="margin: 0; font-size: 14px">Every destination inside the well is dragged toward its centre after orders are revealed: up to 5u near the core, less at the rim.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Freighters &amp; stations</h3>
+        <p style="margin: 0; font-size: 14px">Freighters hold course at full speed and cannot be ordered. Stations never move, fire their batteries at the closest enemy in range, and can be boarded like any ship.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Refits in battle</h3>
+        <p style="margin: 0; font-size: 14px">Every refit applies in battle: heavy broadsides, long-focus lances, torpedo tubes (+2 torpedoes), fore shields, ablative plating, drives, thrusters, marines, veteran gun crews, damage-control teams, ram prows, tractor beams, ECM and point defence.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Veterancy</h3>
+        <p style="margin: 0; font-size: 14px">Every battle a ship survives counts. <strong style="color: #eef3fb">Trained</strong> at 1, <strong style="color: #eef3fb">Veteran</strong> at 3: each volley may re-roll one die showing 1. <strong style="color: #eef3fb">Elite</strong> at 6: also, its boarders win every tie. A ship that loses half its crew in a battle drops one step.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Nebulae</h3>
+        <p style="margin: 0; font-size: 14px">Operation Black Meridian is fought in the Meridian Rift. No ship may fire into or out of a nebula cloud at a target more than 12u away; inside 12u, fire as normal. Torpedoes, rams and tractor beams are unaffected.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Shipyards</h3>
+        <p style="margin: 0; font-size: 14px">The yard before each operation&rsquo;s first mission, Drydock Varn and Meridian Anchorage commission new hulls: a Valiant-class cruiser for 650 credits or a Dominion-class battleship for 1,300. New ships arrive green, with no captain. A fleet holds at most four hulls.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Operation 2 · Black Meridian</h3>
+        <p style="margin: 0; font-size: 14px">After Iron Tide the fleet follows the Reavers into the Rift: Lancer-class strike craft (Speed 20u, Hull 6, a 2-dice talon lance and one torpedo), fuel depots, and the Gravemind, a Reaver dreadnought (Hull 22, 8-dice broadsides at 26u, a 10u tractor beam, two torpedoes, captained by Matriarch Sorn, Steady Hand). Missions: B1 Into the Rift, then B2A Ghost Signal (save CNS Halcyon, who joins you) or B2B Burn the Depots, D3 Meridian Anchorage, and B3 The Gravemind.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Sector crossings</h3>
+        <p style="margin: 0; font-size: 14px">Between operations the fleet crosses a sector map (the Varn Frontier, then the Meridian Reach). Each jump along a lane takes a day and a supply; with no supplies, every ship loses 1 hull per jump. Ports repair and refit (and Reavers never enter them); colonies resupply; salvage, events and Reaver bases offer credits, ships and fights. Reaching the gate starts the next operation: two days over par add a Reaver ship to its battles, five add two.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Reaver fleets and sector battles</h3>
+        <p style="margin: 0; font-size: 14px">Reaver fleets roam the lanes; hunters chase you when within three jumps, and bases send out a new pack every four days until destroyed. You see fleets within two jumps. Meeting one: fight, or try to evade (50% ± 5% per point of speed between your slowest ship and theirs, back to the system you came from). Sector battles use your deployed fleet; ships that sail off any edge escape. Win and the fleet is gone and its bounty paid.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">Operation 3 · Hollow Crown</h3>
+        <p style="margin: 0; font-size: 14px">The finale: C1 Breach the Crown (Scourge heavy raiders and Lancers), then C2A Silence the Guns (two defence platforms) or C2B The Chainhold (board a prison hulk to free Cmdr. Isa Tal, Gunnery Master), D4 Last Anchorage, and C3 The Hollow Crown: a fortress (Hull 24, 5d6 at 26u all arcs, a tractor beam) and the dreadnought Black Sun. The campaign ends with a final score and rank.</p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px; color: #c5d1e6">
+        <h3 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 18px; color: #eef3fb">How the enemy plays</h3>
+        <p style="margin: 0; font-size: 14px">In missions the Reavers play the objective: raiders go for convoys and Station Aurel, Lancers for the Halcyon; guards stay near the Hydra, the depots, the platforms and the Crown; the Kessel blockade holds its line. Every AI ship steps out of a torpedo run it can see and avoids asteroids and mines. Concord freighters and Station Aurel carry point defence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #0d1220; border: 1px solid #1c2638; border-radius: 10px">
+    <h2 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 22px; color: #eef3fb">Designer's notes · for the online build</h2>
+    <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #c5d1e6">
+      <li><strong style="color: #eef3fb">Server-authoritative turns.</strong> Clients send only {destination, special order} per ship. The server checks each against the manoeuvre zone and waits for both players (or a turn timer). In gunnery it then asks each player in turn for their roll, which the server generates on the player's click so nobody can fake a die, and streams the results to both clients.</li>
+      <li><strong style="color: #eef3fb">Balance snapshot.</strong> In 1,200 AI-vs-AI 2v2 battles with ramming and boarding (Resolute + Vigilant vs Maw of Ruin + Carrion Wing), each side won about 47%, and 6% ended in mutual destruction. A typical battle runs about 7 turns, and boarding decides roughly one battle in three. Treat this as a starting point; the AI is a simple one-turn look-ahead.</li>
+      <li><strong style="color: #eef3fb">Open questions.</strong> Should a priority target cost something, for example −1 to hit when it isn't the closest enemy? Should destroyed ships leave wreck hazards? Should firing happen mid-move (in tick slices) rather than at end of move? Are there altitude bands for 3D depth?</li>
+    </ul>
+  </section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":4300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

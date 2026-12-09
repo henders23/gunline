@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Gunline — Operation Iron Tide</title>
-<script src="./support.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="vendor/dc-runtime.js"></script>
 </head>
 <body>
 <x-dc>
@@ -21,6 +24,8 @@ th{font-size:11px;letter-spacing:0.06em;color:#93a3bf;font-weight:600}
 </style>
 </helmet>
 <div style="width: 100%; background: #070a12; color: #d8e1f0; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.55">
+<nav aria-label="Gunline" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 10px 24px; border-bottom: 1px solid #1c2638; background: #0a0f1a; font-size: 13px"><a href="index.html" style="font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 0.12em; color: #eef3fb; text-decoration: none">GUNLINE</a><a href="battle.html">Skirmish</a><a href="operation.html">Campaign</a><a href="sector.html">Sector map</a><a href="rules.html">Rules</a></nav>
+
 <main style="max-width: 1240px; margin: 0 auto; padding: 44px 24px 72px; display: flex; flex-direction: column; gap: 40px">
 
   <header style="display: flex; flex-direction: column; gap: 14px">
@@ -51,7 +56,7 @@ th{font-size:11px;letter-spacing:0.06em;color:#93a3bf;font-weight:600}
     <sc-if value="{{inSector}}" hint-placeholder-val="{{ false }}">
       <div role="status" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 18px; background: #0d1220; border: 1px solid #2f5a8a; border-left: 3px solid #5aa9ff; border-radius: 8px">
         <span>{{sectorText}}</span>
-        <a href="Sector.dc.html" style="display: flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Open the sector map</a>
+        <a href="sector.html" style="display: flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Open the sector map</a>
       </div>
     </sc-if>
     <sc-if value="{{showEnd}}" hint-placeholder-val="{{ false }}">
@@ -125,7 +130,7 @@ th{font-size:11px;letter-spacing:0.06em;color:#93a3bf;font-weight:600}
         </sc-if>
         <sc-if value="{{m.isReady}}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; flex-direction: column; gap: 8px">
-            <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Launch {{m.code}} on the battle board</a>
+            <a href="battle.html" style="display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 6px; background: #5aa9ff; color: #070a12; font-weight: 700; text-decoration: none">Launch {{m.code}} on the battle board</a>
             <button onClick="{{m.standDown}}" style="min-height: 44px; background: transparent; color: #e6edf8; border: 1px solid #33425f; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600">Stand down</button>
           </div>
         </sc-if>
@@ -1117,7 +1122,7 @@ class Component extends DCLogic {
     return {
       creditsLeft: fmt(left), renown: String(sv.renown || 0), missions: done + ' / ' + totalN, fleetN: sv.fleet.length + (sv.fleet.length === 1 ? ' hull' : ' hulls'),
       where: P.complete ? 'Complete' : P.dock ? 'In dock' : 'In the field',
-      storage: st.mode === 'db' ? (this.store && this.store.shared ? 'Campaign saved in this canvas (one save for the canvas, synced across your devices); the battle board reads and writes the same save.' : 'Campaign saved to your private record in this canvas; the battle board reads and writes the same save.') : st.mode === 'local' ? 'Campaign saved in this browser (the canvas database was not available here); the battle board shares it.' : st.mode === 'loading' ? 'Loading your campaign…' : 'This view cannot save: progress lasts until you close it.',
+      storage: st.mode === 'db' ? (this.store && this.store.shared ? 'Campaign saved in this canvas (one save for the canvas, synced across your devices); the battle board reads and writes the same save.' : 'Campaign saved to your private record in this canvas; the battle board reads and writes the same save.') : st.mode === 'local' ? 'Campaign saved in this browser; the battle and sector boards share it. Clearing site data erases it.' : st.mode === 'loading' ? 'Loading your campaign…' : 'This view cannot save: progress lasts until you close it.',
       showDebrief: !!db, db: db ? { title: db.code + ' · ' + db.name + ': ' + (db.won ? 'mission accomplished' : 'mission failed'), col: db.won ? '#7be3a4' : '#ff8a8a', lines: db.lines.map((l) => ({ mark: l.ok ? '✓' : '✗', col: l.ok ? '#7be3a4' : '#ff8a8a', text: l.text })), rewards: '+' + db.credits + ' credits · +' + db.renown + ' renown', lost: db.lost.length ? 'Lost: ' + db.lost.join(', ') : 'No ships lost', prizes: db.prizes.length ? 'Prizes joining your fleet: ' + db.prizes.join(', ') : '', hasPrizes: db.prizes.length > 0 } : { title: '', col: '#7be3a4', lines: [], rewards: '', lost: '', prizes: '', hasPrizes: false },
       dismiss: () => this.dismiss(),
       showEnd: P.complete || lostAll, endText: lostAll ? 'Your squadron is lost. Restart the campaign to try again.' : OP.title + ' is over: ' + OP.ending(sv) + ' ' + (sv.renown || 0) + ' renown so far.' + (OP.next ? '' : ' That is the end of the campaign for now: Operation 3 is still being written.'),
