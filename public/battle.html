@@ -2620,7 +2620,7 @@ class Component extends DCLogic {
     this.lref = (id) => this.labelRefs[id] || (this.labelRefs[id] = (el) => { if (el) this.labelEls[id] = el; });
     this.tipFn = (id) => this.tipOn[id] || (this.tipOn[id] = () => { this.ui.tip = id; this.bump(); });
     this.pickFn = (id) => this.pickOn[id] || (this.pickOn[id] = () => this.selectShip(id));
-    this.ui.target = 'auto'; this.ui.arcBadges = true; this.ui.muted = false;
+    this.ui.target = 'auto'; this.ui.arcBadges = true; this.ui.muted = this.pref('gunline.sound') === 'off';
     this.shake = 0; this.slowUntil = 0;
     this.badgeEls = {}; this.badgeRefs = {}; this.targetOn = {};
     this.badgeRef = (k) => this.badgeRefs[k] || (this.badgeRefs[k] = (el) => { if (el) this.badgeEls[k] = el; });
@@ -2629,7 +2629,7 @@ class Component extends DCLogic {
     this.startMissionClick = () => { if (this.save && this.save.current) this.startMission(this.save.current); };
     this.skirmish = () => { this.newGame(); };
     this.targetAuto = () => this.setTarget('auto');
-    this.toggleSound = () => { this.unlockAudio(); this.ui.muted = !this.ui.muted; if (this.audio) this.audio.master.gain.value = this.ui.muted ? 0 : 0.8; this.bump(); };
+    this.toggleSound = () => { this.unlockAudio(); this.ui.muted = !this.ui.muted; this.pref('gunline.sound', this.ui.muted ? 'off' : 'on'); if (this.audio) this.audio.master.gain.value = this.ui.muted ? 0 : 0.8; this.bump(); };
     this.toggleBadges = () => { this.ui.arcBadges = !this.ui.arcBadges; this.bump(); };
     this.nextShip = () => {
       const ids = this.ids().filter((id) => !this.g.ships[id].dead);
@@ -2716,6 +2716,12 @@ class Component extends DCLogic {
 
   /* ───────────── AUDIO ─────────────
      Web Audio, unlocked on the first click/tap (browsers block sound until then). */
+  // Player preferences shared with the title page's Settings (gunline.sound, gunline.music): read with one argument, write with two.
+  pref(key, val) {
+    try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) { /* no storage */ }
+    return null;
+  }
+
   unlockAudio() {
     if (this.autoAll || typeof window === 'undefined') return;
     if (this.audio) { if (this.audio.ctx.state === 'suspended') this.audio.ctx.resume(); return; }
@@ -2731,9 +2737,10 @@ class Component extends DCLogic {
   }
 
   // Background score: a low, tense loop ("Plotting Room") under the battle, behind the effects. It goes through the
-  // master gain, so the sound toggle mutes it with everything else; it fades in once audio is unlocked.
+  // master gain, so the sound toggle mutes it with everything else; it fades in once audio is unlocked. Off if the
+  // player turned music off in Settings.
   startMusic() {
-    const A = this.audio; if (!A || A.music || typeof Audio === 'undefined') return;
+    const A = this.audio; if (!A || A.music || typeof Audio === 'undefined' || this.pref('gunline.music') === 'off') return;
     try {
       const el = new Audio('assets/music/battle.mp3'); el.loop = true; el.preload = 'auto'; el.crossOrigin = 'anonymous';
       const src = A.ctx.createMediaElementSource(el), g = A.ctx.createGain(), t = A.ctx.currentTime;

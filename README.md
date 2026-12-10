@@ -63,6 +63,8 @@ own with no canvas host.
   ~70 MB (1.9M triangles, 4K textures) to ~1.1 MB each (≈38k triangles, 1K WebP textures), plus `station.glb` (Lair
   Station, Station Aurel) and `freighter.glb` (freighters, Mother Hydra) for the campaign missions (~5 MB each; these
   two would not simplify further).
+- **Title screen art**: `public/assets/title/*.webp`, renders of the four skirmish ships (Resolute, Vigilant, Maw of Ruin, Carrion Wing) made from their `.glb` models with the battle board's materials and lighting, on transparent backgrounds.
+- **Settings** (title screen, key 4): music and sound effects on/off, saved as `gunline.music` / `gunline.sound` in localStorage and honoured by the battle board; "Replay" clears `gunline.tutorial.v1` so the guided first battle runs again.
 - **Music**: `public/assets/music/`. `title.mp3` ("Sealed Orders", the start page, starts on the first click, MUSIC toggle top right) and `battle.mp3` ("Plotting Room", a low tense loop under the battle board, muted by its sound toggle). Generated with Suno, loudness-normalised (−18 / −20 LUFS) with short fades.
 - **Sound effects**: `public/assets/sfx/*.mp4`. 15 sounds from the supplied weapon sound pack, trimmed,
   loudness-normalised and converted to mono AAC.
