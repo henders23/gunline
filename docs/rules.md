@@ -85,6 +85,7 @@ Criticals stack and take effect after gunnery. The firer rolls on the table. **E
 - **Ram (special order)** — move as All Ahead Full, −1 to hit. If after movement an enemy is within reach (4u + half your length) in your fore arc (priority target first), you ram it: 1d6 + mass (battleship +2, cruiser +1, ram prow +2) damage, **ignoring shields and armour**. You take half a d6 (rounded up; −1 with a ram prow). Rams resolve before gunnery.
 - **Boarding** — after damage lands, a ship within 6u of an enemy that is **below half Hull** and whose **shield facing it is down** (spent this turn, or zero) may send a boarding party of any size, leaving at least 1 Crew aboard. Each ship boards, and can be boarded, once per turn.
 - **The boarding fight (Risk-style)** — boarders roll one die each (max 3), defenders one each (max 2). Pair highest with highest, second with second; the higher die kills one enemy, **ties go to the defender**. After each round the attacker presses on or withdraws (survivors return). Defenders at 0: the ship **strikes its colours** and leaves the battle as lost, with the surviving boarders aboard as prize crew.
+- **Disabling fire (prize hunts)** — in M3 and C2B, once the prize is below half Hull your gunners fire to disable her: hits still strip her shields (so the boarders can go in) but do no hull damage, and your ships will not launch torpedoes at her. Rams, collisions and torpedoes already running still hurt.
 
 | Capture chance | vs 2 | vs 3 | vs 4 | vs 6 | vs 8 |
 |---|---|---|---|---|---|
@@ -193,7 +194,7 @@ In the campaign the battle board loads your saved fleet and the mission readied 
 | M1 Picket Line | 2v2 vs Maw of Ruin + Carrion Wing | Destroy, capture or drive off both | +400 cr, +1 renown | — |
 | M2A Convoy Run | 3 freighters (Hull 6, shields 2, point defence) steam west; 2 raiders turn 3, the Maw turn 5 | 2 freighters off the west edge by turn 9 | +250 cr per freighter | Drydock prices +25% |
 | M2B Salvage Field | Asteroids, mines, 3 beacons, 2 raiders | 2 beacons + exit east by turn 12 | +200 cr per beacon, +1 renown | Reaver lances +6u |
-| M3 The Reaver Lair | Mother Hydra (Hull 14, Crew 5), Lair Station (4d6, 20u), the Maw | Capture the Hydra by boarding by turn 10 | Hydra joins, +500 cr, +2 renown | +1 raider in M4 and M5 |
+| M3 The Reaver Lair | Mother Hydra (Hull 14, Crew 4), Lair Station (4d6, 20u), the Maw | Capture the Hydra by boarding by turn 12 (disabling fire) | Hydra joins, +500 cr, +2 renown | +1 raider in M4 and M5 |
 | M4 Kessel Gate | Gravity well; the Maw + 2 raiders | 2 ships off the east edge by turn 10 | +600 cr | Ships left in the zone are captured |
 | M5 Iron Tide | Station Aurel (Hull 24, armour 3+, 6d6 at 24u, point defence); Maw (Hull 16) + raider; reinforcements turns 4 and 7 | Station survives 8 turns | +800 cr, +3 renown | Operation lost |
 
@@ -238,7 +239,7 @@ After Iron Tide the fleet crosses **the Varn Frontier** to the Rift Gate; after 
 |---|---|---|---|---|
 | C1 Breach the Crown | 2 Scourges, 2 Lancers, nebula banks | Destroy, capture or drive off the screen | +700 cr, +1 renown | — |
 | C2A Silence the Guns | 2 defence platforms (Hull 10, 5d6 at 24u all arcs), a Scourge | Destroy both by turn 10 | +800 cr, +1 renown (+1 no losses) | Crown batteries +2 dice in C3 |
-| C2B The Chainhold | Prison hulk (Hull 14, Crew 5, static), 2 Lancers, a Scourge | Capture it by boarding by turn 10 | Cmdr. Isa Tal (Gunnery Master) joins; every ship back to full crew; +400 cr, +2 renown | Prisoners lost |
+| C2B The Chainhold | Prison hulk (Hull 14, Crew 5, static), 2 Lancers, a Scourge | Capture it by boarding by turn 10 (disabling fire) | Cmdr. Isa Tal (Gunnery Master) joins; every ship back to full crew; +400 cr, +2 renown | Prisoners lost |
 | D4 Last Anchorage | Drydock: shipyard; Capt. Holt for hire | — | — | — |
 | C3 The Hollow Crown | The Crown (Hull 24, 5d6 at 26u all arcs, tractor 10u), Black Sun (dreadnought, Hull 18, Warlord Vashti · Boarding Master), 2 Lancers on turn 6 | Destroy or capture the Crown by turn 12 | +1,500 cr, +5 renown (+2 for the Black Sun). The campaign ends | — |
 
@@ -248,12 +249,12 @@ After Iron Tide the fleet crosses **the Varn Frontier** to the Rift Gate; after 
 
 ### How the enemy plays
 
-In missions the Reavers play the objective: raiders go for the convoy (M2A) and Station Aurel (M5), Lancers for the Halcyon (B2A); guards stay near the Hydra (M3), the depots (B2B), the platforms (C2A), the Chainhold (C2B) and the Crown (C3); the Kessel Gate blockade holds its line (M4). Every AI ship steps out of a torpedo run it can see and avoids asteroids and live mines.
+In missions the Reavers play the objective: raiders go for the convoy (M2A) and Station Aurel (M5), Lancers for the Halcyon (B2A); guards stay near the Hydra (M3), the depots (B2B), the platforms (C2A), the Chainhold (C2B) and the Crown (C3); the Kessel Gate blockade holds its line (M4). Every AI ship steps out of a torpedo run it can see, weighs the torpedoes an enemy in range could launch this turn, and avoids asteroids and live mines.
 
 ## Designer's notes (online build)
 
 - **Server-authoritative turns**: clients submit `{destination, specialOrder}` per ship; the server validates against the manoeuvre zone and waits for both players (or a timer). In gunnery it prompts each player for their own rolls and generates each die on the player's click, so rolls stay tamper-proof, then streams results to both clients.
-- **Balance snapshot**: `node tools/balance-sim.js` runs 1,500 AI-vs-AI duels. Current 2v2 squadrons with ramming, boarding, torpedoes, the Maw's tractor beam and captains on all four ships: Concord ≈49%, Reaver ≈45%, mutual destruction ≈6%, ~6 turns per battle (7 before torpedoes). About 60% of AI torpedoes hit, because the AI never dodges; expect fewer against a player. The AI is a simple one-turn look-ahead, so treat this as a starting point.
+- **Balance snapshot**: `node tools/balance-sim.js` runs 1,500 AI-vs-AI duels. Current 2v2 squadrons with ramming, boarding, torpedoes, the Maw's tractor beam and captains on all four ships: Concord ≈58%, Reaver ≈37%, mutual destruction ≈6%, ~6 turns per battle. About 26% of AI torpedoes hit (52% before the AI learnt to weigh launches it cannot see yet: orders are sealed, so it treats every enemy with a tube in range as a possible launch this turn and steers off its run when that is cheap; `aiTune.launchRisk`, default 2). The Concord edge is the Resolute's broadsides plus first-turn initiative; the AI is a simple one-turn look-ahead, so treat this as a starting point.
 - **Engine and tests**: the rules live in `src/engine/` and run headless; `npm test` covers geometry, the firing preview against simulated volleys, boarding odds, torpedoes, tractor beams, captains, veterancy, nebulae, every mission of both operations and the Operation board's logic.
-- **Campaign check**: `node tools/campaign-sim.js` plays every mission AI-vs-AI and checks the save write-back. With a scripted pilot that flies the objective, M2B is won ~74% of the time, M4 ~32% and M3 ~25% (that pilot also shoots the Hydra to pieces in about a third of runs).
+- **Campaign check**: `node tools/campaign-sim.js` plays every campaign battle (all three operations and the sector encounters) and checks the save write-back. The Concord side is a scripted objective pilot: the same one-turn AI, told what each mission wants (screen the convoy, take the beacons and leave east, cripple then board the prize, run the gate along the edges, hold the station, burn the depots). It reports win rates for the two starting ships and for a grown fleet; see `docs/campaign-sim.json` for the latest table. A careful player should beat these numbers. Iron Tide after the December 2026 tuning (starting ships / grown fleet): M1 55/60%, M2A 28/55%, M2B 95/98%, M3 48/46%, M4 37/63%, M5 35/38%. Weak spots still open: B2A (Ghost Signal) at 14/19%, and the Hollow Crown with only two ships (C1 13%, C3 2%; 64% and 54% with three).
 - **Open questions**: should a priority target cost something (e.g. −1 to hit when it isn't the closest enemy)?; wreck hazards; firing in mid-move tick slices vs. end of move; altitude bands.

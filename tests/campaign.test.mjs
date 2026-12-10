@@ -149,3 +149,27 @@ test('Sector board: map, actions, encounters and the way into battle', () => {
   b.fight(); v = b.renderVals();
   assert.equal(v.battle.show, true); assert.equal(b.state.sv.current, 'sx');
 });
+
+test('prize hunts: below half hull the prize takes disabling fire (shields only) and no torpedoes', () => {
+  const c = engine();
+  c.save = freshSave(); c.startMission('m3');
+  const fire = (hull) => {
+    const A = c.g.ships.resolute, H = c.g.ships.e_hydra;
+    Object.assign(A, { x: 0, y: 0, h: 0, torps: 2 }); Object.assign(H, { x: 0, y: -10, h: 0, hull: hull });
+    c.g.orders = { resolute: { order: 'steady', target: 'e_hydra' } };
+    const pend = c.perShip(() => ({ dmg: 0, crits: [], shield: { fore: 0, port: 0, stbd: 0, aft: 0 } }));
+    const it = c.attackSeq(A, 'steady', pend);
+    let r = it.next(); while (!r.done) { const q = r.value; r = it.next(q.type === 'roll' ? c.rollN(q.n) : q.auto); }
+    return { dmg: pend.e_hydra.dmg, shield: Object.values(pend.e_hydra.shield).reduce((a, b) => a + b, 0) };
+  };
+  let dmgHigh = 0, dmgLow = 0, stripped = 0;
+  for (let i = 0; i < 40; i++) { dmgHigh += fire(10).dmg; const lo = fire(6); dmgLow += lo.dmg; stripped += lo.shield; }
+  assert.ok(dmgHigh > 0, 'at or above half hull she takes damage as normal');
+  assert.equal(dmgLow, 0, 'below half hull Concord fire does no hull damage');
+  assert.ok(stripped > 0, 'but it still knocks her shields down for the boarders');
+  c.g.ships.e_hydra.hull = 6;
+  assert.notEqual((c.torpTarget(c.g.ships.resolute, 'e_hydra') || {}).id, 'e_hydra', 'no torpedoes at a boardable prize');
+  assert.equal((c.expectedVolley(c.g.ships.resolute, [c.g.ships.e_hydra], 'steady', 'e_hydra').e_hydra || { dmg: 0 }).dmg, 0, 'the firing preview shows no hull damage');
+  c.save = freshSave(); c.startMission('m1');
+  assert.equal(c.spared(c.g.ships.resolute, c.g.ships.e_maw), false, 'other missions are unaffected');
+});

@@ -202,6 +202,9 @@ class GLCore {
   enemySide(side) { return side === 'concord' ? 'reaver' : 'concord'; }
 
   sideShips(side) { return this.ids().filter((id) => this.sideOf(id) === side && this.active(this.g.ships[id])); }
+  // Prize hunts: once the prize is below half hull (boardable), Concord gunners fire to disable (their hits strip her
+  // shields for the boarders but do no hull damage) and torpedo crews will not launch at her.
+  spared(A, T) { const p = this.mission && this.mission.spare; return !!p && !!T && T.id === p && A.def.side === 'concord' && T.hull < (T.def.hull / 2); }
 
   perShip(f) { const o = {}; this.ids().forEach((id) => { o[id] = f(id); }); return o; }
 

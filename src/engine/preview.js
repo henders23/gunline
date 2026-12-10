@@ -37,7 +37,8 @@ class GLPreview {
       const S = T.def.shields[facing] || 0;
       let through = 0; dist.forEach((v, k) => { through += v * Math.max(0, k - S); });
       const pFail = 1 - (7 - Math.max(2, Math.min(6, T.def.armour))) / 6;
-      out[tid] = { dmg: pFail * (through + 2 * lanceHits), detail: parts.join(' · ') + ' · ' + ({ fore: 'fore', port: 'port', stbd: 'stbd', aft: 'aft' })[facing] + ' shield ' + S };
+      const disable = this.spared(A, T);
+      out[tid] = { dmg: disable ? 0 : pFail * (through + 2 * lanceHits), detail: parts.join(' · ') + ' · ' + ({ fore: 'fore', port: 'port', stbd: 'stbd', aft: 'aft' })[facing] + ' shield ' + S + (disable ? ' · firing to disable (no hull damage)' : '') };
     });
     return out;
   }

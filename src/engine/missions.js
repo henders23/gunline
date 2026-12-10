@@ -34,18 +34,18 @@ class GLMissions {
       m1: { name: 'Picket Line', type: 'Fleet engagement', turns: 0,
         roster: deploy([{ x: -44, y: -14, h: 0 }, { x: -48, y: 8, h: 0 }]).concat([maw(44, 14, Math.PI), raider('e_carrion', 'Carrion Wing', 48, -8, Math.PI, { cap: 'vex' })]) },
       m2a: { name: 'Convoy Run', type: 'Escort', turns: 9, exit: { edge: 'west', who: 'freighter' }, ai: { focus: ['freighter'] },
-        roster: deploy([{ x: 4, y: -24, h: Math.PI }, { x: 14, y: 22, h: Math.PI }]).concat([
-          { id: 'f1', cls: 'freighter', name: 'Freighter Ostra', x: 14, y: -8, h: Math.PI }, { id: 'f2', cls: 'freighter', name: 'Freighter Bell', x: 22, y: 0, h: Math.PI }, { id: 'f3', cls: 'freighter', name: 'Freighter Kaye', x: 14, y: 8, h: Math.PI },
+        roster: deploy([{ x: -16, y: -24, h: Math.PI }, { x: -6, y: 22, h: Math.PI }]).concat([
+          { id: 'f1', cls: 'freighter', name: 'Freighter Ostra', x: -6, y: -8, h: Math.PI }, { id: 'f2', cls: 'freighter', name: 'Freighter Bell', x: 2, y: 0, h: Math.PI }, { id: 'f3', cls: 'freighter', name: 'Freighter Kaye', x: -6, y: 8, h: Math.PI },
           raider('e_r1', 'Bone Kite', -20, H - 4, -Math.PI / 2, { spawn: 3 }), raider('e_r2', 'Grief Hook', -44, H - 4, -Math.PI / 2, { spawn: 3 }),
           maw(-10, H - 4, -Math.PI / 2, { spawn: 5, spawnIf: 'freightersRemain' })]) },
       m2b: { name: 'Salvage Field', type: 'Raid', turns: 12, exit: { edge: 'east', who: 'player' },
         features: { beacons: [{ x: -14, y: 22 }, { x: 12, y: -18 }, { x: 34, y: 20 }], mines: [{ x: -9, y: 26 }, { x: 16, y: -22 }, { x: 30, y: 15 }, { x: 38, y: 25 }],
           rocks: [{ x: -30, y: 6, r: 4 }, { x: -6, y: 0, r: 5 }, { x: 0, y: 30, r: 3.5 }, { x: 22, y: 2, r: 4.5 }, { x: 42, y: -8, r: 3.5 }, { x: -18, y: -24, r: 4 }, { x: 8, y: -40, r: 3 }, { x: 52, y: 32, r: 4 }, { x: -40, y: 32, r: 3 }] },
         roster: deploy([{ x: -56, y: -6, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([raider('e_r1', 'Sawtooth', 56, 10, Math.PI), raider('e_r2', 'Gutter Saint', 60, -20, Math.PI)]) },
-      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_hydra', r: 24 } },
+      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 12, spare: 'e_hydra', ai: { guard: { at: 'e_hydra', r: 24 } },
         features: { rocks: [{ x: 26, y: -30, r: 4 }, { x: 58, y: 34, r: 4 }, { x: 10, y: 36, r: 3.5 }] },
         roster: deploy([{ x: -62, y: -10, h: 0 }, { x: -64, y: 12, h: 0 }]).concat([
-          { id: 'e_hydra', cls: 'hydra', name: 'Mother Hydra', x: 48, y: 16, h: Math.PI }, { id: 'e_lair', cls: 'lair', name: 'Lair Station', x: 52, y: -14, h: Math.PI },
+          { id: 'e_hydra', cls: 'hydra', name: 'Mother Hydra', x: 48, y: 16, h: Math.PI, crew: 4 }, { id: 'e_lair', cls: 'lair', name: 'Lair Station', x: 52, y: -14, h: Math.PI },
           maw(40, -34, Math.PI)]) },
       m4: { name: 'Kessel Gate', type: 'Breakthrough', turns: 10, exit: { edge: 'east', who: 'player' }, ai: { guard: { start: true, r: 18 } },
         features: { well: { x: 6, y: 0, r: 34, pull: 4 } },
@@ -81,7 +81,7 @@ class GLMissions {
       c2a: { name: 'Silence the Guns', type: 'Strike', turns: 10, ai: { guard: { x: 38, y: 1, r: 22 } },
         roster: deploy([{ x: -60, y: -10, h: 0 }, { x: -62, y: 12, h: 0 }]).concat([
           { id: 'e_p1', cls: 'platform', name: 'Platform Kestrel', x: 36, y: -20, h: PI }, { id: 'e_p2', cls: 'platform', name: 'Platform Harrow', x: 40, y: 22, h: PI }, scourge('e_s1', 'Pale Scourge', 52, 0, PI)]) },
-      c2b: { name: 'The Chainhold', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_chain', r: 22 } }, features: { nebula: [{ x: 20, y: -28, r: 12 }, { x: 22, y: 30, r: 12 }] },
+      c2b: { name: 'The Chainhold', type: 'Prize hunt', turns: 10, spare: 'e_chain', ai: { guard: { at: 'e_chain', r: 22 } }, features: { nebula: [{ x: 20, y: -28, r: 12 }, { x: 22, y: 30, r: 12 }] },
         roster: deploy([{ x: -58, y: -10, h: 0 }, { x: -60, y: 12, h: 0 }]).concat([
           { id: 'e_chain', cls: 'hydra', name: 'The Chainhold', x: 44, y: 2, h: PI }, lancer('e_l1', 'Needle', 30, -22, PI), lancer('e_l2', 'Whisper', 30, 26, PI), scourge('e_s1', 'Pale Scourge', 58, -12, PI)]) },
       c3: { name: 'The Hollow Crown', type: 'Final battle', turns: 12, ai: { guard: { at: 'e_crown', r: 30 } }, features: { nebula: [{ x: -14, y: -32, r: 12 }, { x: -10, y: 34, r: 12 }, { x: 58, y: 34, r: 10 }] },

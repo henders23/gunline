@@ -553,6 +553,9 @@ class GLCore {
   enemySide(side) { return side === 'concord' ? 'reaver' : 'concord'; }
 
   sideShips(side) { return this.ids().filter((id) => this.sideOf(id) === side && this.active(this.g.ships[id])); }
+  // Prize hunts: once the prize is below half hull (boardable), Concord gunners fire to disable (their hits strip her
+  // shields for the boarders but do no hull damage) and torpedo crews will not launch at her.
+  spared(A, T) { const p = this.mission && this.mission.spare; return !!p && !!T && T.id === p && A.def.side === 'concord' && T.hull < (T.def.hull / 2); }
 
   perShip(f) { const o = {}; this.ids().forEach((id) => { o[id] = f(id); }); return o; }
 
@@ -825,7 +828,8 @@ class GLPreview {
       const S = T.def.shields[facing] || 0;
       let through = 0; dist.forEach((v, k) => { through += v * Math.max(0, k - S); });
       const pFail = 1 - (7 - Math.max(2, Math.min(6, T.def.armour))) / 6;
-      out[tid] = { dmg: pFail * (through + 2 * lanceHits), detail: parts.join(' · ') + ' · ' + ({ fore: 'fore', port: 'port', stbd: 'stbd', aft: 'aft' })[facing] + ' shield ' + S };
+      const disable = this.spared(A, T);
+      out[tid] = { dmg: disable ? 0 : pFail * (through + 2 * lanceHits), detail: parts.join(' · ') + ' · ' + ({ fore: 'fore', port: 'port', stbd: 'stbd', aft: 'aft' })[facing] + ' shield ' + S + (disable ? ' · firing to disable (no hull damage)' : '') };
     });
     return out;
   }
@@ -916,13 +920,27 @@ class GLThreats {
 // Methods are copied onto each board's Component (see src/shared/install.js); `this` is the game.
 class GLAI {
   // guard: { x, y, r } keeps the ship near a point it is defending (an objective, its blockade post).
-  aiPlan(me, foe, guard) {
+  // opts (used by tools/campaign-sim.js to fly objectives): goal { x, y, w } pulls the ship toward a point;
+  // exit 'east' | 'west' | 'any' lets it leave the map by that edge instead of treating the edge as a wall;
+  // evade weighs the guns of every enemy in reach, not just the one it is planning around, and never rams;
+  // noRam rules out ramming; avoid { x, y, r } keeps the end of the move out of a circle (e.g. a prize it must not hit).
+  aiPlan(me, foe, guard, opts) {
+    const O = opts || {}, W2 = this.D.W / 2, H2 = this.D.H / 2;
+    const offEdge = (p) => O.exit === 'east' ? p.x > W2 : O.exit === 'west' ? p.x < -W2 : O.exit === 'any' ? (Math.abs(p.x) > W2 || Math.abs(p.y) > H2) : false;
     const torps = (this.g.torps || []).filter((t) => !t.gone && t.target === me.id), F = this.g.feat || {};
+    // Torpedoes an enemy could launch this turn, as the plotting threat display shows them: they leave the bow and
+    // steer for where this ship is now. Orders are sealed, so these can't be seen running; weigh them as a risk.
+    const TP = this.D.TORP, A = this.aiTune || {}, risk = A.launchRisk != null ? A.launchRisk : 2;
+    const launchers = risk ? this.sideShips(this.enemySide(me.def.side)).map((id) => this.g.ships[id])
+      .filter((e) => this.active(e) && e.torps > 0 && !this.count(e, 'bridge') && Math.hypot(e.x - me.x, e.y - me.y) <= TP.range)
+      .map((e) => { const bow = e.def.len * 0.55; return { x: e.x + Math.cos(e.h) * bow, y: e.y + Math.sin(e.h) * bow, h: e.h }; }) : [];
     const fe = this.env(foe, 'steady');
     const pf = { x: foe.x + Math.cos(foe.h) * fe.speed * 0.75, y: foe.y + Math.sin(foe.h) * fe.speed * 0.75, h: foe.h };
-    const opts = this.count(me, 'bridge') > 0 ? ['steady'] : ['steady', 'aaf', 'about', 'lock', 'brace', 'ram'];
+    const others = O.evade ? this.sideShips(this.enemySide(me.def.side)).map((id) => this.g.ships[id]).filter((e) => e !== foe && this.active(e) && Math.hypot(e.x - me.x, e.y - me.y) < 70)
+      .map((e) => { const s = this.env(e, 'steady').speed * 0.75; return { s: e, x: e.x + Math.cos(e.h) * s, y: e.y + Math.sin(e.h) * s, h: e.h }; }) : [];
+    const orders = this.count(me, 'bridge') > 0 ? ['steady'] : ['steady', 'aaf', 'about', 'lock', 'brace'].concat(O.evade || O.noRam ? [] : ['ram']);
     let best = null;
-    opts.forEach((o) => {
+    orders.forEach((o) => {
       const e = this.env(me, o);
       for (let i = 0; i <= 10; i++) {
         const b = (-e.turn + 2 * e.turn * i / 10) * Math.PI / 180;
@@ -933,6 +951,7 @@ class GLAI {
           const r = Math.hypot(end.x - pf.x, end.y - pf.y);
           let fp = this.firepower(me, end.x, end.y, end.h, foe, pf.x, pf.y, pf.h, o);
           let efp = this.firepower(foe, pf.x, pf.y, pf.h, me, end.x, end.y, end.h, 'steady');
+          others.forEach((e) => { efp += this.firepower(e.s, e.x, e.y, e.h, me, end.x, end.y, end.h, 'steady'); });
           if (o === 'brace') efp *= 0.65;
           if (o === 'ram') {
             const reach = 4 + me.def.len * 0.5, ok = r <= reach && this.arcOf({ x: end.x, y: end.y, h: end.h }, pf.x, pf.y) === 'fore';
@@ -942,12 +961,18 @@ class GLAI {
           if (fp === 0) score -= r * 0.09;
           if (me.def.ram && r < 4 && this.arcOf({ x: end.x, y: end.y, h: end.h }, pf.x, pf.y) === 'fore') score += 2.5;
           this.ids().forEach((fid) => { const f = this.g.ships[fid]; if (fid !== me.id && f.def.side === me.def.side && this.active(f) && Math.hypot(f.x - end.x, f.y - end.y) < 7) score -= 3; });
-          if (Math.abs(end.x) > this.D.W / 2 - 6 || Math.abs(end.y) > this.D.H / 2 - 6) score -= 6;
-          if (Math.abs(end.x) > this.D.W / 2 || Math.abs(end.y) > this.D.H / 2) score -= 100;
+          if (O.exit && offEdge(end)) score += 40;
+          else {
+            if (Math.abs(end.x) > W2 - 6 || Math.abs(end.y) > H2 - 6) score -= 6;
+            if (Math.abs(end.x) > W2 || Math.abs(end.y) > H2) score -= 100;
+          }
+          if (O.goal) score -= Math.hypot(end.x - O.goal.x, end.y - O.goal.y) * (O.goal.w || 0.5);
+          if (O.avoid && Math.hypot(end.x - O.avoid.x, end.y - O.avoid.y) < O.avoid.r) score -= 12;
           // Keep station on what it is guarding.
           if (guard) { const gd = Math.hypot(end.x - guard.x, end.y - guard.y); if (gd > guard.r) score -= (gd - guard.r) * 0.6; }
           // Step out of the path of torpedoes already running at it (their run is predictable).
           torps.forEach((t) => { if (this.torpRun(t, me, end, me.def).hit) score -= 6; });
+          launchers.forEach((t) => { if (this.torpRun(t, me, end, me.def).hit) score -= risk; });
           // Do not park on asteroids or live mines.
           (F.rocks || []).forEach((k) => { if (Math.hypot(end.x - k.x, end.y - k.y) < k.r + 1.6) score -= 3; });
           (F.mines || []).forEach((k) => { if (k.live !== false && Math.hypot(end.x - k.x, end.y - k.y) < 3) score -= 7; });
@@ -1108,8 +1133,8 @@ class GLTurn {
   torpTarget(s, tid) {
     const g = this.g, R0 = this.D.TORP.range, dist = (t) => Math.hypot(t.x - s.x, t.y - s.y);
     const t = tid && tid !== 'auto' ? g.ships[tid] : null;
-    if (t && this.active(t) && t.def.side !== s.def.side && dist(t) <= R0) return t;
-    const c = this.sideShips(this.enemySide(s.def.side)).map((k) => g.ships[k]).filter((x) => dist(x) <= R0).sort((a, b) => dist(a) - dist(b));
+    if (t && this.active(t) && t.def.side !== s.def.side && dist(t) <= R0 && !this.spared(s, t)) return t;
+    const c = this.sideShips(this.enemySide(s.def.side)).map((k) => g.ships[k]).filter((x) => dist(x) <= R0 && !this.spared(s, x)).sort((a, b) => dist(a) - dist(b));
     return c[0] || null;
   }
 
@@ -1551,6 +1576,7 @@ class GLCombat {
       this.record({ owner: B.id, label: B.def.name + ' · ' + FN[facing] + ' shields (' + shield + ' left)', result: sh > 0 ? 'absorb ' + sh + ' hit' + (sh === 1 ? '' : 's') : (shield ? 'only lance hits' : 'shields on this facing are spent'), dice: [] }, B.id);
       if (sh > 0) { this.floater(B.id, 'shield', '−' + sh); yield { type: 'fx', kind: 'shield', id: B.id }; }
       if (!through.length) continue;
+      if (this.spared(A, B)) { this.record({ owner: A.id, label: A.def.name + ' fires to disable', result: 'she is to be taken intact: hits strip shields, no hull damage', dice: [] }, B.id); continue; }
       const plate = B.def.plating && !P.plated; if (plate) P.plated = true;
       const saveTN = Math.max(2, Math.min(6, B.def.armour - (oB === 'brace' ? 1 : 0) - (plate ? 1 : 0)));
       const crits6 = through.filter((h) => h.v === 6).length;
@@ -1787,11 +1813,12 @@ class GLOps {
       d1: { code: 'D1', name: 'Drydock Varn', type: 'DRYDOCK', x: 70, y: 45, dock: true, shipyard: true, req: ['m2a', 'm2b'], brief: 'Repair, recruit and refit before pushing into Reaver space. Use the drydock section below, then leave dock to unlock M3.', terrain: 'Safe harbour',
         blocks: [['SERVICES', '#8cc4ff', ['Hull 40 credits per point · criticals 60 each · crew 30 each', 'Upgrades from the catalogue']]] },
       m3: { code: 'M3', name: 'The Reaver Lair', type: 'PRIZE HUNT', x: 95, y: 45, req: ['d1'], brief: 'Prisoners point to the tender Mother Hydra, which refuels every Reaver raid. Take her intact.', terrain: 'Reaver station in a debris ring; the station guns fire at anything within 20u',
-        blocks: [['ENEMY', '#ff8a8a', ['Mother Hydra (Hull 14, Crew 5, no guns, cannot move)', 'Lair Station: 4d6 turrets at 20u, all arcs', 'Maw of Ruin on guard']],
-                 ['OBJECTIVES', '#ffc94d', ['Primary: capture Mother Hydra by boarding by turn 10. Destroying her fails the mission', 'Secondary: cripple the Maw of Ruin']],
+        blocks: [['ENEMY', '#ff8a8a', ['Mother Hydra (Hull 14, Crew 4, no guns, cannot move)', 'Lair Station: 4d6 turrets at 20u, all arcs', 'Maw of Ruin on guard']],
+                 ['OBJECTIVES', '#ffc94d', ['Primary: capture Mother Hydra by boarding by turn 12. Destroying her fails the mission', 'Secondary: cripple the Maw of Ruin']],
+                 ['SPECIAL RULES', '#8cc4ff', ['Disabling fire: once she is below half hull, your guns on her only strip her shields for the boarders (no hull damage), and your torpedo crews will not launch at her', 'Rams, collisions and torpedoes already running can still sink her']],
                  ['REWARDS', '#7be3a4', ['Mother Hydra joins your fleet', '+500 credits, +2 renown (+1 for the secondary)']],
                  ['IF YOU FAIL', '#ff8a8a', ['The Reavers keep their supply line: +1 Reaver raider in M4 and M5']]] },
-      m4: { code: 'M4', name: 'Kessel Gate', type: 'BREAKTHROUGH', x: 120, y: 64, req: ['m3'], brief: 'The Reaver blockade line holds the only jump route to Station Aurel. Punch through it.', terrain: 'A gravity well in the centre drags every course toward it',
+      m4: { code: 'M4', name: 'Kessel Gate', type: 'BREAKTHROUGH', x: 120, y: 64, req: ['m3'], brief: 'The Reaver blockade line holds the only jump route to Station Aurel. Punch through it.', terrain: 'A gravity well in the centre drags every course toward it; its pull fades toward the north and south edges',
         blocks: [['ENEMY', '#ff8a8a', ['Maw of Ruin and two raiders across the middle of the map']],
                  ['OBJECTIVES', '#ffc94d', ['Primary: get 2 ships off the east edge by turn 10', 'Secondary: lose no ships']],
                  ['REWARDS', '#7be3a4', ['+600 credits, +1 renown (+1 for the secondary)']],
@@ -1838,6 +1865,7 @@ class GLOps {
       c2b: { code: 'C2B', name: 'The Chainhold', type: 'PRIZE HUNT', x: 48, y: 70, req: ['c1'], fork: 'c2', brief: 'The prison hulk Chainhold holds Concord crews taken in every raid since Varn, among them Commander Isa Tal. Board it and bring them home.', terrain: 'Nebula banks around the hulk',
         blocks: [['ENEMY', '#ff8a8a', ['The Chainhold (prison hulk: Hull 14, Crew 5, no guns, cannot move)', 'Two Lancers and a Scourge']],
                  ['OBJECTIVES', '#ffc94d', ['Primary: capture the Chainhold by boarding by turn 10. Destroying it fails the mission', 'Secondary: lose no ships']],
+                 ['SPECIAL RULES', '#8cc4ff', ['Disabling fire: once it is below half hull, your guns on it only strip its shields for the boarders (no hull damage), and your torpedo crews will not launch at it']],
                  ['REWARDS', '#7be3a4', ['Cmdr. Isa Tal joins as a captain (Gunnery Master)', 'The freed crews fill your ships: every ship back to full crew', '+400 credits, +2 renown']],
                  ['IF YOU FAIL', '#ff8a8a', ['The prisoners are lost']]] },
       d4: { code: 'D4', name: 'Last Anchorage', type: 'DRYDOCK', x: 80, y: 46, dock: true, shipyard: true, tavern: true, req: ['c2a', 'c2b'], brief: 'The last Concord anchorage before the Crown. Repair everything you can; there is nothing after this. Leave dock to unlock C3.', terrain: 'Safe harbour',
@@ -2263,18 +2291,18 @@ class GLMissions {
       m1: { name: 'Picket Line', type: 'Fleet engagement', turns: 0,
         roster: deploy([{ x: -44, y: -14, h: 0 }, { x: -48, y: 8, h: 0 }]).concat([maw(44, 14, Math.PI), raider('e_carrion', 'Carrion Wing', 48, -8, Math.PI, { cap: 'vex' })]) },
       m2a: { name: 'Convoy Run', type: 'Escort', turns: 9, exit: { edge: 'west', who: 'freighter' }, ai: { focus: ['freighter'] },
-        roster: deploy([{ x: 4, y: -24, h: Math.PI }, { x: 14, y: 22, h: Math.PI }]).concat([
-          { id: 'f1', cls: 'freighter', name: 'Freighter Ostra', x: 14, y: -8, h: Math.PI }, { id: 'f2', cls: 'freighter', name: 'Freighter Bell', x: 22, y: 0, h: Math.PI }, { id: 'f3', cls: 'freighter', name: 'Freighter Kaye', x: 14, y: 8, h: Math.PI },
+        roster: deploy([{ x: -16, y: -24, h: Math.PI }, { x: -6, y: 22, h: Math.PI }]).concat([
+          { id: 'f1', cls: 'freighter', name: 'Freighter Ostra', x: -6, y: -8, h: Math.PI }, { id: 'f2', cls: 'freighter', name: 'Freighter Bell', x: 2, y: 0, h: Math.PI }, { id: 'f3', cls: 'freighter', name: 'Freighter Kaye', x: -6, y: 8, h: Math.PI },
           raider('e_r1', 'Bone Kite', -20, H - 4, -Math.PI / 2, { spawn: 3 }), raider('e_r2', 'Grief Hook', -44, H - 4, -Math.PI / 2, { spawn: 3 }),
           maw(-10, H - 4, -Math.PI / 2, { spawn: 5, spawnIf: 'freightersRemain' })]) },
       m2b: { name: 'Salvage Field', type: 'Raid', turns: 12, exit: { edge: 'east', who: 'player' },
         features: { beacons: [{ x: -14, y: 22 }, { x: 12, y: -18 }, { x: 34, y: 20 }], mines: [{ x: -9, y: 26 }, { x: 16, y: -22 }, { x: 30, y: 15 }, { x: 38, y: 25 }],
           rocks: [{ x: -30, y: 6, r: 4 }, { x: -6, y: 0, r: 5 }, { x: 0, y: 30, r: 3.5 }, { x: 22, y: 2, r: 4.5 }, { x: 42, y: -8, r: 3.5 }, { x: -18, y: -24, r: 4 }, { x: 8, y: -40, r: 3 }, { x: 52, y: 32, r: 4 }, { x: -40, y: 32, r: 3 }] },
         roster: deploy([{ x: -56, y: -6, h: 0 }, { x: -58, y: 12, h: 0 }]).concat([raider('e_r1', 'Sawtooth', 56, 10, Math.PI), raider('e_r2', 'Gutter Saint', 60, -20, Math.PI)]) },
-      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_hydra', r: 24 } },
+      m3: { name: 'The Reaver Lair', type: 'Prize hunt', turns: 12, spare: 'e_hydra', ai: { guard: { at: 'e_hydra', r: 24 } },
         features: { rocks: [{ x: 26, y: -30, r: 4 }, { x: 58, y: 34, r: 4 }, { x: 10, y: 36, r: 3.5 }] },
         roster: deploy([{ x: -62, y: -10, h: 0 }, { x: -64, y: 12, h: 0 }]).concat([
-          { id: 'e_hydra', cls: 'hydra', name: 'Mother Hydra', x: 48, y: 16, h: Math.PI }, { id: 'e_lair', cls: 'lair', name: 'Lair Station', x: 52, y: -14, h: Math.PI },
+          { id: 'e_hydra', cls: 'hydra', name: 'Mother Hydra', x: 48, y: 16, h: Math.PI, crew: 4 }, { id: 'e_lair', cls: 'lair', name: 'Lair Station', x: 52, y: -14, h: Math.PI },
           maw(40, -34, Math.PI)]) },
       m4: { name: 'Kessel Gate', type: 'Breakthrough', turns: 10, exit: { edge: 'east', who: 'player' }, ai: { guard: { start: true, r: 18 } },
         features: { well: { x: 6, y: 0, r: 34, pull: 4 } },
@@ -2310,7 +2338,7 @@ class GLMissions {
       c2a: { name: 'Silence the Guns', type: 'Strike', turns: 10, ai: { guard: { x: 38, y: 1, r: 22 } },
         roster: deploy([{ x: -60, y: -10, h: 0 }, { x: -62, y: 12, h: 0 }]).concat([
           { id: 'e_p1', cls: 'platform', name: 'Platform Kestrel', x: 36, y: -20, h: PI }, { id: 'e_p2', cls: 'platform', name: 'Platform Harrow', x: 40, y: 22, h: PI }, scourge('e_s1', 'Pale Scourge', 52, 0, PI)]) },
-      c2b: { name: 'The Chainhold', type: 'Prize hunt', turns: 10, ai: { guard: { at: 'e_chain', r: 22 } }, features: { nebula: [{ x: 20, y: -28, r: 12 }, { x: 22, y: 30, r: 12 }] },
+      c2b: { name: 'The Chainhold', type: 'Prize hunt', turns: 10, spare: 'e_chain', ai: { guard: { at: 'e_chain', r: 22 } }, features: { nebula: [{ x: 20, y: -28, r: 12 }, { x: 22, y: 30, r: 12 }] },
         roster: deploy([{ x: -58, y: -10, h: 0 }, { x: -60, y: 12, h: 0 }]).concat([
           { id: 'e_chain', cls: 'hydra', name: 'The Chainhold', x: 44, y: 2, h: PI }, lancer('e_l1', 'Needle', 30, -22, PI), lancer('e_l2', 'Whisper', 30, 26, PI), scourge('e_s1', 'Pale Scourge', 58, -12, PI)]) },
       c3: { name: 'The Hollow Crown', type: 'Final battle', turns: 12, ai: { guard: { at: 'e_crown', r: 30 } }, features: { nebula: [{ x: -14, y: -32, r: 12 }, { x: -10, y: 34, r: 12 }, { x: 58, y: 34, r: 10 }] },

@@ -133,6 +133,7 @@ class GLCombat {
       this.record({ owner: B.id, label: B.def.name + ' · ' + FN[facing] + ' shields (' + shield + ' left)', result: sh > 0 ? 'absorb ' + sh + ' hit' + (sh === 1 ? '' : 's') : (shield ? 'only lance hits' : 'shields on this facing are spent'), dice: [] }, B.id);
       if (sh > 0) { this.floater(B.id, 'shield', '−' + sh); yield { type: 'fx', kind: 'shield', id: B.id }; }
       if (!through.length) continue;
+      if (this.spared(A, B)) { this.record({ owner: A.id, label: A.def.name + ' fires to disable', result: 'she is to be taken intact: hits strip shields, no hull damage', dice: [] }, B.id); continue; }
       const plate = B.def.plating && !P.plated; if (plate) P.plated = true;
       const saveTN = Math.max(2, Math.min(6, B.def.armour - (oB === 'brace' ? 1 : 0) - (plate ? 1 : 0)));
       const crits6 = through.filter((h) => h.v === 6).length;

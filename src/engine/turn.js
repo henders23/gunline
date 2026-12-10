@@ -118,8 +118,8 @@ class GLTurn {
   torpTarget(s, tid) {
     const g = this.g, R0 = this.D.TORP.range, dist = (t) => Math.hypot(t.x - s.x, t.y - s.y);
     const t = tid && tid !== 'auto' ? g.ships[tid] : null;
-    if (t && this.active(t) && t.def.side !== s.def.side && dist(t) <= R0) return t;
-    const c = this.sideShips(this.enemySide(s.def.side)).map((k) => g.ships[k]).filter((x) => dist(x) <= R0).sort((a, b) => dist(a) - dist(b));
+    if (t && this.active(t) && t.def.side !== s.def.side && dist(t) <= R0 && !this.spared(s, t)) return t;
+    const c = this.sideShips(this.enemySide(s.def.side)).map((k) => g.ships[k]).filter((x) => dist(x) <= R0 && !this.spared(s, x)).sort((a, b) => dist(a) - dist(b));
     return c[0] || null;
   }
 
