@@ -2724,9 +2724,23 @@ class Component extends DCLogic {
     master.gain.value = this.ui.muted ? 0 : 0.8; master.connect(ctx.destination);
     comp.threshold.value = -18; comp.ratio.value = 4; comp.connect(master);
     this.audio = { ctx: ctx, master: master, bus: comp, buf: {}, last: {} };
+    this.startMusic();
     Object.keys(this.D.SFX).forEach((k) => {
       fetch(this.D.SFX[k]).then((r) => r.arrayBuffer()).then((b) => new Promise((ok, bad) => ctx.decodeAudioData(b, ok, bad))).then((buf) => { this.audio.buf[k] = buf; }).catch(() => {});
     });
+  }
+
+  // Background score: a low, tense loop ("Plotting Room") under the battle, behind the effects. It goes through the
+  // master gain, so the sound toggle mutes it with everything else; it fades in once audio is unlocked.
+  startMusic() {
+    const A = this.audio; if (!A || A.music || typeof Audio === 'undefined') return;
+    try {
+      const el = new Audio('assets/music/battle.mp3'); el.loop = true; el.preload = 'auto'; el.crossOrigin = 'anonymous';
+      const src = A.ctx.createMediaElementSource(el), g = A.ctx.createGain(), t = A.ctx.currentTime;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.32, t + 4);
+      src.connect(g); g.connect(A.master); A.music = { el: el, g: g };
+      const p = el.play(); if (p && p.catch) p.catch(() => {});
+    } catch (e) { /* no music is fine */ }
   }
 
   sfx(name, vol, delay, rate) {

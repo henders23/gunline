@@ -29,10 +29,15 @@ section h2.h{margin:0 0 14px;font-family:'Chakra Petch',sans-serif;font-size:24p
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:32px}
 ol,ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#c5d1e6}
 kbd{font-family:'JetBrains Mono',monospace;font-size:12px;padding:1px 6px;border:1px solid #33425f;border-bottom-width:2px;border-radius:4px;color:#eef3fb;background:#0d1220}
+#music{position:fixed;top:16px;right:16px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 12px;background:rgba(13,18,32,.85);border:1px solid #33425f;border-radius:8px;color:#c5d1e6;font:12px 'JetBrains Mono',monospace;letter-spacing:.08em;cursor:pointer}
+#music:hover{border-color:#5aa9ff;color:#eef3fb}
+#music[aria-pressed=true] .dot{background:#7be3a4;box-shadow:0 0 8px #7be3a4}
+#music .dot{width:8px;height:8px;border-radius:50%;background:#33425f}
 footer{padding-top:24px;border-top:1px solid #1c2638;font-size:13px;color:#93a3bf;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 </style>
 </head>
 <body>
+<button id="music" type="button" aria-pressed="false" title="Title music"><span class="dot"></span><span class="t">MUSIC OFF</span></button>
 <main>
 <div class="hero">
 <p class="kicker">CAPITAL-SHIP SQUADRON BATTLES · SEALED ORDERS · D6 GUNNERY</p>
@@ -89,5 +94,24 @@ footer{padding-top:24px;border-top:1px solid #1c2638;font-size:13px;color:#93a3b
 <a href="https://github.com/henders23/gunline">Source on GitHub</a>
 </footer>
 </main>
+<script>
+// Title theme ("Sealed Orders"). Browsers only allow sound after the player interacts, so it starts on the first
+// click or key press (or at once, if the browser allows it). The toggle is remembered in this browser.
+(function () {
+  var KEY = 'gunline.music', btn = document.getElementById('music'), label = btn.querySelector('.t');
+  var on = localStorage.getItem(KEY) !== 'off', a = new Audio('assets/music/title.mp3');
+  a.loop = true; a.volume = 0.55; a.preload = 'auto';
+  function show(playing) { btn.setAttribute('aria-pressed', playing ? 'true' : 'false'); label.textContent = playing ? 'MUSIC ON' : 'MUSIC OFF'; }
+  function play() { if (!on) return; var p = a.play(); if (p && p.then) p.then(function () { show(true); }, function () { show(false); }); }
+  a.addEventListener('pause', function () { show(false); }); a.addEventListener('playing', function () { show(true); });
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation(); on = a.paused; localStorage.setItem(KEY, on ? 'on' : 'off');
+    if (on) play(); else a.pause();
+  });
+  function first() { window.removeEventListener('pointerdown', first, true); window.removeEventListener('keydown', first, true); play(); }
+  window.addEventListener('pointerdown', first, true); window.addEventListener('keydown', first, true);
+  play();
+})();
+</script>
 </body>
 </html>
