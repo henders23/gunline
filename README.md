@@ -63,6 +63,7 @@ own with no canvas host.
   ~70 MB (1.9M triangles, 4K textures) to ~1.1 MB each (≈38k triangles, 1K WebP textures), plus `station.glb` (Lair
   Station, Station Aurel) and `freighter.glb` (freighters, Mother Hydra) for the campaign missions (~5 MB each; these
   two would not simplify further).
+- **Music**: `public/assets/music/`. `title.mp3` ("Sealed Orders", the start page, starts on the first click, MUSIC toggle top right) and `battle.mp3` ("Plotting Room", a low tense loop under the battle board, muted by its sound toggle). Generated with Suno, loudness-normalised (−18 / −20 LUFS) with short fades.
 - **Sound effects**: `public/assets/sfx/*.mp4`. 15 sounds from the supplied weapon sound pack, trimmed,
   loudness-normalised and converted to mono AAC.
 - **Projectile and explosion art**: `public/assets/fx/*.webp`. 13 sprites and 4 explosion sprite sheets built from the
