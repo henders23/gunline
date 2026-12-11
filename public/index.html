@@ -9,67 +9,73 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500&amp;display=swap">
-<link rel="preload" as="image" href="assets/title/resolute.webp">
-<link rel="preload" as="image" href="assets/title/maw.webp">
+<link rel="preload" as="image" href="assets/title/dreadnought-contact.webp">
 <style>
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;overflow:hidden;background:#04060b;color:#e8eef8;font-family:Inter,system-ui,sans-serif}
-a{color:#4cc3ff}
-:focus-visible{outline:2px solid #4cc3ff;outline-offset:3px}
-
-/* Sky: fills the whole window, so wide or tall screens never show an edge. */
-.sky{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,#0c1628 0%,#060a14 55%,#04060b 100%)}
-.sky::before,.sky::after{content:"";position:absolute;inset:0;background-repeat:repeat}
-.sky::before{background-image:radial-gradient(1px 1px at 40px 60px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 190px 140px,#cfe3ff 50%,transparent 51%),radial-gradient(1px 1px at 300px 30px,#9fb6d9 50%,transparent 51%),radial-gradient(1px 1px at 120px 250px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 260px 220px,#9fb6d9 50%,transparent 51%);background-size:360px 300px;opacity:.75}
-.sky::after{background-image:radial-gradient(1.5px 1.5px at 90px 180px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 420px 70px,#cfe3ff 50%,transparent 51%),radial-gradient(1px 1px at 330px 330px,#fff 50%,transparent 51%);background-size:520px 420px;opacity:.6}
-
-/* View clips the art to the window, so the oversized stage never adds scrollbars. */
-.view{position:fixed;inset:0;overflow:hidden}
-/* Stage: the 1440×900 design, scaled to fit the window (see the script). Art may spill past its edges. */
-.stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:50% 50%}
-.planet{position:absolute;right:-380px;bottom:-560px;width:980px;height:980px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1b2c48 0%,#0b1324 45%,#05080f 70%);box-shadow:-2px -2px 0 1px rgba(76,195,255,.35),-30px -30px 90px rgba(76,195,255,.12)}
-.ship{position:absolute;height:auto;pointer-events:none;user-select:none}
-.ship.concord{filter:drop-shadow(0 0 28px rgba(76,195,255,.2))}
-.ship.reaver{filter:drop-shadow(0 0 28px rgba(255,106,61,.2))}
-.vigilant{left:30px;top:370px;width:300px;opacity:.85;animation:drift 14s ease-in-out infinite alternate}
-.resolute{left:-60px;top:470px;width:570px;animation:drift 18s ease-in-out -6s infinite alternate}
-.carrion{left:1150px;top:300px;width:250px;opacity:.85;animation:drift 12s ease-in-out -3s infinite alternate-reverse}
-.maw{left:960px;top:420px;width:470px;animation:drift 16s ease-in-out -9s infinite alternate-reverse}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(6px,-5px)}}
-.fx{position:absolute;inset:0;overflow:visible}
-.tracer{animation:march 2.4s linear infinite}
-@keyframes march{to{stroke-dashoffset:-48}}
-
-.title{position:absolute;left:0;right:0;top:160px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:148px;line-height:.9;letter-spacing:-.01em;color:#f2f6fc;text-shadow:0 0 40px rgba(76,195,255,.25)}
-.tagline{margin:0;font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.26em;color:#b6c4dc}
-
-nav{position:absolute;left:530px;top:470px;width:380px;display:flex;flex-direction:column;gap:10px}
-.item{display:flex;align-items:center;gap:16px;height:58px;padding:0 18px;background:rgba(8,13,24,.72);border:1px solid #22314c;border-radius:6px;text-decoration:none;color:#f2f6fc;font:inherit;text-align:left;cursor:pointer;width:100%;transition:background .15s,border-color .15s,transform .15s}
-.item.on{background:rgba(76,195,255,.10);border-color:#4cc3ff}
-.item:active{transform:scale(.99)}
-.item svg{flex:none}
-.item .txt{flex:1;display:flex;flex-direction:column;min-width:0}
-.item .name{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:500;letter-spacing:.06em}
-.item .desc{font-size:12px;color:#9fb0cc;line-height:1.4}
-.item kbd{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9fb0cc;background:none;border:0;padding:0}
-
-.prompt{position:absolute;left:0;right:0;bottom:64px;margin:0;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.3em;color:#b6c4dc}
-.prompt.wait{animation:blink 1.6s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
-
-/* Window-edge chrome: stays in the corners whatever the stage's scale. */
-.topbar{position:fixed;top:clamp(12px,3vh,28px);right:clamp(12px,2.8vw,40px);z-index:3}
-.chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:rgba(10,16,28,.7);border:1px solid #22314c;border-radius:6px;color:#e8eef8;font:12px 'IBM Plex Mono',monospace;letter-spacing:.16em;cursor:pointer}
-.chip:hover{border-color:#4cc3ff}
-.chip svg{stroke:#5b6b88}
-.chip[aria-pressed=true] svg{stroke:#7be3a4}
+:root{color-scheme:dark;--ink:#06090d;--warm:#ffcc88;--paper:#f5f0e8;--secondary:#c4cbd6;--mono:'IBM Plex Mono',monospace}
+html{min-height:100%;background:var(--ink)}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif}
+a{color:var(--warm)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:4px}
+.sky{position:absolute;z-index:-2;inset:0;min-height:100%;overflow:hidden;pointer-events:none}
+.sky img{display:block;width:100%;height:100%;object-fit:cover;object-position:66% center}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06090d 0%,rgba(6,9,13,.96) 12%,rgba(6,9,13,.84) 27%,rgba(6,9,13,.45) 43%,transparent 68%),linear-gradient(0deg,rgba(6,9,13,.96),transparent 28%,transparent 78%,rgba(6,9,13,.57))}
+.frame{pointer-events:none;position:absolute;z-index:-1;inset:22px;border:1px solid #e8caa525;clip-path:polygon(0 0,34% 0,34% 1px,calc(100% - 1px) 1px,calc(100% - 1px) 100%,100% 100%,0 100%);opacity:.85}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(24px,4vw,52px) clamp(26px,5vw,82px) 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--paper);font:500 11px/1.4 var(--mono);letter-spacing:.19em}
+.brand svg{width:26px;height:26px;flex:none;color:var(--warm)}
+.chip{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;background:#070a10dc;border:1px solid #e8caa555;border-radius:3px;color:var(--paper);font:500 11px var(--mono);letter-spacing:.11em;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--warm)}
+.chip svg{stroke:#a7b1c1}
+.chip[aria-pressed=true] svg{stroke:var(--warm)}
 .chip .wave{display:none}.chip[aria-pressed=true] .wave{display:inline}
 .chip .cross{display:inline}.chip[aria-pressed=true] .cross{display:none}
-.foot{position:fixed;left:clamp(12px,2.8vw,40px);right:clamp(12px,2.8vw,40px);bottom:clamp(10px,2.6vh,24px);z-index:2;display:flex;justify-content:space-between;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#8292ad;pointer-events:none}
-.foot a{color:inherit;text-decoration:none;pointer-events:auto}.foot a:hover{color:#e8eef8}
-
+.view{flex:1;display:flex;align-items:center;padding:32px clamp(26px,5vw,82px) 28px}
+.stage{width:min(100%,495px)}
+.title{margin-bottom:clamp(22px,4.1vh,44px)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--warm);font:500 11px/1.4 var(--mono);letter-spacing:.17em}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--warm)}
+h1{margin:0 0 16px;color:var(--paper);font:700 clamp(66px,8.2vw,124px)/.80 'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:-.063em;text-shadow:0 5px 22px #070a12}
+.tagline{max-width:36ch;margin:0;color:var(--secondary);font:500 clamp(14px,1.15vw,17px)/1.5 Inter,system-ui,sans-serif}
+nav{display:flex;max-width:397px;flex-direction:column;gap:7px}
+.item{display:flex;align-items:center;gap:14px;min-height:55px;padding:8px 14px;background:#101620e8;border:1px solid #edf0f32f;border-left:2px solid #edf0f34f;border-radius:3px;text-decoration:none;color:var(--paper);font:inherit;text-align:left;cursor:pointer;width:100%;transition:background .16s,border-color .16s}
+.item.on,.item:hover{background:#231a16f5;border-color:#ffcc8880;border-left-color:var(--warm)}
+.item svg{flex:none;stroke:#d1d7e1}
+.item.on svg,.item:hover svg{stroke:var(--warm)}
+.item .txt{flex:1;display:flex;flex-direction:column;min-width:0;gap:2px}
+.item .name{font:700 17px/1.14 'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:.01em}
+.item .desc{font-size:12px;color:#c4cbd6;line-height:1.35}
+.item kbd{min-width:23px;text-align:center;padding:3px;border:1px solid #d5dce94a;border-radius:2px;color:#d5dce9;font:11px var(--mono)}
+.item.on kbd{border-color:#ffcc886b;color:var(--warm)}
+.prompt{margin:13px 0 0;color:#b4becd;font:11px/1.4 var(--mono);letter-spacing:.08em}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:0 clamp(26px,5vw,82px) clamp(24px,4vw,42px);font:11px/1.4 var(--mono);letter-spacing:.08em;color:#c4cbd6}
+.foot a{color:inherit;text-underline-offset:3px}
+.foot a:hover{color:var(--warm)}
+@media(max-width:760px){
+ .frame{display:none}
+ .sky{height:clamp(350px,60svh,545px);min-height:0}
+ .sky img{object-position:78% 45%}
+ .sky::after{background:linear-gradient(0deg,#06090d 0%,rgba(6,9,13,.96) 14%,rgba(6,9,13,.28) 52%,transparent 76%,rgba(6,9,13,.62) 100%)}
+ .topbar{padding:14px 18px 0}
+ .brand{padding:5px 7px;background:#06090dbd;letter-spacing:.1em}
+ .brand svg{width:21px;height:21px}
+ .view{align-items:flex-start;justify-content:center;padding:clamp(155px,24svh,235px) 18px 23px}
+ .title{margin-bottom:21px}
+ .eyebrow{margin-bottom:12px}
+ h1{font-size:clamp(58px,15vw,90px);margin-bottom:11px}
+ .tagline{color:#d9dee6}
+ nav{max-width:none}
+ .foot{padding:0 18px 18px;font-size:10px}
+}
+@media(pointer:coarse){.item kbd,.prompt{display:none}}
+@media(max-height:600px) and (min-width:761px){
+ .topbar{padding-top:22px}
+ .view{padding-top:20px;padding-bottom:20px}
+ .title{margin-bottom:18px}
+ .eyebrow{margin-bottom:9px}
+ h1{font-size:clamp(65px,7vw,90px);margin-bottom:11px}
+ .foot{padding-bottom:22px}
+}
 /* Settings */
 dialog{width:min(440px,calc(100vw - 32px));padding:0;background:#0a101c;color:#e8eef8;border:1px solid #2a3b5a;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(76,195,255,.08)}
 dialog::backdrop{background:rgba(2,4,8,.66);backdrop-filter:blur(3px)}
@@ -89,73 +95,56 @@ dialog::backdrop{background:rgba(2,4,8,.66);backdrop-filter:blur(3px)}
 .dlg .end{display:flex;justify-content:flex-end;align-items:center;gap:12px}
 .dlg .note{flex:1;font-size:12px;color:#7be3a4;min-height:1em}
 
-@media (prefers-reduced-motion:reduce){.ship,.tracer,.prompt.wait{animation:none}}
+@media (prefers-reduced-motion:reduce){.item,.switch,.switch::after{transition:none}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"></div>
-
-<div class="view">
-<div class="stage" id="stage">
-  <div class="planet" aria-hidden="true"></div>
-  <!-- The four ships of the standard skirmish, rendered from the battle board's own models. -->
-  <img class="ship concord vigilant" src="assets/title/vigilant.webp" alt="" width="926" height="472" decoding="async">
-  <img class="ship concord resolute" src="assets/title/resolute.webp" alt="" width="1302" height="719" decoding="async">
-  <img class="ship reaver carrion" src="assets/title/carrion.webp" alt="" width="592" height="277" decoding="async">
-  <img class="ship reaver maw" src="assets/title/maw.webp" alt="" width="1114" height="620" decoding="async">
-  <svg class="fx" aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900">
-    <g fill="none" stroke-linecap="round">
-      <path class="tracer" d="M505 610 L975 540" stroke="#4cc3ff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="2 10"/>
-      <path class="tracer" d="M330 430 L1160 360" stroke="#4cc3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="1 14"/>
-      <path class="tracer" d="M965 560 L510 650" stroke="#ff6a3d" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 12"/>
-      <path d="M950 430 L950 410 L970 410 M1420 410 L1440 410 L1440 430 M1440 660 L1440 680 L1420 680 M970 680 L950 680 L950 660" stroke="#ff6a3d" stroke-width="1.5"/>
-    </g>
-  </svg>
-
-  <div class="title">
-    <h1>GUNLINE</h1>
-    <p class="tagline">CAPITAL-SHIP SQUADRON BATTLES · SEALED ORDERS · D6 GUNNERY</p>
-  </div>
-
-  <nav aria-label="Main menu" id="menu">
-    <a class="item on" href="battle.html" data-key="1">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4cc3ff" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M14 4h6v6M4 14l6 6"/></svg>
-      <span class="txt"><span class="name">Skirmish</span><span class="desc">2 v 2 against the AI or a friend</span></span>
-      <kbd>1</kbd>
-    </a>
-    <a class="item" href="operation.html" data-key="2">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc94d" stroke-width="1.8" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>
-      <span class="txt"><span class="name">Campaign</span><span class="desc">Three operations, one fleet, every scar kept</span></span>
-      <kbd>2</kbd>
-    </a>
-    <a class="item" href="rules.html" data-key="3">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9fb0cc" stroke-width="1.8" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>
-      <span class="txt"><span class="name">Rulebook</span><span class="desc">Arcs, shields, boarding and torpedoes</span></span>
-      <kbd>3</kbd>
-    </a>
-    <button class="item" type="button" data-key="4" id="open-settings" aria-haspopup="dialog">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9fb0cc" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
-      <span class="txt"><span class="name">Settings</span><span class="desc">Music, sound effects and the tutorial</span></span>
-      <kbd>4</kbd>
-    </button>
-  </nav>
-
-  <p class="prompt wait" id="prompt">PRESS ANY KEY TO BEGIN</p>
-</div>
-</div>
-
-<div class="topbar">
+<div class="sky" aria-hidden="true"><img src="assets/title/dreadnought-contact.webp" width="1672" height="941" alt="" fetchpriority="high"></div>
+<div class="frame" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M14 2 26 14 14 26 2 14zM7 14h14M14 7v14M11 11l6 6m0-6-6 6"/></svg> FLEET COMMAND</div>
   <button class="chip" id="music" type="button" aria-pressed="false" title="Title music">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M17 9a4 4 0 0 1 0 6"/><path class="cross" d="m16 9 5 6M21 9l-5 6"/></svg>
     <span class="t">MUSIC OFF</span>
   </button>
-</div>
+</header>
+<main class="view">
+<div class="stage">
+  <div class="title">
+    <p class="eyebrow">CAPITAL-SHIP TACTICS</p>
+    <h1>GUNLINE</h1>
+    <p class="tagline">Give your orders in secret. Watch both fleets carry them out at once.</p>
+  </div>
+  <nav aria-label="Main menu" id="menu">
+    <a class="item on" href="battle.html" data-key="1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4cc3ff" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M14 4h6v6M4 14l6 6"/></svg>
+      <span class="txt"><span class="name">Skirmish</span><span class="desc">2 v 2 against the AI or a friend</span></span>
+      <kbd aria-hidden="true">1</kbd>
+    </a>
+    <a class="item" href="operation.html" data-key="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc94d" stroke-width="1.8" aria-hidden="true"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg>
+      <span class="txt"><span class="name">Campaign</span><span class="desc">Three operations, one fleet, every scar kept</span></span>
+      <kbd aria-hidden="true">2</kbd>
+    </a>
+    <a class="item" href="rules.html" data-key="3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9fb0cc" stroke-width="1.8" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>
+      <span class="txt"><span class="name">Rulebook</span><span class="desc">Arcs, shields, boarding and torpedoes</span></span>
+      <kbd aria-hidden="true">3</kbd>
+    </a>
+    <button class="item" type="button" data-key="4" id="open-settings" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9fb0cc" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <span class="txt"><span class="name">Settings</span><span class="desc">Music, sound effects and the tutorial</span></span>
+      <kbd aria-hidden="true">4</kbd>
+    </button>
+  </nav>
 
-<div class="foot">
+  <p class="prompt">Use ↑ ↓ to navigate, or press 1–4.</p>
+</div>
+</main>
+<footer class="foot">
   <span>CAMPAIGN SAVED IN THIS BROWSER</span>
   <a href="https://github.com/henders23/gunline">SOURCE ON GITHUB</a>
-</div>
-
+</footer>
 <dialog id="settings" aria-labelledby="settings-h">
   <form method="dialog" class="dlg">
     <h2 id="settings-h">Settings</h2>
@@ -182,13 +171,8 @@ dialog::backdrop{background:rgba(2,4,8,.66);backdrop-filter:blur(3px)}
 
 <script>
 (function () {
-  var stage = document.getElementById('stage');
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function remove(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
-
-  // Fit the 1440×900 design to the window.
-  function fit() { stage.style.setProperty('--s', Math.min(window.innerWidth / 1440, window.innerHeight / 900).toFixed(4)); }
-  window.addEventListener('resize', fit); fit();
 
   // Menu: hover or focus lights an item; 1–4 choose; arrow keys move.
   var items = Array.prototype.slice.call(document.querySelectorAll('#menu .item'));
@@ -204,18 +188,20 @@ dialog::backdrop{background:rgba(2,4,8,.66);backdrop-filter:blur(3px)}
   function play() { if (!musicOn()) return; var p = a.play(); if (p && p.then) p.then(function () { show(true); }, function () { show(false); }); }
   a.addEventListener('pause', function () { show(false); }); a.addEventListener('playing', function () { show(true); });
   function setMusic(on) { store('gunline.music', on ? 'on' : 'off'); if (on) play(); else a.pause(); syncSwitches(); }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); setMusic(a.paused); });
-
-  // "Press any key": the first key or click starts the music and wakes the menu.
-  var prompt = document.getElementById('prompt'), woke = false;
-  function wake() {
-    if (woke) return; woke = true; play();
-    prompt.classList.remove('wait'); prompt.textContent = 'CHOOSE 1 – 4 OR CLICK';
+  var woke = false;
+  function wake(allowMusic) {
+    if (woke) return;
+    woke = true;
+    if (allowMusic) play();
   }
-  window.addEventListener('pointerdown', wake, true);
+  btn.addEventListener('click', function () { wake(false); setMusic(a.paused); });
+  window.addEventListener('pointerdown', function (e) {
+    if (!btn.contains(e.target) && !e.target.closest('#open-settings')) wake(true);
+  }, true);
   window.addEventListener('keydown', function (e) {
     if (dlg.open || e.ctrlKey || e.metaKey || e.altKey) return;
-    var firstKey = !woke; wake();
+    var firstKey = !woke;
+    if (!(document.activeElement === btn && (e.key === 'Enter' || e.key === ' ')) && e.key !== '4') wake(true);
     var n = parseInt(e.key, 10);
     if (n >= 1 && n <= items.length) { e.preventDefault(); items[n - 1].click(); return; }
     var at = items.indexOf(document.activeElement);
